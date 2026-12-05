@@ -1,4 +1,6 @@
 ---
+import bcmsHome from "../../../bcms-content/home.json";
+import { bcmsIcon } from "../../bcms-content";
 import { Image } from "astro:assets";
 import { jobs, type PillTone } from "@/config/pages/home";
 import { getImage } from "@/lib/images";
@@ -36,14 +38,14 @@ const H = "M35.808 19A16.808 16.808 0 1 1 2.192 19a16.808 16.808 0 0 1 33.616 0Z
 const liveBars = [4, 9, 14, 8, 16, 11, 6];
 ---
 
-<div class="relative h-[383px] w-[748px]">
+<div class="relative h-[383px] w-[748px]" data-bcms-section-label="Job visual">
   {
     id === "answer" && (
       <>
-        <svg class="absolute inset-0" width="748" height="383" viewBox="0 0 748 383" fill="none" stroke-linecap="round">
+        {bcmsIcon(bcmsHome, "tabs-icon", <svg class="absolute inset-0" width="748" height="383" viewBox="0 0 748 383" fill="none" stroke-linecap="round" data-bcms-field="tabs-icon" data-bcms-kind="image">
           <path d="M72 88C150 88 170 192 236 192M316 192C366 192 370 81 420 81" stroke="#0C1A2F" stroke-width="1.6" class="job-flow" />
           <path d="M72 192H236M72 296C150 296 170 192 236 192M316 192C366 192 370 191 420 191M316 192C366 192 370 301 420 301" stroke="#626D76" stroke-width="1.2" stroke-dasharray="1 6" />
-        </svg>
+        </svg>, (src) => <img src={src} alt="" class="absolute inset-0" width="748" height="383" data-bcms-field="tabs-icon" data-bcms-kind="image" />, "1ipb20o")}
         {a.channels.map((label, i) => (
           <div class="absolute left-6 flex w-12 flex-col items-center gap-1.5" style={`top:${64 + i * 104}px`} data-ji>
             <span class:list={["flex size-12 items-center justify-center rounded-full shadow-[0_1px_2px_0_rgb(50_25_4/0.05),0_10px_28px_0_rgb(50_25_4/0.07)]", i === 0 ? "bg-brand" : "bg-sky-mist opacity-55"]}>
@@ -132,7 +134,7 @@ const liveBars = [4, 9, 14, 8, 16, 11, 6];
           <span class={`${pillBase} ${pill.mint}`} data-jp>{s.booked.status}</span>
         </div>
         <div class={`${glass} top-[300px] left-[470px] flex w-[266px] items-center gap-2 px-3.5 py-3`} data-ji>
-          <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none"><rect width="16" height="16" rx="8" fill="#3E887E" /><path d="m3.5 8.25 3 3 6-6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          {bcmsIcon(bcmsHome, "tabs-icon-6", <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="none" data-bcms-field="tabs-icon-6" data-bcms-kind="image"><rect width="16" height="16" rx="8" fill="#3E887E" /><path d="m3.5 8.25 3 3 6-6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>, (src) => <img src={src} alt="" class="size-4 shrink-0" data-bcms-field="tabs-icon-6" data-bcms-kind="image" />, "2salov")}
           <span class="text-xs leading-4 font-medium whitespace-nowrap text-[#3f464d]">{s.sms}</span>
         </div>
       </>
@@ -155,7 +157,7 @@ const liveBars = [4, 9, 14, 8, 16, 11, 6];
           <ul class="flex flex-col gap-4">
             {v.rows.map((row) => (
               <li class="flex items-center gap-3 text-[13px] leading-[17px]" data-ji>
-                <svg class="size-[18px] shrink-0" viewBox="0 0 18 18" fill="none"><rect width="18" height="18" rx="9" fill="#E3F3EE" /><path d="m4.5 9.25 3 3 6-6.5" stroke="#2F7A6F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                {bcmsIcon(bcmsHome, "tabs-icon-7", <svg class="size-[18px] shrink-0" viewBox="0 0 18 18" fill="none" data-bcms-field="tabs-icon-7" data-bcms-kind="image"><rect width="18" height="18" rx="9" fill="#E3F3EE" /><path d="m4.5 9.25 3 3 6-6.5" stroke="#2F7A6F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>, (src) => <img src={src} alt="" class="size-[18px] shrink-0" data-bcms-field="tabs-icon-7" data-bcms-kind="image" />, "dq8v4p")}
                 <span class="flex-1 text-[#3f464d]">{row.label}</span>
                 <span class="font-medium text-ink-2">{row.value}</span>
               </li>

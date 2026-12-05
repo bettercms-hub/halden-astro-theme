@@ -1,7 +1,7 @@
 import { siteConfig } from "@/config/site";
 
 /** Default share image (public/og.png, 1200×630). */
-export const defaultOgImage = { src: "/og.png", width: 1200, height: 630 };
+export const defaultOgImage = { src: "https://cdn.bettercms.ai/media/43cf807e-291c-4109-9449-659aa346652e/og.png?v=1", width: 1200, height: 630 };
 
 /** "Pricing" → "Pricing | Halden". No title → the default site title. */
 export function pageTitle(title?: string) {
