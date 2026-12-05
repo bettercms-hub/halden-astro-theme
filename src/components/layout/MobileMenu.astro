@@ -51,7 +51,7 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
           ))
         }
       </ul>
-      <p class="menu-item mt-4 mb-1 font-mono text-xs tracking-[0.06em] text-muted uppercase">{siteConfig.nav.pagesLabel}</p>
+      <p class="menu-item mt-4 mb-1 font-mono text-xs tracking-[0.06em] text-muted uppercase" data-bcms-layout-field="layout:navigation:derived.nav-button-label" data-bcms-kind="text" data-bcms-label="Pages label">{bcmsLayout("navigation:derived.nav-button-label", siteConfig.nav.pagesLabel)}</p>
       <ul class="grid grid-cols-2 gap-x-4">
         {
           extra.map((link) => (

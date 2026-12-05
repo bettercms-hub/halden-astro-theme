@@ -1,5 +1,5 @@
 ---
-import { bcmsLayout } from "../../bcms-content";
+import { bcmsIcon, bcmsLayout } from "../../bcms-content";
 import Button from "@/components/ui/Button.astro";
 import Logo from "@/components/ui/Logo.astro";
 import { siteConfig } from "@/config/site";
@@ -50,14 +50,14 @@ const link =
                       class="group/item flex min-h-11 items-center justify-between rounded-chip px-3 text-[15px] text-ink transition-colors duration-200 hover:bg-sky-tint aria-[current=page]:text-brand"
                     >
                       {page.label}
-                      <svg
+                      {bcmsIcon(null, "navigation:derived.nav-icon", <svg
                         class="size-3.5 -translate-x-1 text-brand opacity-0 transition-[opacity,translate] duration-300 ease-out-expo group-hover/item:translate-x-0 group-hover/item:opacity-100"
                         viewBox="0 0 14 14"
                         fill="none"
-                        aria-hidden="true"
+                        aria-hidden="true" data-bcms-layout-field="layout:navigation:derived.nav-icon" data-bcms-kind="image"
                       >
                         <path d="M3 7h8m0 0L7.5 3.5M11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
+                      </svg>, (src) => <img src={src} alt="" class="size-3.5 -translate-x-1 text-brand opacity-0 transition-[opacity,translate] duration-300 ease-out-expo group-hover/item:translate-x-0 group-hover/item:opacity-100" data-bcms-layout-field="layout:navigation:derived.nav-icon" data-bcms-kind="image" />, "1pjxtn4")}
                     </a>
                   </li>
                 ))
