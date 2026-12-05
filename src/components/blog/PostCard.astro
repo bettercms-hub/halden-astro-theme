@@ -35,6 +35,8 @@ const image = {
       widths={[400, 600, 800]}
       sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
       class="post-card-img size-full object-cover"
+      data-bcms-entry-field="image"
+      data-bcms-kind="image"
       loading={eager ? "eager" : "lazy"}
       fetchpriority={eager ? "high" : undefined}
     />
@@ -44,10 +46,10 @@ const image = {
     <div class="flex flex-col gap-[7px]">
       <Heading class="text-[22px] leading-[1.22] font-medium tracking-[-0.015em] text-pretty text-ink-2 sm:text-2xl">
         <a href={`/blog/${post.id}`} class="post-card-link rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none" data-bcms-entry={`blog/${post.id}`} data-bcms-entry-from="slug|route">
-          <span data-split={splitTitle ? "chars" : undefined}>{data.title}</span>
+          <span data-split={splitTitle ? "chars" : undefined} data-bcms-entry-field="title">{data.title}</span>
         </a>
       </Heading>
-      <p class={cn("text-base leading-[26px] text-body", variant === "grid" && "max-w-[372px]")}>{data.excerpt}</p>
+      <p class={cn("text-base leading-[26px] text-body", variant === "grid" && "max-w-[372px]")} data-bcms-entry-field="excerpt">{data.excerpt}</p>
     </div>
   </div>
 </article>
