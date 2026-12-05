@@ -1,12 +1,13 @@
 ---
 interface Props {
   class?: string;
+  [attr: `data-${string}`]: string;
 }
 /** The Halden mark (exported from Figma). Uses currentColor – set the colour with a text-* class. */
-const { class: className } = Astro.props;
+const { class: className, ...attrs } = Astro.props;
 ---
 
-<svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+<svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" {...attrs}>
   <path d="M22.615 12c0 5.863-4.752 10.616-10.615 10.616S1.385 17.863 1.385 12 6.137 1.385 12 1.385 22.615 6.137 22.615 12Z" stroke="currentColor" stroke-width="1.846"></path>
   <path d="M7.385 6.462v11.077M16.615 6.462v11.077M7.385 12h9.23" stroke="currentColor" stroke-width="1.846" stroke-linecap="round"></path>
   <path d="M16.4 8.8a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8Z" fill="currentColor"></path>

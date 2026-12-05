@@ -1,4 +1,5 @@
 ---
+import { bcmsLayout } from "../../bcms-content";
 import { postPage } from "@/config/pages/blog";
 import { formatDate, type Post } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,7 @@ const { data } = post;
 const p = postPage;
 const fill = (href: string) => href.replace("{url}", encodeURIComponent(url)).replace("{title}", encodeURIComponent(data.title));
 const label = "font-mono text-xs leading-4 font-medium tracking-[0.08em] text-body uppercase";
+const shareAria = ["share.linkedin.aria", "share.x.aria"];
 ---
 
 <aside class="flex flex-col lg:sticky lg:top-[calc(var(--spacing-nav)+24px)] lg:w-[264px] lg:shrink-0 lg:self-start">
@@ -54,13 +56,14 @@ const label = "font-mono text-xs leading-4 font-medium tracking-[0.08em] text-bo
     <p class={label}>{p.shareTitle}</p>
     <ul class="flex gap-2">
       {
-        p.share.map((s) => (
+        p.share.map((s, i) => (
           <li>
             <a
               href={fill(s.href)}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={s.name}
+              aria-label={bcmsLayout(`layout:${shareAria[i]}`, s.name)}
+              data-bcms-props={`layout:layout:${shareAria[i]}|text|aria-label`}
               class="share-btn flex size-11 items-center justify-center rounded-full border border-line bg-surface text-sm leading-[18px] font-medium text-ink-2 transition-[background-color,translate] duration-300 hover:bg-sky-tint lg:size-10 lg:border-transparent"
             >
               {s.label}
@@ -71,7 +74,8 @@ const label = "font-mono text-xs leading-4 font-medium tracking-[0.08em] text-bo
       <li>
         <button
           type="button"
-          aria-label={p.copyLink.name}
+          aria-label={bcmsLayout("layout:share.copy.aria", p.copyLink.name)}
+          data-bcms-props="layout:layout:share.copy.aria|text|aria-label"
           data-copy-link={url}
           data-copied-label={p.copyLink.copied}
           class="share-btn flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink-2 transition-[background-color,translate] duration-300 hover:bg-sky-tint lg:size-10 lg:border-transparent"
