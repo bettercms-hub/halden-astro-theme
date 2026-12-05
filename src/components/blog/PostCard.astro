@@ -27,7 +27,7 @@ const image = {
 }[variant];
 ---
 
-<article class={cn("post-card group relative flex flex-col", className)} {...attrs} data-bcms-section-label="Post card">
+<article class={cn("post-card group relative flex flex-col", className)} {...attrs} data-bcms-section-label="Post card" data-bcms-entry={`blog/${post.id}`}>
   <div class={cn("post-card-cover overflow-hidden bg-canvas-2", image)}>
     <Image
       src={data.image}
