@@ -1,6 +1,6 @@
 ---
 import bcmsHome from "../../../bcms-content/home.json";
-import { bcmsOption } from "../../bcms-content";
+import { bcmsIcon, bcmsOption } from "../../bcms-content";
 import Button from "@/components/ui/Button.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { security as s } from "@/config/pages/home";
@@ -88,7 +88,7 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
                         {step.card.rows.map((row) => (
                           <li class="sec-row flex items-center justify-between gap-3 rounded-lg bg-canvas-2 px-2.5 py-[9px]">
                             <span class="flex items-center gap-2 text-[13px] leading-[17px] text-ink">
-                              <svg class="size-[18px] shrink-0" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="9" fill="#6BB1FF" /><path d="m6.08 9.2 1.87 1.88 3.96-3.96" stroke="#FCFBF8" stroke-width="1.41" /></svg>
+                              {bcmsIcon(bcmsHome, "tabs2-icon-2", <svg class="size-[18px] shrink-0" viewBox="0 0 18 18" fill="none" data-bcms-field="tabs2-icon-2" data-bcms-kind="image"><circle cx="9" cy="9" r="9" fill="#6BB1FF" /><path d="m6.08 9.2 1.87 1.88 3.96-3.96" stroke="#FCFBF8" stroke-width="1.41" /></svg>, (src) => <img src={src} alt="" class="size-[18px] shrink-0" data-bcms-field="tabs2-icon-2" data-bcms-kind="image" />, "1tr2xn9")}
                               {row.label}
                             </span>
                             <span class:list={["text-[11px] leading-[14px] font-medium tracking-[0.02em]", row.blocked ? "text-[#c2185b]" : "text-ink-2"]}>{row.status}</span>

@@ -1,4 +1,6 @@
 ---
+import bcmsHome from "../../../bcms-content/home.json";
+import { bcmsIcon } from "../../bcms-content";
 import { Image } from "astro:assets";
 import { resolved as r } from "@/config/pages/home";
 import { getImage } from "@/lib/images";
@@ -33,7 +35,7 @@ const check = "M5.375 8.188 7.063 9.875l3.562-3.563";
 const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.923 4.308v7.384M11.077 4.308v7.384M4.923 8h6.154";
 ---
 
-<section class="res relative" data-resolved aria-labelledby="resolved-title">
+<section class="res relative" data-resolved aria-labelledby="resolved-title" data-bcms-section-label="Resolved">
   <div class="res-stage relative overflow-hidden lg:sticky lg:top-[-80px]">
     <div class="res-comp relative mx-auto">
       <div class="res-items hidden lg:block" aria-hidden="true">
@@ -43,10 +45,10 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
         <div class={`${card} w-[230px] bg-[#eff5fe]`} style="left:158.4px;top:250px" data-m={m("callLog")}>
           <div class="flex items-center justify-between gap-4">
             <span class="flex items-center gap-2 text-[13px] leading-[17px] font-medium text-ink">
-              <svg class="size-[22px]" viewBox="0 0 22 22" fill="none">
+              {bcmsIcon(bcmsHome, "res-icon", <svg class="size-[22px]" viewBox="0 0 22 22" fill="none" data-bcms-field="res-icon" data-bcms-kind="image">
                 <rect width="22" height="22" rx="6" fill="#0069FF" />
                 <path d="M7.5 6.75h2l.9 2.25-1.2.8a5.7 5.7 0 0 0 2.75 2.75l.8-1.2 2.25.9v2a.75.75 0 0 1-.75.75A8.33 8.33 0 0 1 6.75 7.5a.75.75 0 0 1 .75-.75Z" stroke="#FCFBF8" />
-              </svg>
+              </svg>, (src) => <img src={src} alt="" class="size-[22px]" data-bcms-field="res-icon" data-bcms-kind="image" />, "96nzci")}
               {r.callLog.name}
             </span>
             <span class="text-xs leading-4 font-medium tracking-[0.02em] text-brand-text">{r.callLog.time}</span>

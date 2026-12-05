@@ -52,10 +52,10 @@ const linkClass = "flex w-fit min-h-11 items-center text-[17px] leading-[22px] t
       <p class="text-sm text-ink-2">{copyright}</p>
       <ul class="flex flex-wrap items-center gap-x-6 md:absolute md:left-1/2 md:-translate-x-1/2">
         {
-          siteConfig.socials.map((s) => (
+          siteConfig.socials.map((s, i) => (
             <li>
-              <a href={s.href} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center text-sm font-medium text-ink-2 hover:text-brand">
-                {s.label}
+              <a href={bcmsLayout(`footer:derived.footer-links[${i}].link-href-2`, s.href, "href")} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center text-sm font-medium text-ink-2 hover:text-brand" data-bcms-layout-field={`layout:footer:derived.footer-links[${i}].link-2`} data-bcms-kind="text" data-bcms-label="Socials › Label" data-bcms-props={`layout:footer:derived.footer-links[${i}].link-href-2|url|href`}>
+                {bcmsLayout(`footer:derived.footer-links[${i}].link-2`, s.label)}
               </a>
             </li>
           ))

@@ -1,4 +1,6 @@
 ---
+import bcmsHome from "../../../bcms-content/home.json";
+import { bcmsIcon } from "../../bcms-content";
 import { Image } from "astro:assets";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { platform as p } from "@/config/pages/home";
@@ -40,7 +42,7 @@ const cal = [
 ];
 ---
 
-<section class="bg-white px-2 pt-20 pb-20 lg:pt-[120px] lg:pb-[130px]" aria-labelledby="platform-title">
+<section class="bg-white px-2 pt-20 pb-20 lg:pt-[120px] lg:pb-[130px]" aria-labelledby="platform-title" data-bcms-section-label="Platform">
   <div class="flex flex-col items-center px-4 text-center sm:px-6 lg:px-8">
     <Eyebrow {...p.eyebrow} />
     <h2 id="platform-title" class="mt-2.5 text-h1 font-medium text-balance text-ink" data-split="chars">{p.title}</h2>
@@ -72,7 +74,7 @@ const cal = [
                         <span class={meta}>{c.records.doctor.time}</span>
                       </span>
                       <span class="absolute -top-[7.5px] -right-[4px] flex size-[22px] items-center justify-center rounded-full bg-[#6bb1ff] shadow-[0_1px_2px_0_rgb(50_25_4/0.05),0_10px_28px_0_rgb(50_25_4/0.07)]">
-                        <svg class="size-3" viewBox="7 6 9 8" fill="none" stroke="#FCFBF8" stroke-width="1.49"><path d="M7.45 10.2 9.69 12.45l4.75-4.74" /></svg>
+                        {bcmsIcon(bcmsHome, "section-icon-3", <svg class="size-3" viewBox="7 6 9 8" fill="none" stroke="#FCFBF8" stroke-width="1.49" data-bcms-field="section-icon-3" data-bcms-kind="image"><path d="M7.45 10.2 9.69 12.45l4.75-4.74" /></svg>, (src) => <img src={src} alt="" class="size-3" data-bcms-field="section-icon-3" data-bcms-kind="image" />, "ryf77l")}
                       </span>
                     </div>
                     <div class={`${chip} flex w-[200px] flex-col gap-[7px] px-3.5 pt-3 pb-3.5`}>
@@ -91,7 +93,7 @@ const cal = [
                 <div class="flex w-[356px] flex-col items-center">
                   <div class="flex h-[104px] items-center gap-2.5">
                     <span class="flex size-[52px] items-center justify-center rounded-full bg-brand-bright">
-                      <svg class="size-[22px]" viewBox="0 0 22 22" fill="none" stroke="#FCFBF8" stroke-width="1.46" stroke-linejoin="round"><path d="M4.58 3.7h3.66l1.65 4.13-2.2 1.47a10.08 10.08 0 0 0 5.05 5.04l1.46-2.2 4.13 1.65v3.66a1.38 1.38 0 0 1-1.38 1.38A15.13 15.13 0 0 1 3.2 5.08 1.38 1.38 0 0 1 4.58 3.7Z" /></svg>
+                      {bcmsIcon(bcmsHome, "section-icon-4", <svg class="size-[22px]" viewBox="0 0 22 22" fill="none" stroke="#FCFBF8" stroke-width="1.46" stroke-linejoin="round" data-bcms-field="section-icon-4" data-bcms-kind="image"><path d="M4.58 3.7h3.66l1.65 4.13-2.2 1.47a10.08 10.08 0 0 0 5.05 5.04l1.46-2.2 4.13 1.65v3.66a1.38 1.38 0 0 1-1.38 1.38A15.13 15.13 0 0 1 3.2 5.08 1.38 1.38 0 0 1 4.58 3.7Z" /></svg>, (src) => <img src={src} alt="" class="size-[22px]" data-bcms-field="section-icon-4" data-bcms-kind="image" />, "yqpokm")}
                     </span>
                     <span class="plat-dash w-[54px] text-[#988abf]" />
                     <span class={`${badge} size-[104px] rounded-[24px]`}>
@@ -124,7 +126,7 @@ const cal = [
                     </div>
                     <span class="plat-dash w-[22px] text-[#96c4c1]" />
                     <span class="flex size-[52px] items-center justify-center rounded-full bg-brand shadow-[0_1px_2px_0_rgb(50_25_4/0.05),0_10px_28px_0_rgb(50_25_4/0.07)]">
-                      <svg class="size-[22px]" viewBox="0 0 23 23" fill="none" stroke="#FCFBF8" stroke-width="1.84"><path d="m4.6 12.01 4.14 4.14 8.75-8.75" /></svg>
+                      {bcmsIcon(bcmsHome, "section-icon-7", <svg class="size-[22px]" viewBox="0 0 23 23" fill="none" stroke="#FCFBF8" stroke-width="1.84" data-bcms-field="section-icon-7" data-bcms-kind="image"><path d="m4.6 12.01 4.14 4.14 8.75-8.75" /></svg>, (src) => <img src={src} alt="" class="size-[22px]" data-bcms-field="section-icon-7" data-bcms-kind="image" />, "1dsauax")}
                     </span>
                   </div>
                   <span class="plat-vdash h-8 text-[#96c4c1]" />
@@ -212,12 +214,12 @@ const cal = [
                   <span class="plat-vdash h-[30px] text-[#a7a7a5]" />
                   <div class="flex w-full items-center gap-2.5">
                     <span class="flex size-[84px] shrink-0 items-center justify-center rounded-[24px] bg-[radial-gradient(circle,#fff_35%,#dfebfd)] shadow-[0_1px_7px_0_rgb(50_25_4/0.05),0_2px_31px_0_rgb(50_25_4/0.05)]">
-                      <svg class="size-[38px]" viewBox="0 0 38 38" fill="none" stroke="#071A31" stroke-width="2.37" stroke-linejoin="round"><path d="M19 5.25 7.12 10v8.7c0 7.29 5.07 13.15 11.88 15.05 6.8-1.9 11.87-7.76 11.87-15.05V10L19 5.25Z" /><path d="m13.93 19.5 3.48 3.48 6.81-6.97" /></svg>
+                      {bcmsIcon(bcmsHome, "section-icon-9", <svg class="size-[38px]" viewBox="0 0 38 38" fill="none" stroke="#071A31" stroke-width="2.37" stroke-linejoin="round" data-bcms-field="section-icon-9" data-bcms-kind="image"><path d="M19 5.25 7.12 10v8.7c0 7.29 5.07 13.15 11.88 15.05 6.8-1.9 11.87-7.76 11.87-15.05V10L19 5.25Z" /><path d="m13.93 19.5 3.48 3.48 6.81-6.97" /></svg>, (src) => <img src={src} alt="" class="size-[38px]" data-bcms-field="section-icon-9" data-bcms-kind="image" />, "11pkbfo")}
                     </span>
                     <span class="plat-dash w-10 text-[#a7a7a5]" />
                     <div class={`${chip} flex w-[170px] items-center gap-2.5 py-3 pr-[18px] pl-3`}>
                       <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink-2 shadow-[0_1px_2px_0_rgb(50_25_4/0.05),0_10px_28px_0_rgb(50_25_4/0.07)]">
-                        <svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="#FCFBF8" stroke-width="1.8" stroke-linecap="round"><path d="M6 .75v10.5M.75 6h10.5" /></svg>
+                        {bcmsIcon(bcmsHome, "section-icon-10", <svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="#FCFBF8" stroke-width="1.8" stroke-linecap="round" data-bcms-field="section-icon-10" data-bcms-kind="image"><path d="M6 .75v10.5M.75 6h10.5" /></svg>, (src) => <img src={src} alt="" class="size-3" data-bcms-field="section-icon-10" data-bcms-kind="image" />, "lh0lrm")}
                       </span>
                       <span>
                         <span class={name}>{c.safety.line.name}</span>
