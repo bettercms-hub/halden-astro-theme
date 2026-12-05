@@ -95,9 +95,9 @@ const label = "font-mono text-xs leading-4 font-medium tracking-[0.08em] text-bo
     <div class="flex items-center gap-4">
       <AuthorAvatar author={data.author} size={40} class="bg-violet-tint" />
       <div class="flex flex-col gap-0.5">
-        <p class="text-base leading-[21px] font-medium text-ink-2">{data.author.name}</p>
+        <p class="text-base leading-[21px] font-medium text-ink-2" data-bcms-field="author.name">{data.author.name}</p>
         <p class="text-sm leading-[18px] text-body">
-          <time datetime={data.date}>{formatDate(data.date)}</time> · {data.readingTime}
+          <time datetime={data.date}>{formatDate(data.date)}</time> · <span data-bcms-field="readingTime">{data.readingTime}</span>
         </p>
       </div>
     </div>

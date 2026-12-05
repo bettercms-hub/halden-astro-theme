@@ -12,9 +12,9 @@ const { data } = Astro.props.post;
 
 <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-[18px] text-muted">
   <AuthorAvatar author={data.author} />
-  <span class="font-medium text-ink">{data.author.name}</span>
+  <span class="font-medium text-ink" data-bcms-entry-field="author.name">{data.author.name}</span>
   <span aria-hidden="true">·</span>
-  <time datetime={data.date}>{formatDate(data.date)}</time>
+  <time datetime={data.date} data-bcms-entry-from="date|format">{formatDate(data.date)}</time>
   <span aria-hidden="true">·</span>
-  <span>{data.readingTime}</span>
+  <span data-bcms-entry-field="readingTime">{data.readingTime}</span>
 </p>
