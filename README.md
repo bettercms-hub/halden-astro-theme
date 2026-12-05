@@ -2,7 +2,7 @@
 
 A free, open-source Astro theme for healthcare, health-tech and AI SaaS websites. Clean, calm design with a dark hero, product mockups built in HTML, smooth scroll animations, an MDX blog and legal pages. Fast, accessible and easy to rebrand.
 
-![Halden Astro theme preview](.github/preview.png)
+![Halden Astro theme preview](https://cdn.bettercms.ai/media/20f621da-c2df-4696-9b6d-04ea1de7fee5/preview.png?v=1)
 
 **Live demo:** https://halden-astro-theme.vercel.app
 
