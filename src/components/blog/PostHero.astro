@@ -17,7 +17,7 @@ const p = postPage;
       <ol class="flex items-center gap-2 text-sm leading-[18px] text-body">
         <li><a href={p.breadcrumb.href} class="font-medium text-brand-deep hover:underline">{p.breadcrumb.label}</a></li>
         <li aria-hidden="true">/</li>
-        <li aria-current="page">{data.category}</li>
+        <li aria-current="page" data-bcms-field="category">{data.category}</li>
       </ol>
     </nav>
     <div class="flex max-w-[838px] flex-col items-center gap-5">

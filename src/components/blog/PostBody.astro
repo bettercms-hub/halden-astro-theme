@@ -30,8 +30,8 @@ const { tags } = post.data;
       {
         tags.length > 0 && (
           <ul class="flex flex-wrap gap-2 pt-4" aria-label={postPage.tagsLabel}>
-            {tags.map((tag) => (
-              <li class="flex min-h-8 items-center rounded-pill border border-ink-2/12 px-3.5 text-sm leading-[18px] font-medium text-body">{tag}</li>
+            {tags.map((tag, i) => (
+              <li class="flex min-h-8 items-center rounded-pill border border-ink-2/12 px-3.5 text-sm leading-[18px] font-medium text-body" data-bcms-field={`tags[${i}]`}>{tag}</li>
             ))}
           </ul>
         )
