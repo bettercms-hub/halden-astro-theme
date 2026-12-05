@@ -67,8 +67,8 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
           ))
         }
       </ul>
-      <a href={siteConfig.cta.href} class={buttonClasses({ variant: "dark", size: "md", className: "menu-item mt-5 w-full rounded-[14px]" })}>
-        {siteConfig.cta.label}
+      <a href={bcmsLayout("navigation:derived.nav-button.href", siteConfig.cta.href, "href")} class={buttonClasses({ variant: "dark", size: "md", className: "menu-item mt-5 w-full rounded-[14px]" })} data-bcms-layout-field="layout:navigation:derived.nav-button.label" data-bcms-kind="text" data-bcms-props="layout:navigation:derived.nav-button.href|url|href">
+        {bcmsLayout("navigation:derived.nav-button.label", siteConfig.cta.label)}
       </a>
     </nav>
   </div>
