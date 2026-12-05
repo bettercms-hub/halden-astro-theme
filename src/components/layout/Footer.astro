@@ -61,8 +61,8 @@ const linkClass = "flex w-fit min-h-11 items-center text-[17px] leading-[22px] t
           ))
         }
         <li>
-          <a href={`mailto:${siteConfig.email}`} class="inline-flex min-h-11 items-center text-sm font-medium text-ink-2 hover:text-brand">
-            {siteConfig.email}
+          <a href={bcmsLayout("footer:derived.footer-link-href", `mailto:${siteConfig.email}`, "href")} data-bcms-props="layout:footer:derived.footer-link-href|url|href" class="inline-flex min-h-11 items-center text-sm font-medium text-ink-2 hover:text-brand" data-bcms-layout-field="layout:footer:derived.footer-link" data-bcms-kind="text" data-bcms-label="Email">
+            {bcmsLayout("footer:derived.footer-link", siteConfig.email)}
           </a>
         </li>
       </ul>
