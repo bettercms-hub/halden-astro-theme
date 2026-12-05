@@ -1,5 +1,5 @@
 ---
-import { bcmsLayout } from "../../bcms-content";
+import { bcmsIcon, bcmsLayout } from "../../bcms-content";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import LogoMark from "./LogoMark.astro";
@@ -12,6 +12,6 @@ const { class: className } = Astro.props;
 ---
 
 <a href={bcmsLayout("logo:logo.link.href", "/", "href")} class={cn("inline-flex min-h-11 items-center gap-[11px] rounded-lg", className)} aria-label={`${siteConfig.name} – home`} data-bcms-props="layout:logo:logo.link.href|url|href">
-  <LogoMark class="size-6 text-brand-bright" />
+  {bcmsIcon(null, "logo:logo.mark", <LogoMark class="size-6 text-brand-bright" data-bcms-layout-field="layout:logo:logo.mark" data-bcms-kind="image" />, (src) => <img src={src} alt="" class="size-6" data-bcms-layout-field="layout:logo:logo.mark" data-bcms-kind="image" />, "logo-mark")}
   <span class="text-[21px] leading-[27px] font-semibold tracking-[-0.02em] text-ink">{siteConfig.name}</span>
 </a>
