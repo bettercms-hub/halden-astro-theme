@@ -31,7 +31,7 @@ const link =
       <ul class="flex items-center gap-1">
         <li class="relative" data-dropdown>
           <button type="button" class={cn(link, "gap-1.5 text-ink-2")} aria-expanded="false" aria-controls="pages-menu" data-dropdown-toggle>
-            {pagesLabel}
+            <span data-bcms-layout-field="layout:navigation:derived.nav-button-label" data-bcms-kind="text">{bcmsLayout("navigation:derived.nav-button-label", pagesLabel)}</span>
             <svg class="size-3.5 transition-transform duration-300 ease-out-expo [[aria-expanded=true]>&]:rotate-180" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
               <path d="M12.63 4.667 7 10.296 1.37 4.667l.83-.829L7 8.645l4.8-4.8.83.822Z"></path>
             </svg>
@@ -84,7 +84,7 @@ const link =
     </nav>
 
     <div class="flex items-center gap-2">
-      <div class="hidden lg:block"><Button href={siteConfig.cta.href} variant="dark">{siteConfig.cta.label}</Button></div>
+      <div class="hidden lg:block"><Button href={bcmsLayout("navigation:derived.nav-button.href", siteConfig.cta.href, "href")} variant="dark" data-bcms-layout-field="layout:navigation:derived.nav-button.label" data-bcms-kind="text" data-bcms-props="layout:navigation:derived.nav-button.href|url|href">{bcmsLayout("navigation:derived.nav-button.label", siteConfig.cta.label)}</Button></div>
       <MobileMenu />
     </div>
   </div>
