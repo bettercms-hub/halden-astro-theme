@@ -1,4 +1,5 @@
 ---
+import { bcmsLayout } from "../../bcms-content";
 import LogoMark from "@/components/ui/LogoMark.astro";
 import { siteConfig } from "@/config/site";
 import { isExternal } from "@/lib/utils";
@@ -10,7 +11,7 @@ const linkClass = "flex w-fit min-h-11 items-center text-[17px] leading-[22px] t
 <footer class="relative overflow-hidden bg-surface">
   <!-- Link columns: full width with 96px sides (as Framer); 5 × 224px, 32px gap at 1440 -->
   <div class="px-4 pt-16 sm:px-6 lg:px-12 lg:pt-[104px] xl:px-24">
-    <nav aria-label="Footer" class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+    <nav aria-label={bcmsLayout("footer:grid.aria", "Footer")} class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5" data-bcms-props="layout:footer:grid.aria|text|aria-label">
       {
         columns.map((col) => (
           <div>

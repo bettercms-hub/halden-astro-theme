@@ -1,0 +1,215 @@
+{
+  "runs": [
+    {
+      "id": "791623d7-273c-4b96-9c7c-447a60c29f2f",
+      "at": "2026-12-05T17:42:16.604Z",
+      "base": "02c805435d9e46322565d99e3eb5acc0728f753a",
+      "branch": "bettercms/editable",
+      "routes": "/,/blog,/blog/a-week-behind-a-pediatric-front-desk,/blog/fill-same-day-cancellations-before-lunch,/blog/halden-now-speaks-30-languages,/blog/how-a-dermatology-clinic-stopped-losing-monday-mornings,/blog/prescription-refill-calls-handled-safely,/blog/referral-faxes-read-and-booked,/blog/the-real-cost-of-a-missed-patient-call,/blog/what-your-hipaa-baa-should-actually-cover",
+      "oneTable": true,
+      "briefDigest": "sha256:168c4ee01672cea0861d8b9bc7d8243bad7ae78b3d979de3a030b35092671eac",
+      "files": [
+        "bcms-content/blog.json",
+        "bcms-content/home.json",
+        "bcms-content/layout.json",
+        "src/bcms-content.ts",
+        "src/components/blog/BlogHero.astro",
+        "src/components/blog/BlogPosts.astro",
+        "src/components/blog/PostCard.astro",
+        "src/components/home/Results.astro",
+        "src/components/home/Security.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/layout/Header.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/ui/Logo.astro",
+        "src/layouts/BaseLayout.astro",
+        "src/bcms-content.types.ts"
+      ],
+      "coverage": {
+        "literals": 7,
+        "bound": 7
+      },
+      "renderEqual": [
+        "/",
+        "/404",
+        "/about",
+        "/blog",
+        "/blog/a-week-behind-a-pediatric-front-desk",
+        "/blog/fill-same-day-cancellations-before-lunch",
+        "/blog/halden-now-speaks-30-languages",
+        "/blog/how-a-dermatology-clinic-stopped-losing-monday-mornings",
+        "/blog/prescription-refill-calls-handled-safely",
+        "/blog/referral-faxes-read-and-booked",
+        "/blog/the-real-cost-of-a-missed-patient-call",
+        "/blog/what-your-hipaa-baa-should-actually-cover",
+        "/book-a-demo",
+        "/platform",
+        "/pricing",
+        "/privacy-policy",
+        "/security",
+        "/terms-of-service"
+      ],
+      "ms": {
+        "build": 11672,
+        "bind": 8235,
+        "render": 1229
+      }
+    },
+    {
+      "id": "2ee32734-ed3d-4f13-8d30-b93d62ddf0a4",
+      "kind": "sectionize",
+      "at": "2026-12-05T17:44:16.052Z",
+      "from": "b90f32a5b4c5d6a1249272c90dc8352686085c6b",
+      "branch": "bettercms/editable",
+      "files": [
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/index.astro",
+        "package.json"
+      ],
+      "pages": [
+        {
+          "page": "blog",
+          "template": true,
+          "file": "src/pages/blog/[slug].astro",
+          "sections": [
+            {
+              "id": "sec1",
+              "name": "Post header",
+              "sectionType": "post-hero",
+              "component": "src/components/blog/PostHero.astro"
+            },
+            {
+              "id": "sec2",
+              "name": "Cover image",
+              "sectionType": "post-cover",
+              "component": "src/components/blog/PostCover.astro"
+            },
+            {
+              "id": "sec3",
+              "name": "Article body",
+              "sectionType": "post-body",
+              "component": "src/components/blog/PostBody.astro"
+            },
+            {
+              "id": "sec4",
+              "name": "Related posts",
+              "sectionType": "related-posts",
+              "component": "src/components/blog/RelatedPosts.astro"
+            },
+            {
+              "id": "sec5",
+              "name": "Closing CTA",
+              "sectionType": "cta-band",
+              "component": "src/components/sections/CtaBand.astro"
+            }
+          ]
+        },
+        {
+          "page": "blog",
+          "file": "src/pages/blog/index.astro",
+          "sections": [
+            {
+              "id": "sec0",
+              "name": "Blog hero",
+              "sectionType": "blog-hero",
+              "component": "src/components/blog/BlogHero.astro"
+            },
+            {
+              "id": "sec1",
+              "name": "Post list",
+              "sectionType": "blog-posts",
+              "component": "src/components/blog/BlogPosts.astro"
+            },
+            {
+              "id": "sec2",
+              "name": "Closing CTA",
+              "sectionType": "cta-band",
+              "component": "src/components/sections/CtaBand.astro"
+            }
+          ]
+        },
+        {
+          "page": "home",
+          "file": "src/pages/index.astro",
+          "sections": [
+            {
+              "id": "sec0",
+              "name": "Hero",
+              "sectionType": "hero",
+              "component": "src/components/home/Hero.astro"
+            },
+            {
+              "id": "sec1",
+              "name": "Resolution stats",
+              "sectionType": "resolved",
+              "component": "src/components/home/Resolved.astro"
+            },
+            {
+              "id": "sec2",
+              "name": "Results",
+              "sectionType": "results",
+              "component": "src/components/home/Results.astro"
+            },
+            {
+              "id": "sec3",
+              "name": "How it works",
+              "sectionType": "how-it-works",
+              "component": "src/components/home/HowItWorks.astro"
+            },
+            {
+              "id": "sec4",
+              "name": "Platform features",
+              "sectionType": "platform",
+              "component": "src/components/home/Platform.astro"
+            },
+            {
+              "id": "sec5",
+              "name": "Security",
+              "sectionType": "security",
+              "component": "src/components/home/Security.astro"
+            },
+            {
+              "id": "sec6",
+              "name": "FAQ",
+              "sectionType": "faq",
+              "component": "src/components/sections/Faq.astro"
+            },
+            {
+              "id": "sec7",
+              "name": "Closing CTA",
+              "sectionType": "cta-band",
+              "component": "src/components/sections/CtaBand.astro"
+            }
+          ]
+        }
+      ],
+      "renderEqual": [
+        "/",
+        "/404",
+        "/about",
+        "/blog",
+        "/blog/a-week-behind-a-pediatric-front-desk",
+        "/blog/fill-same-day-cancellations-before-lunch",
+        "/blog/halden-now-speaks-30-languages",
+        "/blog/how-a-dermatology-clinic-stopped-losing-monday-mornings",
+        "/blog/prescription-refill-calls-handled-safely",
+        "/blog/referral-faxes-read-and-booked",
+        "/blog/the-real-cost-of-a-missed-patient-call",
+        "/blog/what-your-hipaa-baa-should-actually-cover",
+        "/book-a-demo",
+        "/platform",
+        "/pricing",
+        "/privacy-policy",
+        "/security",
+        "/terms-of-service"
+      ],
+      "ms": {
+        "build": 5083,
+        "wrap": 2044,
+        "install": 7957,
+        "render": 1064
+      }
+    }
+  ]
+}
