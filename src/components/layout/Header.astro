@@ -1,5 +1,5 @@
 ---
-import { bcmsIcon, bcmsLayout } from "../../bcms-content";
+import { bcmsIcon, bcmsLayout, bcmsLayoutRows } from "../../bcms-content";
 import Button from "@/components/ui/Button.astro";
 import Logo from "@/components/ui/Logo.astro";
 import { siteConfig } from "@/config/site";
@@ -13,7 +13,8 @@ import MobileMenu from "./MobileMenu.astro";
  * Like Framer, it slides away while scrolling down and comes back on any scroll up (320ms).
  */
 const pathname = Astro.url.pathname;
-const { main, pages, pagesLabel } = siteConfig.nav;
+const { main, pagesLabel } = siteConfig.nav;
+const pages = bcmsLayoutRows<{ label: string; href: string }>("navigation:derived.nav-links", [...siteConfig.nav.pages], { label: "link", href: ["link-href", "href"] });
 const link =
   "relative flex min-h-11 items-center rounded-xl px-3 text-nav text-ink transition-colors duration-200 hover:text-brand aria-[current=page]:text-brand";
 ---
@@ -42,14 +43,15 @@ const link =
           >
             <ul class="grid grid-cols-2 gap-0.5">
               {
-                pages.map((page) => (
+                pages.map((page, i) => (
                   <li>
                     <a
                       href={page.href}
+                      data-bcms-props={`layout:navigation:derived.nav-links[${i}].link-href|url|href`}
                       aria-current={isActivePath(pathname, page.href) && page.href !== "/404" ? "page" : undefined}
                       class="group/item flex min-h-11 items-center justify-between rounded-chip px-3 text-[15px] text-ink transition-colors duration-200 hover:bg-sky-tint aria-[current=page]:text-brand"
                     >
-                      {page.label}
+                      <span data-bcms-layout-field={`layout:navigation:derived.nav-links[${i}].link`}>{page.label}</span>
                       {bcmsIcon(null, "navigation:derived.nav-icon", <svg
                         class="size-3.5 -translate-x-1 text-brand opacity-0 transition-[opacity,translate] duration-300 ease-out-expo group-hover/item:translate-x-0 group-hover/item:opacity-100"
                         viewBox="0 0 14 14"

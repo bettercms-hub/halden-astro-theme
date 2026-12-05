@@ -49,7 +49,7 @@ const bars: [number, string][] = [
       <div class="mx-auto lg:max-w-[calc(1248px*var(--flow-s))]">
       <div class="max-w-[760px]">
         <h1 id="hero-title" class="hero-h1 text-display font-medium text-white" data-split="chars">
-          {hero.titleStart}{" "}<span class="hero-wave" aria-hidden="true">{bars.map(([h, c], i) => <span style={`--h:${h}px;--c:${c};--i:${i}`} />)}</span>{" "}{hero.titleEnd}{" "}<br class="hidden md:inline" />{hero.titleLine2}
+          <span>{hero.titleStart}</span>{" "}<span class="hero-wave" aria-hidden="true">{bars.map(([h, c], i) => <span style={`--h:${h}px;--c:${c};--i:${i}`} />)}</span>{" "}<span>{hero.titleEnd}</span>{" "}<br class="hidden md:inline" /><span>{hero.titleLine2}</span>
         </h1>
         <p class="mt-5 max-w-[663px] text-lead text-white/82" data-split="words">{hero.description}</p>
         <div class="mt-8 flex flex-wrap gap-3 sm:mt-[35px]">
