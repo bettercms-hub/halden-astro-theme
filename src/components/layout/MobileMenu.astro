@@ -1,4 +1,5 @@
 ---
+import { bcmsLayout } from "../../bcms-content";
 import { buttonClasses } from "@/lib/button";
 import { siteConfig } from "@/config/site";
 import { cn, isActivePath } from "@/lib/utils";
@@ -21,8 +22,8 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
   data-menu-toggle
   aria-expanded="false"
   aria-controls="mobile-menu"
-  aria-label="Open menu"
-  class="group relative -mr-1.5 flex size-11 items-center justify-center rounded-xl text-ink transition-colors hover:bg-sky-tint lg:hidden"
+  aria-label={bcmsLayout("mobile-menu:group.aria", "Open menu")}
+  class="group relative -mr-1.5 flex size-11 items-center justify-center rounded-xl text-ink transition-colors hover:bg-sky-tint lg:hidden" data-bcms-props="layout:mobile-menu:group.aria|text|aria-label"
 >
   <span class={cn(bar, "top-[17px] group-aria-expanded:top-[21px] group-aria-expanded:rotate-45")}></span>
   <span class={cn(bar, "top-[25px] group-aria-expanded:top-[21px] group-aria-expanded:-rotate-45")}></span>
@@ -38,7 +39,7 @@ const item = "menu-item flex min-h-11 items-center text-base text-ink transition
   inert
 >
   <div class="overflow-hidden">
-    <nav aria-label="Mobile" class="max-h-[calc(100dvh-4rem)] overflow-y-auto px-5 pt-1.5 pb-6">
+    <nav aria-label={bcmsLayout("mobile-menu:max-h--calc-100dvh-4rem.aria", "Mobile")} class="max-h-[calc(100dvh-4rem)] overflow-y-auto px-5 pt-1.5 pb-6" data-bcms-props="layout:mobile-menu:max-h--calc-100dvh-4rem.aria|text|aria-label">
       <ul class="flex flex-col">
         {
           links.map((link) => (

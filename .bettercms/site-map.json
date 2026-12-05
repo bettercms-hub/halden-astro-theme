@@ -1,0 +1,3981 @@
+{
+  "version": 3,
+  "toolVersion": "0.56.0",
+  "sha": "02c805435d9e46322565d99e3eb5acc0728f753a",
+  "framework": "astro",
+  "build": {
+    "command": "npm run build",
+    "outDir": "dist"
+  },
+  "templates": [
+    {
+      "id": "src/pages/404.astro",
+      "file": "src/pages/404.astro",
+      "pattern": "/404",
+      "routes": [
+        "/404"
+      ],
+      "components": [
+        "src/layouts/BaseLayout.astro",
+        "src/components/JsonLd.astro",
+        "src/components/layout/Header.astro",
+        "src/components/ui/Logo.astro",
+        "src/components/ui/LogoMark.astro",
+        "src/components/ui/Button.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/ui/TextEffects.astro"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "collection": null,
+      "sections": [
+        {
+          "id": "sec0",
+          "file": "src/pages/404.astro",
+          "start": 403,
+          "end": 1909,
+          "line": 12,
+          "kind": "element",
+          "sectionType": "nf",
+          "label": "Nf",
+          "fields": [],
+          "component": null,
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec1",
+          "file": "src/pages/404.astro",
+          "start": 1912,
+          "end": 1927,
+          "line": 39,
+          "kind": "component",
+          "sectionType": "text-effects",
+          "label": "Text effects",
+          "fields": [],
+          "component": "src/components/ui/TextEffects.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/blog/[slug].astro",
+            "src/pages/blog/index.astro",
+            "src/pages/book-a-demo.astro",
+            "src/pages/index.astro",
+            "src/pages/pricing.astro",
+            "src/pages/privacy-policy.astro",
+            "src/pages/security.astro",
+            "src/pages/terms-of-service.astro"
+          ],
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "src/pages/about.astro",
+      "file": "src/pages/about.astro",
+      "pattern": "/about",
+      "routes": [
+        "/about"
+      ],
+      "components": [
+        "src/layouts/BaseLayout.astro",
+        "src/components/JsonLd.astro",
+        "src/components/layout/Header.astro",
+        "src/components/ui/Logo.astro",
+        "src/components/ui/LogoMark.astro",
+        "src/components/ui/Button.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/about/AboutHero.astro",
+        "src/components/about/SplitText.astro",
+        "src/components/ui/PlayIcon.astro",
+        "src/components/about/Story.astro",
+        "src/components/ui/Container.astro",
+        "src/components/ui/Eyebrow.astro",
+        "src/components/about/Values.astro",
+        "src/components/about/History.astro",
+        "src/components/about/TrustedBy.astro",
+        "src/components/about/Press.astro",
+        "src/components/sections/CtaBand.astro"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "collection": null,
+      "sections": [
+        {
+          "id": "sec0",
+          "file": "src/pages/about.astro",
+          "start": 565,
+          "end": 578,
+          "line": 14,
+          "kind": "component",
+          "sectionType": "about-hero",
+          "label": "About hero",
+          "fields": [],
+          "component": "src/components/about/AboutHero.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec1",
+          "file": "src/pages/about.astro",
+          "start": 581,
+          "end": 590,
+          "line": 15,
+          "kind": "component",
+          "sectionType": "story",
+          "label": "Story",
+          "fields": [],
+          "component": "src/components/about/Story.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec2",
+          "file": "src/pages/about.astro",
+          "start": 593,
+          "end": 603,
+          "line": 16,
+          "kind": "component",
+          "sectionType": "values",
+          "label": "Values",
+          "fields": [],
+          "component": "src/components/about/Values.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec3",
+          "file": "src/pages/about.astro",
+          "start": 606,
+          "end": 617,
+          "line": 17,
+          "kind": "component",
+          "sectionType": "history",
+          "label": "History",
+          "fields": [],
+          "component": "src/components/about/History.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec4",
+          "file": "src/pages/about.astro",
+          "start": 620,
+          "end": 633,
+          "line": 18,
+          "kind": "component",
+          "sectionType": "trusted-by",
+          "label": "Trusted by",
+          "fields": [],
+          "component": "src/components/about/TrustedBy.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec5",
+          "file": "src/pages/about.astro",
+          "start": 636,
+          "end": 645,
+          "line": 19,
+          "kind": "component",
+          "sectionType": "press",
+          "label": "Press",
+          "fields": [],
+          "component": "src/components/about/Press.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec6",
+          "file": "src/pages/about.astro",
+          "start": 648,
+          "end": 659,
+          "line": 20,
+          "kind": "component",
+          "sectionType": "cta-band",
+          "label": "Cta band",
+          "fields": [],
+          "component": "src/components/sections/CtaBand.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/blog/index.astro",
+            "src/pages/index.astro",
+            "src/pages/platform.astro",
+            "src/pages/pricing.astro",
+            "src/pages/security.astro"
+          ],
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "src/pages/blog/[slug].astro",
+      "file": "src/pages/blog/[slug].astro",
+      "pattern": "/blog/[slug]",
+      "routes": [
+        "/blog/a-week-behind-a-pediatric-front-desk",
+        "/blog/fill-same-day-cancellations-before-lunch",
+        "/blog/halden-now-speaks-30-languages",
+        "/blog/how-a-dermatology-clinic-stopped-losing-monday-mornings",
+        "/blog/prescription-refill-calls-handled-safely",
+        "/blog/referral-faxes-read-and-booked",
+        "/blog/the-real-cost-of-a-missed-patient-call",
+        "/blog/what-your-hipaa-baa-should-actually-cover"
+      ],
+      "components": [
+        "src/layouts/BaseLayout.astro",
+        "src/components/JsonLd.astro",
+        "src/components/layout/Header.astro",
+        "src/components/ui/Logo.astro",
+        "src/components/ui/LogoMark.astro",
+        "src/components/ui/Button.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/blog/PostHero.astro",
+        "src/components/ui/Container.astro",
+        "src/components/blog/PostCover.astro",
+        "src/components/blog/PostBody.astro",
+        "src/components/blog/PostAside.astro",
+        "src/components/blog/AuthorAvatar.astro",
+        "src/components/blog/AuthorBox.astro",
+        "src/components/mdx/TocSpy.astro",
+        "src/components/blog/RelatedPosts.astro",
+        "src/components/ui/Eyebrow.astro",
+        "src/components/blog/PostCard.astro",
+        "src/components/blog/PostMeta.astro",
+        "src/components/sections/CtaBand.astro",
+        "src/components/ui/PlayIcon.astro",
+        "src/components/ui/TextEffects.astro"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "collection": "blog",
+      "sections": [
+        {
+          "id": "sec1",
+          "file": "src/pages/blog/[slug].astro",
+          "start": 2610,
+          "end": 2634,
+          "line": 71,
+          "kind": "component",
+          "sectionType": "post-hero",
+          "label": "Post hero",
+          "fields": [],
+          "component": "src/components/blog/PostHero.astro",
+          "props": [
+            "post"
+          ],
+          "repeats": [],
+          "variants": [
+            "src/components/blog/PostCover.astro"
+          ]
+        },
+        {
+          "id": "sec2",
+          "file": "src/pages/blog/[slug].astro",
+          "start": 2637,
+          "end": 2662,
+          "line": 72,
+          "kind": "component",
+          "sectionType": "post-cover",
+          "label": "Post cover",
+          "fields": [],
+          "component": "src/components/blog/PostCover.astro",
+          "props": [
+            "post"
+          ],
+          "repeats": [],
+          "variants": [
+            "src/components/blog/PostHero.astro"
+          ]
+        },
+        {
+          "id": "sec3",
+          "file": "src/pages/blog/[slug].astro",
+          "start": 2665,
+          "end": 2763,
+          "line": 73,
+          "kind": "component",
+          "sectionType": "post-body",
+          "label": "Post body",
+          "fields": [],
+          "component": "src/components/blog/PostBody.astro",
+          "props": [
+            "post",
+            "url",
+            "headings"
+          ],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec4",
+          "file": "src/pages/blog/[slug].astro",
+          "start": 2766,
+          "end": 2798,
+          "line": 76,
+          "kind": "component",
+          "sectionType": "related-posts",
+          "label": "Related posts",
+          "fields": [],
+          "component": "src/components/blog/RelatedPosts.astro",
+          "props": [
+            "posts"
+          ],
+          "repeats": [],
+          "variants": [
+            "src/components/blog/BlogHero.astro",
+            "src/components/blog/BlogPosts.astro"
+          ]
+        },
+        {
+          "id": "sec5",
+          "file": "src/pages/blog/[slug].astro",
+          "start": 2900,
+          "end": 2968,
+          "line": 78,
+          "kind": "element",
+          "sectionType": "mx-auto",
+          "label": "Mx auto",
+          "fields": [],
+          "component": null,
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec6",
+          "file": "src/pages/blog/[slug].astro",
+          "start": 2971,
+          "end": 2986,
+          "line": 81,
+          "kind": "component",
+          "sectionType": "text-effects",
+          "label": "Text effects",
+          "fields": [],
+          "component": "src/components/ui/TextEffects.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/404.astro",
+            "src/pages/blog/index.astro",
+            "src/pages/book-a-demo.astro",
+            "src/pages/index.astro",
+            "src/pages/pricing.astro",
+            "src/pages/privacy-policy.astro",
+            "src/pages/security.astro",
+            "src/pages/terms-of-service.astro"
+          ],
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "src/pages/blog/index.astro",
+      "file": "src/pages/blog/index.astro",
+      "pattern": "/blog",
+      "routes": [
+        "/blog"
+      ],
+      "components": [
+        "src/layouts/BaseLayout.astro",
+        "src/components/JsonLd.astro",
+        "src/components/layout/Header.astro",
+        "src/components/ui/Logo.astro",
+        "src/components/ui/LogoMark.astro",
+        "src/components/ui/Button.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/blog/BlogHero.astro",
+        "src/components/ui/Container.astro",
+        "src/components/blog/PostCard.astro",
+        "src/components/blog/PostMeta.astro",
+        "src/components/blog/AuthorAvatar.astro",
+        "src/components/blog/BlogPosts.astro",
+        "src/components/blog/Newsletter.astro",
+        "src/components/sections/CtaBand.astro",
+        "src/components/ui/Eyebrow.astro",
+        "src/components/ui/PlayIcon.astro",
+        "src/components/ui/TextEffects.astro"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "collection": null,
+      "sections": [
+        {
+          "id": "sec0",
+          "file": "src/pages/blog/index.astro",
+          "start": 727,
+          "end": 757,
+          "line": 17,
+          "kind": "component",
+          "sectionType": "blog-hero",
+          "label": "Blog hero",
+          "fields": [],
+          "component": "src/components/blog/BlogHero.astro",
+          "props": [
+            "posts"
+          ],
+          "repeats": [],
+          "variants": [
+            "src/components/blog/BlogPosts.astro",
+            "src/components/blog/RelatedPosts.astro"
+          ]
+        },
+        {
+          "id": "sec1",
+          "file": "src/pages/blog/index.astro",
+          "start": 760,
+          "end": 787,
+          "line": 18,
+          "kind": "component",
+          "sectionType": "blog-posts",
+          "label": "Blog posts",
+          "fields": [],
+          "component": "src/components/blog/BlogPosts.astro",
+          "props": [
+            "posts"
+          ],
+          "repeats": [],
+          "variants": [
+            "src/components/blog/BlogHero.astro",
+            "src/components/blog/RelatedPosts.astro"
+          ]
+        },
+        {
+          "id": "sec2",
+          "file": "src/pages/blog/index.astro",
+          "start": 790,
+          "end": 801,
+          "line": 19,
+          "kind": "component",
+          "sectionType": "cta-band",
+          "label": "Cta band",
+          "fields": [],
+          "component": "src/components/sections/CtaBand.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/about.astro",
+            "src/pages/index.astro",
+            "src/pages/platform.astro",
+            "src/pages/pricing.astro",
+            "src/pages/security.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec3",
+          "file": "src/pages/blog/index.astro",
+          "start": 804,
+          "end": 819,
+          "line": 20,
+          "kind": "component",
+          "sectionType": "text-effects",
+          "label": "Text effects",
+          "fields": [],
+          "component": "src/components/ui/TextEffects.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/404.astro",
+            "src/pages/blog/[slug].astro",
+            "src/pages/book-a-demo.astro",
+            "src/pages/index.astro",
+            "src/pages/pricing.astro",
+            "src/pages/privacy-policy.astro",
+            "src/pages/security.astro",
+            "src/pages/terms-of-service.astro"
+          ],
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "src/pages/book-a-demo.astro",
+      "file": "src/pages/book-a-demo.astro",
+      "pattern": "/book-a-demo",
+      "routes": [
+        "/book-a-demo"
+      ],
+      "components": [
+        "src/layouts/BaseLayout.astro",
+        "src/components/JsonLd.astro",
+        "src/components/layout/Header.astro",
+        "src/components/ui/Logo.astro",
+        "src/components/ui/LogoMark.astro",
+        "src/components/ui/Button.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/ui/Container.astro",
+        "src/components/demo/DemoIntro.astro",
+        "src/components/demo/CheckIcon.astro",
+        "src/components/demo/DemoForm.astro",
+        "src/components/ui/TextEffects.astro"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "collection": null,
+      "sections": [
+        {
+          "id": "sec0",
+          "file": "src/pages/book-a-demo.astro",
+          "start": 489,
+          "end": 726,
+          "line": 12,
+          "kind": "element",
+          "sectionType": "py-12",
+          "label": "Py 12",
+          "fields": [],
+          "component": null,
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec1",
+          "file": "src/pages/book-a-demo.astro",
+          "start": 729,
+          "end": 744,
+          "line": 18,
+          "kind": "component",
+          "sectionType": "text-effects",
+          "label": "Text effects",
+          "fields": [],
+          "component": "src/components/ui/TextEffects.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/404.astro",
+            "src/pages/blog/[slug].astro",
+            "src/pages/blog/index.astro",
+            "src/pages/index.astro",
+            "src/pages/pricing.astro",
+            "src/pages/privacy-policy.astro",
+            "src/pages/security.astro",
+            "src/pages/terms-of-service.astro"
+          ],
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "src/pages/index.astro",
+      "file": "src/pages/index.astro",
+      "pattern": "/",
+      "routes": [
+        "/"
+      ],
+      "components": [
+        "src/layouts/BaseLayout.astro",
+        "src/components/JsonLd.astro",
+        "src/components/layout/Header.astro",
+        "src/components/ui/Logo.astro",
+        "src/components/ui/LogoMark.astro",
+        "src/components/ui/Button.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/home/Hero.astro",
+        "src/components/ui/PlayIcon.astro",
+        "src/components/home/HeroFlow.astro",
+        "src/components/home/Resolved.astro",
+        "src/components/home/Results.astro",
+        "src/components/ui/Eyebrow.astro",
+        "src/components/home/HowItWorks.astro",
+        "src/components/home/JobVisual.astro",
+        "src/components/home/Platform.astro",
+        "src/components/home/Security.astro",
+        "src/components/sections/Faq.astro",
+        "src/components/ui/Container.astro",
+        "src/components/ui/SectionHeading.astro",
+        "src/components/sections/CtaBand.astro",
+        "src/components/ui/TextEffects.astro"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "collection": null,
+      "sections": [
+        {
+          "id": "sec0",
+          "file": "src/pages/index.astro",
+          "start": 722,
+          "end": 730,
+          "line": 19,
+          "kind": "component",
+          "sectionType": "hero",
+          "label": "Hero",
+          "fields": [],
+          "component": "src/components/home/Hero.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec1",
+          "file": "src/pages/index.astro",
+          "start": 733,
+          "end": 745,
+          "line": 20,
+          "kind": "component",
+          "sectionType": "resolved",
+          "label": "Resolved",
+          "fields": [],
+          "component": "src/components/home/Resolved.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec2",
+          "file": "src/pages/index.astro",
+          "start": 748,
+          "end": 759,
+          "line": 21,
+          "kind": "component",
+          "sectionType": "results",
+          "label": "Results",
+          "fields": [],
+          "component": "src/components/home/Results.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec3",
+          "file": "src/pages/index.astro",
+          "start": 762,
+          "end": 776,
+          "line": 22,
+          "kind": "component",
+          "sectionType": "how-it-works",
+          "label": "How it works",
+          "fields": [],
+          "component": "src/components/home/HowItWorks.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec4",
+          "file": "src/pages/index.astro",
+          "start": 779,
+          "end": 791,
+          "line": 23,
+          "kind": "component",
+          "sectionType": "platform",
+          "label": "Platform",
+          "fields": [],
+          "component": "src/components/home/Platform.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec5",
+          "file": "src/pages/index.astro",
+          "start": 794,
+          "end": 806,
+          "line": 24,
+          "kind": "component",
+          "sectionType": "security",
+          "label": "Security",
+          "fields": [],
+          "component": "src/components/home/Security.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec6",
+          "file": "src/pages/index.astro",
+          "start": 809,
+          "end": 830,
+          "line": 25,
+          "kind": "component",
+          "sectionType": "faq",
+          "label": "Faq",
+          "fields": [],
+          "component": "src/components/sections/Faq.astro",
+          "props": [
+            "content",
+            "openFirst",
+            "schema",
+            "id",
+            "class"
+          ],
+          "repeats": [
+            "src/pages/platform.astro",
+            "src/pages/pricing.astro",
+            "src/pages/security.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec7",
+          "file": "src/pages/index.astro",
+          "start": 833,
+          "end": 844,
+          "line": 26,
+          "kind": "component",
+          "sectionType": "cta-band",
+          "label": "Cta band",
+          "fields": [],
+          "component": "src/components/sections/CtaBand.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/about.astro",
+            "src/pages/blog/index.astro",
+            "src/pages/platform.astro",
+            "src/pages/pricing.astro",
+            "src/pages/security.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec8",
+          "file": "src/pages/index.astro",
+          "start": 847,
+          "end": 862,
+          "line": 27,
+          "kind": "component",
+          "sectionType": "text-effects",
+          "label": "Text effects",
+          "fields": [],
+          "component": "src/components/ui/TextEffects.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/404.astro",
+            "src/pages/blog/[slug].astro",
+            "src/pages/blog/index.astro",
+            "src/pages/book-a-demo.astro",
+            "src/pages/pricing.astro",
+            "src/pages/privacy-policy.astro",
+            "src/pages/security.astro",
+            "src/pages/terms-of-service.astro"
+          ],
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "src/pages/platform.astro",
+      "file": "src/pages/platform.astro",
+      "pattern": "/platform",
+      "routes": [
+        "/platform"
+      ],
+      "components": [
+        "src/layouts/BaseLayout.astro",
+        "src/components/JsonLd.astro",
+        "src/components/layout/Header.astro",
+        "src/components/ui/Logo.astro",
+        "src/components/ui/LogoMark.astro",
+        "src/components/ui/Button.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/platform/PlatformHero.astro",
+        "src/components/platform/HowItWorks.astro",
+        "src/components/ui/SectionHeading.astro",
+        "src/components/ui/Eyebrow.astro",
+        "src/components/platform/Features.astro",
+        "src/components/platform/FeatureArt.astro",
+        "src/components/platform/Mark.astro",
+        "src/components/platform/Avatar.astro",
+        "src/components/platform/Integrations.astro",
+        "src/components/platform/Setup.astro",
+        "src/components/ui/Container.astro",
+        "src/components/platform/Channels.astro",
+        "src/components/platform/Testimonials.astro",
+        "src/components/sections/Faq.astro",
+        "src/components/sections/CtaBand.astro",
+        "src/components/ui/PlayIcon.astro",
+        "src/components/platform/TextFx.astro"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "collection": null,
+      "sections": [
+        {
+          "id": "sec0",
+          "file": "src/pages/platform.astro",
+          "start": 796,
+          "end": 812,
+          "line": 17,
+          "kind": "component",
+          "sectionType": "platform-hero",
+          "label": "Platform hero",
+          "fields": [],
+          "component": "src/components/platform/PlatformHero.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec1",
+          "file": "src/pages/platform.astro",
+          "start": 815,
+          "end": 829,
+          "line": 18,
+          "kind": "component",
+          "sectionType": "how-it-works",
+          "label": "How it works",
+          "fields": [],
+          "component": "src/components/platform/HowItWorks.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec2",
+          "file": "src/pages/platform.astro",
+          "start": 832,
+          "end": 844,
+          "line": 19,
+          "kind": "component",
+          "sectionType": "features",
+          "label": "Features",
+          "fields": [],
+          "component": "src/components/platform/Features.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec3",
+          "file": "src/pages/platform.astro",
+          "start": 847,
+          "end": 863,
+          "line": 20,
+          "kind": "component",
+          "sectionType": "integrations",
+          "label": "Integrations",
+          "fields": [],
+          "component": "src/components/platform/Integrations.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec4",
+          "file": "src/pages/platform.astro",
+          "start": 866,
+          "end": 875,
+          "line": 21,
+          "kind": "component",
+          "sectionType": "setup",
+          "label": "Setup",
+          "fields": [],
+          "component": "src/components/platform/Setup.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec5",
+          "file": "src/pages/platform.astro",
+          "start": 878,
+          "end": 890,
+          "line": 22,
+          "kind": "component",
+          "sectionType": "channels",
+          "label": "Channels",
+          "fields": [],
+          "component": "src/components/platform/Channels.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec6",
+          "file": "src/pages/platform.astro",
+          "start": 893,
+          "end": 909,
+          "line": 23,
+          "kind": "component",
+          "sectionType": "testimonials",
+          "label": "Testimonials",
+          "fields": [],
+          "component": "src/components/platform/Testimonials.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec7",
+          "file": "src/pages/platform.astro",
+          "start": 912,
+          "end": 933,
+          "line": 24,
+          "kind": "component",
+          "sectionType": "faq",
+          "label": "Faq",
+          "fields": [],
+          "component": "src/components/sections/Faq.astro",
+          "props": [
+            "content",
+            "openFirst",
+            "schema",
+            "id",
+            "class"
+          ],
+          "repeats": [
+            "src/pages/index.astro",
+            "src/pages/pricing.astro",
+            "src/pages/security.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec8",
+          "file": "src/pages/platform.astro",
+          "start": 936,
+          "end": 947,
+          "line": 25,
+          "kind": "component",
+          "sectionType": "cta-band",
+          "label": "Cta band",
+          "fields": [],
+          "component": "src/components/sections/CtaBand.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/about.astro",
+            "src/pages/blog/index.astro",
+            "src/pages/index.astro",
+            "src/pages/pricing.astro",
+            "src/pages/security.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec9",
+          "file": "src/pages/platform.astro",
+          "start": 950,
+          "end": 960,
+          "line": 26,
+          "kind": "component",
+          "sectionType": "text-fx",
+          "label": "Text fx",
+          "fields": [],
+          "component": "src/components/platform/TextFx.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "src/pages/pricing.astro",
+      "file": "src/pages/pricing.astro",
+      "pattern": "/pricing",
+      "routes": [
+        "/pricing"
+      ],
+      "components": [
+        "src/layouts/BaseLayout.astro",
+        "src/components/JsonLd.astro",
+        "src/components/layout/Header.astro",
+        "src/components/ui/Logo.astro",
+        "src/components/ui/LogoMark.astro",
+        "src/components/ui/Button.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/security/PageHero.astro",
+        "src/components/pricing/Plans.astro",
+        "src/components/ui/Container.astro",
+        "src/components/security/SectionIntro.astro",
+        "src/components/ui/Eyebrow.astro",
+        "src/components/pricing/Compare.astro",
+        "src/components/pricing/Included.astro",
+        "src/components/sections/Faq.astro",
+        "src/components/ui/SectionHeading.astro",
+        "src/components/sections/CtaBand.astro",
+        "src/components/ui/PlayIcon.astro",
+        "src/components/ui/TextEffects.astro"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "collection": null,
+      "sections": [
+        {
+          "id": "sec0",
+          "file": "src/pages/pricing.astro",
+          "start": 589,
+          "end": 644,
+          "line": 14,
+          "kind": "component",
+          "sectionType": "page-hero",
+          "label": "Page hero",
+          "fields": [],
+          "component": "src/components/security/PageHero.astro",
+          "props": [
+            "title",
+            "description",
+            "cta",
+            "image",
+            "descriptionClass"
+          ],
+          "repeats": [
+            "src/pages/security.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec1",
+          "file": "src/pages/pricing.astro",
+          "start": 647,
+          "end": 656,
+          "line": 15,
+          "kind": "component",
+          "sectionType": "plans",
+          "label": "Plans",
+          "fields": [],
+          "component": "src/components/pricing/Plans.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec2",
+          "file": "src/pages/pricing.astro",
+          "start": 659,
+          "end": 670,
+          "line": 16,
+          "kind": "component",
+          "sectionType": "compare",
+          "label": "Compare",
+          "fields": [],
+          "component": "src/components/pricing/Compare.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec3",
+          "file": "src/pages/pricing.astro",
+          "start": 673,
+          "end": 685,
+          "line": 17,
+          "kind": "component",
+          "sectionType": "included",
+          "label": "Included",
+          "fields": [],
+          "component": "src/components/pricing/Included.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec4",
+          "file": "src/pages/pricing.astro",
+          "start": 767,
+          "end": 806,
+          "line": 19,
+          "kind": "component",
+          "sectionType": "faq",
+          "label": "Faq",
+          "fields": [],
+          "component": "src/components/sections/Faq.astro",
+          "props": [
+            "content",
+            "openFirst",
+            "schema",
+            "id",
+            "class"
+          ],
+          "repeats": [
+            "src/pages/index.astro",
+            "src/pages/platform.astro",
+            "src/pages/security.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec5",
+          "file": "src/pages/pricing.astro",
+          "start": 809,
+          "end": 820,
+          "line": 20,
+          "kind": "component",
+          "sectionType": "cta-band",
+          "label": "Cta band",
+          "fields": [],
+          "component": "src/components/sections/CtaBand.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/about.astro",
+            "src/pages/blog/index.astro",
+            "src/pages/index.astro",
+            "src/pages/platform.astro",
+            "src/pages/security.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec6",
+          "file": "src/pages/pricing.astro",
+          "start": 823,
+          "end": 838,
+          "line": 21,
+          "kind": "component",
+          "sectionType": "text-effects",
+          "label": "Text effects",
+          "fields": [],
+          "component": "src/components/ui/TextEffects.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/404.astro",
+            "src/pages/blog/[slug].astro",
+            "src/pages/blog/index.astro",
+            "src/pages/book-a-demo.astro",
+            "src/pages/index.astro",
+            "src/pages/privacy-policy.astro",
+            "src/pages/security.astro",
+            "src/pages/terms-of-service.astro"
+          ],
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "src/pages/privacy-policy.astro",
+      "file": "src/pages/privacy-policy.astro",
+      "pattern": "/privacy-policy",
+      "routes": [
+        "/privacy-policy"
+      ],
+      "components": [
+        "src/components/legal/LegalPage.astro",
+        "src/layouts/BaseLayout.astro",
+        "src/components/JsonLd.astro",
+        "src/components/layout/Header.astro",
+        "src/components/ui/Logo.astro",
+        "src/components/ui/LogoMark.astro",
+        "src/components/ui/Button.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/ui/Container.astro",
+        "src/components/mdx/TocSpy.astro",
+        "src/components/ui/TextEffects.astro"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "collection": null,
+      "sections": [
+        {
+          "id": "sec0",
+          "file": "src/components/legal/LegalPage.astro",
+          "start": 947,
+          "end": 1368,
+          "line": 27,
+          "kind": "element",
+          "sectionType": "flex",
+          "label": "Flex",
+          "fields": [],
+          "component": null,
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec1",
+          "file": "src/components/legal/LegalPage.astro",
+          "start": 1372,
+          "end": 2977,
+          "line": 34,
+          "kind": "element",
+          "sectionType": "pt-10",
+          "label": "Pt 10",
+          "fields": [],
+          "component": null,
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec2",
+          "file": "src/components/legal/LegalPage.astro",
+          "start": 2980,
+          "end": 2990,
+          "line": 66,
+          "kind": "component",
+          "sectionType": "toc-spy",
+          "label": "Toc spy",
+          "fields": [],
+          "component": "src/components/mdx/TocSpy.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/terms-of-service.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec3",
+          "file": "src/components/legal/LegalPage.astro",
+          "start": 2993,
+          "end": 3008,
+          "line": 67,
+          "kind": "component",
+          "sectionType": "text-effects",
+          "label": "Text effects",
+          "fields": [],
+          "component": "src/components/ui/TextEffects.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/404.astro",
+            "src/pages/blog/[slug].astro",
+            "src/pages/blog/index.astro",
+            "src/pages/book-a-demo.astro",
+            "src/pages/index.astro",
+            "src/pages/pricing.astro",
+            "src/pages/security.astro",
+            "src/pages/terms-of-service.astro"
+          ],
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "src/pages/security.astro",
+      "file": "src/pages/security.astro",
+      "pattern": "/security",
+      "routes": [
+        "/security"
+      ],
+      "components": [
+        "src/layouts/BaseLayout.astro",
+        "src/components/JsonLd.astro",
+        "src/components/layout/Header.astro",
+        "src/components/ui/Logo.astro",
+        "src/components/ui/LogoMark.astro",
+        "src/components/ui/Button.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/security/PageHero.astro",
+        "src/components/security/Standards.astro",
+        "src/components/ui/Container.astro",
+        "src/components/security/SectionIntro.astro",
+        "src/components/ui/Eyebrow.astro",
+        "src/components/security/Privacy.astro",
+        "src/components/security/Compliance.astro",
+        "src/components/sections/Faq.astro",
+        "src/components/ui/SectionHeading.astro",
+        "src/components/sections/CtaBand.astro",
+        "src/components/ui/PlayIcon.astro",
+        "src/components/ui/TextEffects.astro"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "collection": null,
+      "sections": [
+        {
+          "id": "sec0",
+          "file": "src/pages/security.astro",
+          "start": 605,
+          "end": 627,
+          "line": 14,
+          "kind": "component",
+          "sectionType": "page-hero",
+          "label": "Page hero",
+          "fields": [],
+          "component": "src/components/security/PageHero.astro",
+          "props": [
+            "title",
+            "description",
+            "cta",
+            "image",
+            "descriptionClass"
+          ],
+          "repeats": [
+            "src/pages/pricing.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec1",
+          "file": "src/pages/security.astro",
+          "start": 630,
+          "end": 643,
+          "line": 15,
+          "kind": "component",
+          "sectionType": "standards",
+          "label": "Standards",
+          "fields": [],
+          "component": "src/components/security/Standards.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec2",
+          "file": "src/pages/security.astro",
+          "start": 646,
+          "end": 657,
+          "line": 16,
+          "kind": "component",
+          "sectionType": "privacy",
+          "label": "Privacy",
+          "fields": [],
+          "component": "src/components/security/Privacy.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec3",
+          "file": "src/pages/security.astro",
+          "start": 660,
+          "end": 674,
+          "line": 17,
+          "kind": "component",
+          "sectionType": "compliance",
+          "label": "Compliance",
+          "fields": [],
+          "component": "src/components/security/Compliance.astro",
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec4",
+          "file": "src/pages/security.astro",
+          "start": 677,
+          "end": 698,
+          "line": 18,
+          "kind": "component",
+          "sectionType": "faq",
+          "label": "Faq",
+          "fields": [],
+          "component": "src/components/sections/Faq.astro",
+          "props": [
+            "content",
+            "openFirst",
+            "schema",
+            "id",
+            "class"
+          ],
+          "repeats": [
+            "src/pages/index.astro",
+            "src/pages/platform.astro",
+            "src/pages/pricing.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec5",
+          "file": "src/pages/security.astro",
+          "start": 701,
+          "end": 712,
+          "line": 19,
+          "kind": "component",
+          "sectionType": "cta-band",
+          "label": "Cta band",
+          "fields": [],
+          "component": "src/components/sections/CtaBand.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/about.astro",
+            "src/pages/blog/index.astro",
+            "src/pages/index.astro",
+            "src/pages/platform.astro",
+            "src/pages/pricing.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec6",
+          "file": "src/pages/security.astro",
+          "start": 715,
+          "end": 730,
+          "line": 20,
+          "kind": "component",
+          "sectionType": "text-effects",
+          "label": "Text effects",
+          "fields": [],
+          "component": "src/components/ui/TextEffects.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/404.astro",
+            "src/pages/blog/[slug].astro",
+            "src/pages/blog/index.astro",
+            "src/pages/book-a-demo.astro",
+            "src/pages/index.astro",
+            "src/pages/pricing.astro",
+            "src/pages/privacy-policy.astro",
+            "src/pages/terms-of-service.astro"
+          ],
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "src/pages/terms-of-service.astro",
+      "file": "src/pages/terms-of-service.astro",
+      "pattern": "/terms-of-service",
+      "routes": [
+        "/terms-of-service"
+      ],
+      "components": [
+        "src/components/legal/LegalPage.astro",
+        "src/layouts/BaseLayout.astro",
+        "src/components/JsonLd.astro",
+        "src/components/layout/Header.astro",
+        "src/components/ui/Logo.astro",
+        "src/components/ui/LogoMark.astro",
+        "src/components/ui/Button.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/ui/Container.astro",
+        "src/components/mdx/TocSpy.astro",
+        "src/components/ui/TextEffects.astro"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "collection": null,
+      "sections": [
+        {
+          "id": "sec0",
+          "file": "src/components/legal/LegalPage.astro",
+          "start": 947,
+          "end": 1368,
+          "line": 27,
+          "kind": "element",
+          "sectionType": "flex",
+          "label": "Flex",
+          "fields": [],
+          "component": null,
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec1",
+          "file": "src/components/legal/LegalPage.astro",
+          "start": 1372,
+          "end": 2977,
+          "line": 34,
+          "kind": "element",
+          "sectionType": "pt-10",
+          "label": "Pt 10",
+          "fields": [],
+          "component": null,
+          "props": [],
+          "repeats": [],
+          "variants": []
+        },
+        {
+          "id": "sec2",
+          "file": "src/components/legal/LegalPage.astro",
+          "start": 2980,
+          "end": 2990,
+          "line": 66,
+          "kind": "component",
+          "sectionType": "toc-spy",
+          "label": "Toc spy",
+          "fields": [],
+          "component": "src/components/mdx/TocSpy.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/privacy-policy.astro"
+          ],
+          "variants": []
+        },
+        {
+          "id": "sec3",
+          "file": "src/components/legal/LegalPage.astro",
+          "start": 2993,
+          "end": 3008,
+          "line": 67,
+          "kind": "component",
+          "sectionType": "text-effects",
+          "label": "Text effects",
+          "fields": [],
+          "component": "src/components/ui/TextEffects.astro",
+          "props": [],
+          "repeats": [
+            "src/pages/404.astro",
+            "src/pages/blog/[slug].astro",
+            "src/pages/blog/index.astro",
+            "src/pages/book-a-demo.astro",
+            "src/pages/index.astro",
+            "src/pages/pricing.astro",
+            "src/pages/privacy-policy.astro",
+            "src/pages/security.astro"
+          ],
+          "variants": []
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "src/components/JsonLd.astro",
+      "file": "src/components/JsonLd.astro",
+      "usedBy": [
+        "src/pages/404.astro",
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/book-a-demo.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/security.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [
+        "data"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/about/AboutHero.astro",
+      "file": "src/components/about/AboutHero.astro",
+      "usedBy": [
+        "src/pages/about.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/about/History.astro",
+      "file": "src/components/about/History.astro",
+      "usedBy": [
+        "src/pages/about.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/about/Press.astro",
+      "file": "src/components/about/Press.astro",
+      "usedBy": [
+        "src/pages/about.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/about/SplitText.astro",
+      "file": "src/components/about/SplitText.astro",
+      "usedBy": [
+        "src/pages/about.astro"
+      ],
+      "props": [
+        "as",
+        "text",
+        "mode",
+        "trigger",
+        "delay",
+        "stagger",
+        "breakClass",
+        "class"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/about/Story.astro",
+      "file": "src/components/about/Story.astro",
+      "usedBy": [
+        "src/pages/about.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/about/TrustedBy.astro",
+      "file": "src/components/about/TrustedBy.astro",
+      "usedBy": [
+        "src/pages/about.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/about/Values.astro",
+      "file": "src/components/about/Values.astro",
+      "usedBy": [
+        "src/pages/about.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/blog/AuthorAvatar.astro",
+      "file": "src/components/blog/AuthorAvatar.astro",
+      "usedBy": [
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro"
+      ],
+      "props": [
+        "author",
+        "size",
+        "class"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/blog/AuthorBox.astro",
+      "file": "src/components/blog/AuthorBox.astro",
+      "usedBy": [
+        "src/pages/blog/[slug].astro"
+      ],
+      "props": [
+        "post"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/blog/BlogHero.astro",
+      "file": "src/components/blog/BlogHero.astro",
+      "usedBy": [
+        "src/pages/blog/index.astro"
+      ],
+      "props": [
+        "posts"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/blog/BlogPosts.astro",
+      "file": "src/components/blog/BlogPosts.astro",
+      "usedBy": [
+        "src/pages/blog/index.astro"
+      ],
+      "props": [
+        "posts"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/blog/Newsletter.astro",
+      "file": "src/components/blog/Newsletter.astro",
+      "usedBy": [
+        "src/pages/blog/index.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/blog/PostAside.astro",
+      "file": "src/components/blog/PostAside.astro",
+      "usedBy": [
+        "src/pages/blog/[slug].astro"
+      ],
+      "props": [
+        "post",
+        "url",
+        "headings"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/blog/PostBody.astro",
+      "file": "src/components/blog/PostBody.astro",
+      "usedBy": [
+        "src/pages/blog/[slug].astro"
+      ],
+      "props": [
+        "post",
+        "url",
+        "headings"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/blog/PostCard.astro",
+      "file": "src/components/blog/PostCard.astro",
+      "usedBy": [
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro"
+      ],
+      "props": [
+        "post",
+        "variant",
+        "eager",
+        "splitTitle"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/blog/PostCover.astro",
+      "file": "src/components/blog/PostCover.astro",
+      "usedBy": [
+        "src/pages/blog/[slug].astro"
+      ],
+      "props": [
+        "post"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/blog/PostHero.astro",
+      "file": "src/components/blog/PostHero.astro",
+      "usedBy": [
+        "src/pages/blog/[slug].astro"
+      ],
+      "props": [
+        "post"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/blog/PostMeta.astro",
+      "file": "src/components/blog/PostMeta.astro",
+      "usedBy": [
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro"
+      ],
+      "props": [
+        "post"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/blog/RelatedPosts.astro",
+      "file": "src/components/blog/RelatedPosts.astro",
+      "usedBy": [
+        "src/pages/blog/[slug].astro"
+      ],
+      "props": [
+        "posts"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/demo/CheckIcon.astro",
+      "file": "src/components/demo/CheckIcon.astro",
+      "usedBy": [
+        "src/pages/book-a-demo.astro"
+      ],
+      "props": [
+        "class"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/demo/DemoForm.astro",
+      "file": "src/components/demo/DemoForm.astro",
+      "usedBy": [
+        "src/pages/book-a-demo.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/demo/DemoIntro.astro",
+      "file": "src/components/demo/DemoIntro.astro",
+      "usedBy": [
+        "src/pages/book-a-demo.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/home/Hero.astro",
+      "file": "src/components/home/Hero.astro",
+      "usedBy": [
+        "src/pages/index.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/home/HeroFlow.astro",
+      "file": "src/components/home/HeroFlow.astro",
+      "usedBy": [
+        "src/pages/index.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/home/HowItWorks.astro",
+      "file": "src/components/home/HowItWorks.astro",
+      "usedBy": [
+        "src/pages/index.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/home/JobVisual.astro",
+      "file": "src/components/home/JobVisual.astro",
+      "usedBy": [
+        "src/pages/index.astro"
+      ],
+      "props": [
+        "id"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/home/Platform.astro",
+      "file": "src/components/home/Platform.astro",
+      "usedBy": [
+        "src/pages/index.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/home/Resolved.astro",
+      "file": "src/components/home/Resolved.astro",
+      "usedBy": [
+        "src/pages/index.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/home/Results.astro",
+      "file": "src/components/home/Results.astro",
+      "usedBy": [
+        "src/pages/index.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/home/Security.astro",
+      "file": "src/components/home/Security.astro",
+      "usedBy": [
+        "src/pages/index.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/layout/Footer.astro",
+      "file": "src/components/layout/Footer.astro",
+      "usedBy": [
+        "src/pages/404.astro",
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/book-a-demo.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/security.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 1,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/layout/Header.astro",
+      "file": "src/components/layout/Header.astro",
+      "usedBy": [
+        "src/pages/404.astro",
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/book-a-demo.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/security.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 1,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/layout/MobileMenu.astro",
+      "file": "src/components/layout/MobileMenu.astro",
+      "usedBy": [
+        "src/pages/404.astro",
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/book-a-demo.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/security.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 2,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/legal/Heading.astro",
+      "file": "src/components/legal/Heading.astro",
+      "usedBy": [],
+      "props": [
+        "id"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/legal/LegalPage.astro",
+      "file": "src/components/legal/LegalPage.astro",
+      "usedBy": [
+        "src/pages/privacy-policy.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [
+        "entry"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/legal/Link.astro",
+      "file": "src/components/legal/Link.astro",
+      "usedBy": [],
+      "props": [
+        "href"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/legal/List.astro",
+      "file": "src/components/legal/List.astro",
+      "usedBy": [],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/legal/ListItem.astro",
+      "file": "src/components/legal/ListItem.astro",
+      "usedBy": [],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/legal/Paragraph.astro",
+      "file": "src/components/legal/Paragraph.astro",
+      "usedBy": [],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/mdx/Heading.astro",
+      "file": "src/components/mdx/Heading.astro",
+      "usedBy": [],
+      "props": [
+        "id"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/mdx/List.astro",
+      "file": "src/components/mdx/List.astro",
+      "usedBy": [],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/mdx/ListItem.astro",
+      "file": "src/components/mdx/ListItem.astro",
+      "usedBy": [],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/mdx/Paragraph.astro",
+      "file": "src/components/mdx/Paragraph.astro",
+      "usedBy": [],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/mdx/Quote.astro",
+      "file": "src/components/mdx/Quote.astro",
+      "usedBy": [],
+      "props": [
+        "cite"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/mdx/Stats.astro",
+      "file": "src/components/mdx/Stats.astro",
+      "usedBy": [],
+      "props": [
+        "items"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/mdx/TocSpy.astro",
+      "file": "src/components/mdx/TocSpy.astro",
+      "usedBy": [
+        "src/pages/blog/[slug].astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/platform/Avatar.astro",
+      "file": "src/components/platform/Avatar.astro",
+      "usedBy": [
+        "src/pages/platform.astro"
+      ],
+      "props": [
+        "src",
+        "size",
+        "class",
+        "alt"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/platform/Channels.astro",
+      "file": "src/components/platform/Channels.astro",
+      "usedBy": [
+        "src/pages/platform.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/platform/FeatureArt.astro",
+      "file": "src/components/platform/FeatureArt.astro",
+      "usedBy": [
+        "src/pages/platform.astro"
+      ],
+      "props": [
+        "art"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/platform/Features.astro",
+      "file": "src/components/platform/Features.astro",
+      "usedBy": [
+        "src/pages/platform.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/platform/HowItWorks.astro",
+      "file": "src/components/platform/HowItWorks.astro",
+      "usedBy": [
+        "src/pages/platform.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/platform/Integrations.astro",
+      "file": "src/components/platform/Integrations.astro",
+      "usedBy": [
+        "src/pages/platform.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/platform/JobAnswer.astro",
+      "file": "src/components/platform/JobAnswer.astro",
+      "usedBy": [],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/platform/JobFollowUp.astro",
+      "file": "src/components/platform/JobFollowUp.astro",
+      "usedBy": [],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/platform/JobSchedule.astro",
+      "file": "src/components/platform/JobSchedule.astro",
+      "usedBy": [],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/platform/JobVerify.astro",
+      "file": "src/components/platform/JobVerify.astro",
+      "usedBy": [],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/platform/Mark.astro",
+      "file": "src/components/platform/Mark.astro",
+      "usedBy": [
+        "src/pages/platform.astro"
+      ],
+      "props": [
+        "class",
+        "stroke"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/platform/PlatformHero.astro",
+      "file": "src/components/platform/PlatformHero.astro",
+      "usedBy": [
+        "src/pages/platform.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/platform/Setup.astro",
+      "file": "src/components/platform/Setup.astro",
+      "usedBy": [
+        "src/pages/platform.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/platform/Testimonials.astro",
+      "file": "src/components/platform/Testimonials.astro",
+      "usedBy": [
+        "src/pages/platform.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/platform/TextFx.astro",
+      "file": "src/components/platform/TextFx.astro",
+      "usedBy": [
+        "src/pages/platform.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/pricing/Compare.astro",
+      "file": "src/components/pricing/Compare.astro",
+      "usedBy": [
+        "src/pages/pricing.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/pricing/Included.astro",
+      "file": "src/components/pricing/Included.astro",
+      "usedBy": [
+        "src/pages/pricing.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/pricing/Plans.astro",
+      "file": "src/components/pricing/Plans.astro",
+      "usedBy": [
+        "src/pages/pricing.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/sections/CtaBand.astro",
+      "file": "src/components/sections/CtaBand.astro",
+      "usedBy": [
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/security.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/sections/Faq.astro",
+      "file": "src/components/sections/Faq.astro",
+      "usedBy": [
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/security.astro"
+      ],
+      "props": [
+        "content",
+        "openFirst",
+        "schema",
+        "id",
+        "class"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/security/Compliance.astro",
+      "file": "src/components/security/Compliance.astro",
+      "usedBy": [
+        "src/pages/security.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/security/PageHero.astro",
+      "file": "src/components/security/PageHero.astro",
+      "usedBy": [
+        "src/pages/pricing.astro",
+        "src/pages/security.astro"
+      ],
+      "props": [
+        "title",
+        "description",
+        "cta",
+        "image",
+        "descriptionClass"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/security/Privacy.astro",
+      "file": "src/components/security/Privacy.astro",
+      "usedBy": [
+        "src/pages/security.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/security/SectionIntro.astro",
+      "file": "src/components/security/SectionIntro.astro",
+      "usedBy": [
+        "src/pages/pricing.astro",
+        "src/pages/security.astro"
+      ],
+      "props": [
+        "eyebrow",
+        "title",
+        "titleMuted",
+        "titleAccent",
+        "description",
+        "theme",
+        "gap",
+        "id",
+        "class",
+        "descriptionClass"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/security/Standards.astro",
+      "file": "src/components/security/Standards.astro",
+      "usedBy": [
+        "src/pages/security.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/components/ui/Button.astro",
+      "file": "src/components/ui/Button.astro",
+      "usedBy": [
+        "src/pages/404.astro",
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/book-a-demo.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/security.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/ui/Container.astro",
+      "file": "src/components/ui/Container.astro",
+      "usedBy": [
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/book-a-demo.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/security.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [
+        "size"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/ui/Eyebrow.astro",
+      "file": "src/components/ui/Eyebrow.astro",
+      "usedBy": [
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/security.astro"
+      ],
+      "props": [
+        "label",
+        "icon",
+        "tone",
+        "theme",
+        "class"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/ui/Logo.astro",
+      "file": "src/components/ui/Logo.astro",
+      "usedBy": [
+        "src/pages/404.astro",
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/book-a-demo.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/security.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [
+        "class"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 1,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/ui/LogoMark.astro",
+      "file": "src/components/ui/LogoMark.astro",
+      "usedBy": [
+        "src/pages/404.astro",
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/book-a-demo.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/security.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [
+        "class"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/ui/PlayIcon.astro",
+      "file": "src/components/ui/PlayIcon.astro",
+      "usedBy": [
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/security.astro"
+      ],
+      "props": [
+        "class"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/ui/SectionHeading.astro",
+      "file": "src/components/ui/SectionHeading.astro",
+      "usedBy": [
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/security.astro"
+      ],
+      "props": [
+        "align",
+        "theme",
+        "as",
+        "size",
+        "class",
+        "descriptionClass"
+      ],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": false
+    },
+    {
+      "id": "src/components/ui/TextEffects.astro",
+      "file": "src/components/ui/TextEffects.astro",
+      "usedBy": [
+        "src/pages/404.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/book-a-demo.astro",
+        "src/pages/index.astro",
+        "src/pages/pricing.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/security.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [],
+      "literals": {
+        "text": 0,
+        "image": 0,
+        "link": 0,
+        "video": 0
+      },
+      "sectionCandidate": true
+    },
+    {
+      "id": "src/layouts/BaseLayout.astro",
+      "file": "src/layouts/BaseLayout.astro",
+      "usedBy": [
+        "src/pages/404.astro",
+        "src/pages/about.astro",
+        "src/pages/blog/[slug].astro",
+        "src/pages/blog/index.astro",
+        "src/pages/book-a-demo.astro",
+        "src/pages/index.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/security.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "props": [
+        "title",
+        "description",
+        "type",
+        "image",
+        "noindex"
+      ],
+      "literals": {
+        "text": 1,
+        "image": 0,
+        "link": 1,
+        "video": 0
+      },
+      "sectionCandidate": false
+    }
+  ],
+  "layout": [
+    {
+      "file": "src/components/layout/Footer.astro",
+      "role": "footer"
+    },
+    {
+      "file": "src/components/layout/Header.astro",
+      "role": "header"
+    },
+    {
+      "file": "src/layouts/BaseLayout.astro",
+      "role": "layout"
+    }
+  ],
+  "collections": [
+    {
+      "id": "blog",
+      "source": "src/content/blog",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text"
+        },
+        {
+          "key": "excerpt",
+          "type": "text"
+        },
+        {
+          "key": "subtitle",
+          "type": "text"
+        },
+        {
+          "key": "category",
+          "type": "text"
+        },
+        {
+          "key": "tags",
+          "type": "array"
+        },
+        {
+          "key": "readingTime",
+          "type": "text"
+        },
+        {
+          "key": "image",
+          "type": "text"
+        },
+        {
+          "key": "imageAlt",
+          "type": "text"
+        },
+        {
+          "key": "featured",
+          "type": "boolean"
+        },
+        {
+          "key": "date",
+          "type": "date"
+        },
+        {
+          "key": "author",
+          "type": "array"
+        },
+        {
+          "key": "body",
+          "type": "richtext"
+        }
+      ],
+      "entries": 8,
+      "files": [
+        "src/content/blog/a-week-behind-a-pediatric-front-desk.mdx",
+        "src/content/blog/fill-same-day-cancellations-before-lunch.mdx",
+        "src/content/blog/halden-now-speaks-30-languages.mdx",
+        "src/content/blog/how-a-dermatology-clinic-stopped-losing-monday-mornings.mdx",
+        "src/content/blog/prescription-refill-calls-handled-safely.mdx",
+        "src/content/blog/referral-faxes-read-and-booked.mdx",
+        "src/content/blog/the-real-cost-of-a-missed-patient-call.mdx",
+        "src/content/blog/what-your-hipaa-baa-should-actually-cover.mdx"
+      ]
+    }
+  ],
+  "locales": {
+    "default": null,
+    "locales": [],
+    "dictionaries": [],
+    "readBy": []
+  },
+  "forms": [
+    {
+      "file": "src/components/blog/Newsletter.astro",
+      "line": 18,
+      "templates": [
+        "src/pages/blog/index.astro"
+      ],
+      "action": null,
+      "method": null,
+      "handler": null,
+      "fields": 1
+    },
+    {
+      "file": "src/components/demo/DemoForm.astro",
+      "line": 28,
+      "templates": [
+        "src/pages/book-a-demo.astro"
+      ],
+      "action": null,
+      "method": null,
+      "handler": null,
+      "fields": 3
+    }
+  ],
+  "media": {
+    "images": 28,
+    "videos": 0,
+    "remoteHosts": [],
+    "overPolicy": []
+  },
+  "styles": {
+    "tailwind": true,
+    "files": [
+      "src/styles/global.css"
+    ],
+    "colors": [
+      {
+        "name": "--brand",
+        "value": "#2c67f6"
+      },
+      {
+        "name": "--brand-hover",
+        "value": "#1f56dc"
+      },
+      {
+        "name": "--brand-bright",
+        "value": "#0069ff"
+      },
+      {
+        "name": "--brand-deep",
+        "value": "#204fc1"
+      },
+      {
+        "name": "--brand-text",
+        "value": "#0a4fbf"
+      },
+      {
+        "name": "--sky",
+        "value": "#c3dffe"
+      },
+      {
+        "name": "--sky-soft",
+        "value": "#cbdefc"
+      },
+      {
+        "name": "--sky-tint",
+        "value": "#eef5ff"
+      },
+      {
+        "name": "--sky-mist",
+        "value": "#dfebfd"
+      },
+      {
+        "name": "--lime",
+        "value": "#aadf6f"
+      },
+      {
+        "name": "--lime-tint",
+        "value": "#f3f8e0"
+      },
+      {
+        "name": "--mint",
+        "value": "#6eddc5"
+      },
+      {
+        "name": "--mint-tint",
+        "value": "#c5eeec"
+      },
+      {
+        "name": "--violet",
+        "value": "#a28cf8"
+      },
+      {
+        "name": "--violet-tint",
+        "value": "#d1c3fb"
+      },
+      {
+        "name": "--lilac",
+        "value": "#d1c3fb"
+      },
+      {
+        "name": "--ink",
+        "value": "#071a31"
+      },
+      {
+        "name": "--ink-2",
+        "value": "#0c1a2f"
+      },
+      {
+        "name": "--body",
+        "value": "#3d464e"
+      },
+      {
+        "name": "--muted",
+        "value": "#5f6d77"
+      },
+      {
+        "name": "--subtle",
+        "value": "#626d76"
+      },
+      {
+        "name": "--canvas",
+        "value": "#fcfbf8"
+      },
+      {
+        "name": "--canvas-2",
+        "value": "#f5f3ee"
+      },
+      {
+        "name": "--surface",
+        "value": "#ffffff"
+      },
+      {
+        "name": "--line",
+        "value": "#e4e6e9"
+      },
+      {
+        "name": "--line-2",
+        "value": "#e6e6e5"
+      },
+      {
+        "name": "--navy",
+        "value": "#05101e"
+      }
+    ]
+  },
+  "blocked": [
+    {
+      "file": "src/components/JsonLd.astro",
+      "reason": "INNER_HTML",
+      "line": 9,
+      "message": "<script set:html> takes its HTML from code, so its copy is not in the template"
+    },
+    {
+      "file": "src/pages/blog/[slug].astro",
+      "reason": "UNRESOLVED_ROUTES",
+      "message": "getStaticPaths neither reads a collection with getCollection(\"name\") nor returns a literal list of params"
+    }
+  ],
+  "partialDefault": [
+    "/",
+    "/book-a-demo",
+    "/platform",
+    "/security",
+    "/pricing",
+    "/about",
+    "/blog",
+    "/blog/how-a-dermatology-clinic-stopped-losing-monday-mornings",
+    "/privacy-policy",
+    "/terms-of-service",
+    "/404",
+    "/blog/a-week-behind-a-pediatric-front-desk"
+  ],
+  "styleGuide": {
+    "tokens": [
+      {
+        "name": "--brand",
+        "group": "color",
+        "value": "#2c67f6",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--brand-hover",
+        "group": "color",
+        "value": "#1f56dc",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--brand-bright",
+        "group": "color",
+        "value": "#0069ff",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--brand-deep",
+        "group": "color",
+        "value": "#204fc1",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--brand-text",
+        "group": "color",
+        "value": "#0a4fbf",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--sky",
+        "group": "color",
+        "value": "#c3dffe",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--sky-soft",
+        "group": "color",
+        "value": "#cbdefc",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--sky-tint",
+        "group": "color",
+        "value": "#eef5ff",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--sky-mist",
+        "group": "color",
+        "value": "#dfebfd",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--lime",
+        "group": "color",
+        "value": "#aadf6f",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--lime-tint",
+        "group": "color",
+        "value": "#f3f8e0",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--mint",
+        "group": "color",
+        "value": "#6eddc5",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--mint-tint",
+        "group": "color",
+        "value": "#c5eeec",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--violet",
+        "group": "color",
+        "value": "#a28cf8",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--violet-tint",
+        "group": "color",
+        "value": "#d1c3fb",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--lilac",
+        "group": "color",
+        "value": "#d1c3fb",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--ink",
+        "group": "color",
+        "value": "#071a31",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--ink-2",
+        "group": "color",
+        "value": "#0c1a2f",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--body",
+        "group": "color",
+        "value": "#3d464e",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--muted",
+        "group": "color",
+        "value": "#5f6d77",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--subtle",
+        "group": "color",
+        "value": "#626d76",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--canvas",
+        "group": "color",
+        "value": "#fcfbf8",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--canvas-2",
+        "group": "color",
+        "value": "#f5f3ee",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--surface",
+        "group": "color",
+        "value": "#ffffff",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--line",
+        "group": "color",
+        "value": "#e4e6e9",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--line-2",
+        "group": "color",
+        "value": "#e6e6e5",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--navy",
+        "group": "color",
+        "value": "#05101e",
+        "source": "src/styles/global.css",
+        "scope": ":root"
+      },
+      {
+        "name": "--flow-s",
+        "group": "other",
+        "value": "0.6",
+        "source": "src/components/home/Hero.astro",
+        "scope": "[data-hero-card]"
+      },
+      {
+        "name": "--vs",
+        "group": "other",
+        "value": "0.37",
+        "source": "src/components/home/HowItWorks.astro",
+        "scope": "[data-jobs]"
+      }
+    ],
+    "primary": {
+      "primary": {
+        "value": "#2C67F6",
+        "token": "--brand"
+      },
+      "accent": {
+        "value": "#2C67F6",
+        "token": "--brand"
+      },
+      "background": {
+        "value": "#FCFBF8",
+        "token": "--canvas"
+      },
+      "text": {
+        "value": "#071A31",
+        "token": "--ink"
+      }
+    },
+    "typography": {
+      "heading": "Geist Variable",
+      "body": "Geist Variable",
+      "families": [],
+      "faces": [],
+      "scale": []
+    },
+    "used": {
+      "color": [
+        "#FFFFFF",
+        "#C8DEFB",
+        "#0C1A2F",
+        "#2C67F6",
+        "#6EDDC5",
+        "#9CE1DE",
+        "#E0EEA0",
+        "#05101E",
+        "#7BAFF9",
+        "#9EC5FA",
+        "#BEEAE6",
+        "#DDF3EF",
+        "#E8F3C2",
+        "#ECF7F1",
+        "#F0F7DE",
+        "#2C4EBD",
+        "#57BFB3",
+        "#765DF6",
+        "#7FD3CB",
+        "#ABE4DD",
+        "#D0F0EA",
+        "#4B50BB",
+        "#6650AA",
+        "#FCFBF8",
+        "#091414",
+        "#132C34",
+        "#2457D6",
+        "#264B51",
+        "#3A61CF",
+        "#414FB9",
+        "#5850AE",
+        "#6372DF",
+        "#64A0F8",
+        "#7457A3",
+        "#8CC8E6",
+        "#8FF0DB",
+        "#9780DA",
+        "#B42318",
+        "#C08ECF",
+        "#C3DFFE",
+        "#DCEB96",
+        "#DFEBFD",
+        "#EAF3BC",
+        "#EBA451",
+        "#F3C792",
+        "#F4F8DF",
+        "#F9E7CB",
+        "#FDFCF7"
+      ],
+      "fontSize": [
+        "13px",
+        "54px"
+      ],
+      "spacing": [
+        "10px",
+        "-320px",
+        "12px",
+        "228px",
+        "40px",
+        "48px",
+        "80px",
+        "-0.1em",
+        "-0.25em",
+        "-10px",
+        "-500px",
+        "-720px",
+        "0.06em",
+        "0.35em",
+        "1.75rem",
+        "165px",
+        "16px",
+        "3.5rem",
+        "32px",
+        "4px",
+        "75px",
+        "96px"
+      ],
+      "radius": [
+        "10px",
+        "24px",
+        "2px",
+        "9999px"
+      ],
+      "shadow": [
+        "0 2px 4px 0 rgb(50 25 4 / 0.04), 0 18px 40px -8px rgb(50 25 4 / 0.12)",
+        "-2px 0 6px 0 rgb(19 44 52 / 0.05)",
+        "0 0 0 0 rgb(44 103 246 / 0)",
+        "0 0 0 3px rgb(180 35 24 / 0.1)",
+        "0 0 0 4px rgb(180 35 24 / 0.16)",
+        "0 0 0 4px rgb(44 103 246 / 0.14)",
+        "0 0 12px rgb(100 160 248 / 0.6)",
+        "0 0 12px rgb(44 103 246 / 0.45)",
+        "0 0 20px 0 rgb(110 221 197 / 0.5)",
+        "0 0 30px 2px rgb(110 221 197 / 0.6)",
+        "0 0 6px 0 rgb(19 44 52 / 0.05)",
+        "0 14px 28px -12px rgb(12 26 47 / 0.18)",
+        "0 14px 30px -12px rgb(30 40 80 / 0.25)",
+        "0 14px 30px 0 rgb(0 0 0 / 0.28), 0 0 22px 0 rgb(100 160 248 / 0.4)",
+        "0 16px 40px -12px rgb(12 26 47 / 0.08)",
+        "0 18px 32px -16px rgb(12 26 47 / 0.22)",
+        "0 18px 40px -12px rgb(12 26 47 / 0.22)",
+        "0 1px 2px 0 rgb(50 25 4 / 0.04), 0 12px 32px -12px rgb(50 25 4 / 0.12)",
+        "0 20px 56px -8px rgb(44 103 246 / 0.25)",
+        "0 24px 48px -12px rgb(10 14 60 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.25)",
+        "0 24px 48px -16px rgb(12 26 47 / 0.14)",
+        "0 24px 48px -16px rgb(30 40 80 / 0.22)",
+        "0 24px 48px -20px rgb(12 26 47 / 0.18)",
+        "0 24px 48px -24px rgb(12 26 47 / 0.22)",
+        "0 28px 56px -18px rgb(30 40 80 / 0.3)",
+        "0 2px 4px 0 rgb(12 40 90 / 0.04), 0 20px 44px -10px rgb(44 103 246 / 0.2)",
+        "0 2px 4px 0 rgb(50 25 4 / 0.04), 0 22px 48px -10px rgb(50 25 4 / 0.14)",
+        "0 2px 4px 0 rgb(7 26 49 / 0.2), 0 24px 56px -12px rgb(44 103 246 / 0.45)",
+        "0 8px 24px 0 rgb(0 0 0 / 0.18)",
+        "inset 0 0 0 100vmax rgb(44 103 246 / 0.05)"
+      ],
+      "breakpoint": [
+        "1024px",
+        "768px",
+        "1280px",
+        "1440px",
+        "640px",
+        "1152px",
+        "375px",
+        "767px",
+        "900px"
+      ]
+    },
+    "components": {
+      "buttons": [
+        "src/components/about/History.astro",
+        "src/components/about/Press.astro",
+        "src/components/blog/BlogPosts.astro",
+        "src/components/blog/Newsletter.astro",
+        "src/components/blog/PostAside.astro",
+        "src/components/blog/RelatedPosts.astro",
+        "src/components/demo/DemoForm.astro",
+        "src/components/home/Hero.astro",
+        "src/components/home/HowItWorks.astro",
+        "src/components/home/Security.astro",
+        "src/components/layout/Header.astro",
+        "src/components/layout/MobileMenu.astro",
+        "src/components/platform/HowItWorks.astro",
+        "src/components/sections/CtaBand.astro",
+        "src/components/security/Privacy.astro",
+        "src/components/ui/Button.astro"
+      ],
+      "cards": [
+        "src/components/about/History.astro",
+        "src/components/about/Press.astro",
+        "src/components/about/Values.astro",
+        "src/components/blog/AuthorBox.astro",
+        "src/components/blog/Newsletter.astro",
+        "src/components/blog/PostCard.astro",
+        "src/components/demo/DemoForm.astro",
+        "src/components/demo/DemoIntro.astro",
+        "src/components/home/Hero.astro",
+        "src/components/home/HowItWorks.astro",
+        "src/components/home/Security.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/legal/LegalPage.astro",
+        "src/components/mdx/Quote.astro",
+        "src/components/platform/Channels.astro",
+        "src/components/platform/Features.astro",
+        "src/components/platform/HowItWorks.astro",
+        "src/components/platform/PlatformHero.astro",
+        "src/components/platform/Setup.astro",
+        "src/components/pricing/Compare.astro",
+        "src/components/pricing/Included.astro",
+        "src/components/security/Compliance.astro",
+        "src/components/security/PageHero.astro",
+        "src/components/security/Privacy.astro",
+        "src/components/security/Standards.astro"
+      ],
+      "headings": [
+        "src/components/blog/BlogHero.astro",
+        "src/components/blog/BlogPosts.astro",
+        "src/components/blog/Newsletter.astro",
+        "src/components/blog/PostHero.astro",
+        "src/components/blog/RelatedPosts.astro",
+        "src/components/demo/DemoForm.astro",
+        "src/components/demo/DemoIntro.astro",
+        "src/components/home/Hero.astro",
+        "src/components/home/HowItWorks.astro",
+        "src/components/home/Platform.astro",
+        "src/components/home/Resolved.astro",
+        "src/components/home/Results.astro",
+        "src/components/home/Security.astro",
+        "src/components/layout/Footer.astro",
+        "src/components/legal/Heading.astro",
+        "src/components/legal/LegalPage.astro",
+        "src/components/mdx/Heading.astro",
+        "src/components/platform/Channels.astro",
+        "src/components/platform/Features.astro",
+        "src/components/platform/HowItWorks.astro",
+        "src/components/platform/PlatformHero.astro",
+        "src/components/platform/Setup.astro",
+        "src/components/pricing/Included.astro",
+        "src/components/sections/CtaBand.astro",
+        "src/components/security/Compliance.astro",
+        "src/components/security/PageHero.astro",
+        "src/components/security/Privacy.astro",
+        "src/components/security/SectionIntro.astro",
+        "src/components/security/Standards.astro",
+        "src/components/ui/SectionHeading.astro"
+      ]
+    },
+    "reference": null,
+    "sources": [
+      "src/styles/global.css",
+      "src/components/about/AboutHero.astro",
+      "src/components/about/History.astro",
+      "src/components/about/Press.astro",
+      "src/components/about/SplitText.astro",
+      "src/components/about/Story.astro",
+      "src/components/about/TrustedBy.astro",
+      "src/components/about/Values.astro",
+      "src/components/blog/BlogPosts.astro",
+      "src/components/blog/PostAside.astro",
+      "src/components/blog/PostBody.astro",
+      "src/components/blog/PostCard.astro",
+      "src/components/demo/DemoForm.astro",
+      "src/components/home/Hero.astro",
+      "src/components/home/HeroFlow.astro",
+      "src/components/home/HowItWorks.astro",
+      "src/components/home/Platform.astro",
+      "src/components/home/Resolved.astro",
+      "src/components/home/Results.astro",
+      "src/components/home/Security.astro",
+      "src/components/layout/MobileMenu.astro",
+      "src/components/legal/LegalPage.astro",
+      "src/components/platform/Features.astro",
+      "src/components/platform/HowItWorks.astro",
+      "src/components/platform/Integrations.astro",
+      "src/components/platform/PlatformHero.astro",
+      "src/components/platform/TextFx.astro",
+      "src/components/pricing/Compare.astro",
+      "src/components/pricing/Included.astro",
+      "src/components/pricing/Plans.astro",
+      "src/components/sections/Faq.astro",
+      "src/components/security/Compliance.astro",
+      "src/components/security/PageHero.astro",
+      "src/components/security/Privacy.astro",
+      "src/components/security/Standards.astro",
+      "src/components/ui/TextEffects.astro",
+      "src/pages/404.astro"
+    ]
+  },
+  "variants": [
+    {
+      "id": "src/components/about/SplitText.astro#mode",
+      "file": "src/components/about/SplitText.astro",
+      "prop": "mode",
+      "members": [
+        {
+          "value": "chars",
+          "label": "Chars",
+          "attrs": {
+            "data-about-split": "chars"
+          }
+        },
+        {
+          "value": "words",
+          "label": "Words",
+          "attrs": {
+            "data-about-split": "words"
+          }
+        }
+      ],
+      "default": "words",
+      "apply": "attr",
+      "compound": false,
+      "pattern": "data-attr",
+      "confidence": "high"
+    },
+    {
+      "id": "src/components/about/SplitText.astro#trigger",
+      "file": "src/components/about/SplitText.astro",
+      "prop": "trigger",
+      "members": [
+        {
+          "value": "load",
+          "label": "Load",
+          "attrs": {
+            "data-trigger": "load"
+          }
+        },
+        {
+          "value": "view",
+          "label": "View",
+          "attrs": {
+            "data-trigger": "view"
+          }
+        }
+      ],
+      "default": "view",
+      "apply": "attr",
+      "compound": false,
+      "pattern": "data-attr",
+      "confidence": "high"
+    },
+    {
+      "id": "src/components/blog/PostCard.astro#variant",
+      "file": "src/components/blog/PostCard.astro",
+      "prop": "variant",
+      "members": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "featured",
+          "label": "Featured"
+        },
+        {
+          "value": "featured-tall",
+          "label": "Featured tall"
+        }
+      ],
+      "default": "grid",
+      "apply": "prop",
+      "compound": false,
+      "pattern": "ts-union",
+      "confidence": "medium"
+    },
+    {
+      "id": "src/components/security/SectionIntro.astro#theme",
+      "file": "src/components/security/SectionIntro.astro",
+      "prop": "theme",
+      "members": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark",
+      "apply": "prop",
+      "compound": false,
+      "pattern": "ts-union",
+      "confidence": "medium"
+    },
+    {
+      "id": "src/components/security/SectionIntro.astro#gap",
+      "file": "src/components/security/SectionIntro.astro",
+      "prop": "gap",
+      "members": [
+        {
+          "value": "sm",
+          "label": "Small"
+        },
+        {
+          "value": "md",
+          "label": "Medium"
+        }
+      ],
+      "default": "md",
+      "apply": "prop",
+      "compound": false,
+      "pattern": "ts-union",
+      "confidence": "medium"
+    },
+    {
+      "id": "src/components/ui/Container.astro#size",
+      "file": "src/components/ui/Container.astro",
+      "prop": "size",
+      "members": [
+        {
+          "value": "site",
+          "label": "Site"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ],
+      "default": "site",
+      "apply": "prop",
+      "compound": false,
+      "pattern": "ts-union",
+      "confidence": "medium"
+    },
+    {
+      "id": "src/components/ui/Eyebrow.astro#tone",
+      "file": "src/components/ui/Eyebrow.astro",
+      "prop": "tone",
+      "members": [
+        {
+          "value": "mint",
+          "label": "Mint"
+        },
+        {
+          "value": "lime",
+          "label": "Lime"
+        },
+        {
+          "value": "sky",
+          "label": "Sky"
+        },
+        {
+          "value": "violet",
+          "label": "Violet"
+        },
+        {
+          "value": "white",
+          "label": "White"
+        }
+      ],
+      "default": "mint",
+      "apply": "prop",
+      "compound": false,
+      "pattern": "ts-union",
+      "confidence": "medium"
+    },
+    {
+      "id": "src/components/ui/Eyebrow.astro#theme",
+      "file": "src/components/ui/Eyebrow.astro",
+      "prop": "theme",
+      "members": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark",
+      "apply": "prop",
+      "compound": false,
+      "pattern": "ts-union",
+      "confidence": "medium"
+    },
+    {
+      "id": "src/components/ui/SectionHeading.astro#align",
+      "file": "src/components/ui/SectionHeading.astro",
+      "prop": "align",
+      "members": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left",
+      "apply": "prop",
+      "compound": false,
+      "pattern": "ts-union",
+      "confidence": "medium"
+    },
+    {
+      "id": "src/components/ui/SectionHeading.astro#theme",
+      "file": "src/components/ui/SectionHeading.astro",
+      "prop": "theme",
+      "members": [
+        {
+          "value": "dark",
+          "label": "Dark"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        }
+      ],
+      "default": "dark",
+      "apply": "prop",
+      "compound": false,
+      "pattern": "ts-union",
+      "confidence": "medium"
+    },
+    {
+      "id": "src/components/ui/SectionHeading.astro#size",
+      "file": "src/components/ui/SectionHeading.astro",
+      "prop": "size",
+      "members": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        }
+      ],
+      "default": "h1",
+      "apply": "prop",
+      "compound": false,
+      "pattern": "ts-union",
+      "confidence": "medium"
+    }
+  ]
+}
