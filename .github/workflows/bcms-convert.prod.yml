@@ -1,4 +1,4 @@
-# bettercms-managed rung=prod api=https://api.bettercms.ai project=j1sY6jOOXyGjamTEOsyAx — written by BetterCMS; do not edit
+# bettercms-managed rung=prod api=https://api.bettercms.ai project=SoGLvBAkIy5agPXrxKBFU — written by BetterCMS; do not edit
 # Wires this repository's own <form> elements to the CMS forms BetterCMS derived from its site.
 # Dispatched by BetterCMS after a release. Runs NO command from this repository — only the
 # published @bettercms-ai/convert codemod, and a lockfile-only npm or pnpm resolve with scripts
@@ -15,18 +15,20 @@ permissions:
 
 jobs:
   convert:
-    if: github.event.client_payload.projectId == 'j1sY6jOOXyGjamTEOsyAx'
+    if: github.event.client_payload.projectId == 'SoGLvBAkIy5agPXrxKBFU'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     env:
       API_URL: https://api.bettercms.ai
-      PROJECT_ID: j1sY6jOOXyGjamTEOsyAx
+      PROJECT_ID: SoGLvBAkIy5agPXrxKBFU
       TARGET_SHA: ${{ github.event.client_payload.targetCommitSha }}
       TARGET_BRANCH: ${{ github.event.client_payload.branch }}
       KINDS: ${{ github.event.client_payload.kinds || 'forms' }}
       # A setup plan's send stamp, handed back with its receipt and its failure: what the platform
       # matches them to, so a late report from an earlier send counts for nothing.
       BCMS_DISPATCH: ${{ github.event.client_payload.dispatched }}
+      # A sections run's id: its start and its end are reported under it (componentize_sections { runId }).
+      BCMS_RUN_ID: ${{ github.event.client_payload.runId }}
       ROOT_DIR: ${{ vars.BCMS_ROOT_DIR }}
 
     steps:
@@ -40,12 +42,12 @@ jobs:
       # A setup plan's run says it started, so the platform waits out the job instead of sending a
       # run that is still working again 30 minutes in.
       - name: Say the run started
-        if: contains(env.KINDS, 'plan')
+        if: contains(env.KINDS, 'plan') || contains(env.KINDS, 'sections')
         continue-on-error: true
         env:
           CALLBACK_TOKEN: ${{ github.event.client_payload.callbackToken }}
         run: |
-          node -e 'fetch(process.env.API_URL + "/api/v1/management/projects/current/convert-run", { method: "POST", headers: { Authorization: "Bearer " + process.env.CALLBACK_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify({ dispatched: process.env.BCMS_DISPATCH, status: "running" }) }).then(async (res) => console.log(res.status + " " + (await res.text()).slice(0, 300)))'
+          node -e 'fetch(process.env.API_URL + "/api/v1/management/projects/current/convert-run", { method: "POST", headers: { Authorization: "Bearer " + process.env.CALLBACK_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify({ dispatched: process.env.BCMS_DISPATCH, runId: process.env.BCMS_RUN_ID || null, status: "running" }) }).then(async (res) => console.log(res.status + " " + (await res.text()).slice(0, 300)))'
 
       - name: Checkout the release's commit
         uses: actions/checkout@v4
@@ -63,10 +65,10 @@ jobs:
       - name: Turn on the editor's style handles
         if: contains(env.KINDS, 'upgrade')
         run: |
-          npx -y "@bettercms-ai/convert@>=0.55.0 <0.57.0" --upgrade-sections --root "${ROOT_DIR:-.}" || echo "upgrade-sections: not applied, see above"
-          npx -y "@bettercms-ai/convert@>=0.55.0 <0.57.0" --upgrade-element-styles --root "${ROOT_DIR:-.}" || echo "upgrade-element-styles: not applied, see above"
-          npx -y "@bettercms-ai/convert@>=0.55.0 <0.57.0" --unbind-config --root "${ROOT_DIR:-.}" || echo "unbind-config: not applied, see above"
-          if ! npx -y "@bettercms-ai/convert@>=0.55.0 <0.57.0" --verify-styles --root "${ROOT_DIR:-.}"; then
+          npx -y "@bettercms-ai/convert@>=0.57.0 <0.59.0" --upgrade-sections --root "${ROOT_DIR:-.}" || echo "upgrade-sections: not applied, see above"
+          npx -y "@bettercms-ai/convert@>=0.57.0 <0.59.0" --upgrade-element-styles --root "${ROOT_DIR:-.}" || echo "upgrade-element-styles: not applied, see above"
+          npx -y "@bettercms-ai/convert@>=0.57.0 <0.59.0" --unbind-config --root "${ROOT_DIR:-.}" || echo "unbind-config: not applied, see above"
+          if ! npx -y "@bettercms-ai/convert@>=0.57.0 <0.59.0" --verify-styles --root "${ROOT_DIR:-.}"; then
             echo "upgrade: a class or style token changed, so none of it is kept"
             git checkout -- . && git clean -fdq
           fi
@@ -104,12 +106,12 @@ jobs:
       - name: Bind the setup plan
         if: contains(env.KINDS, 'plan')
         run: |
-          npx -y "@bettercms-ai/convert@>=0.55.0 <0.57.0" --brief "$RUNNER_TEMP/brief.json" --root "${ROOT_DIR:-.}" --receipt "$RUNNER_TEMP/receipt.json"
+          npx -y "@bettercms-ai/convert@>=0.57.0 <0.59.0" --brief "$RUNNER_TEMP/brief.json" --root "${ROOT_DIR:-.}" --receipt "$RUNNER_TEMP/receipt.json"
 
       - name: Wire the forms
         if: contains(env.KINDS, 'forms')
         run: |
-          npx -y "@bettercms-ai/convert@>=0.55.0 <0.57.0" --forms --brief "$RUNNER_TEMP/brief.json" --root "${ROOT_DIR:-.}" --receipt "$RUNNER_TEMP/receipt.json"
+          npx -y "@bettercms-ai/convert@>=0.57.0 <0.59.0" --forms --brief "$RUNNER_TEMP/brief.json" --root "${ROOT_DIR:-.}" --receipt "$RUNNER_TEMP/receipt.json"
 
       # The plan the platform holds for this project's sections: which bands each page places, and
       # which component renders each. The unflagged read is the codemod's plan.json, verbatim.
@@ -134,7 +136,7 @@ jobs:
       - name: Let BetterCMS control section order
         if: contains(env.KINDS, 'sections')
         run: |
-          npx -y "@bettercms-ai/convert@>=0.55.0 <0.57.0" --componentize --brief "$RUNNER_TEMP/brief.json" --plan "$RUNNER_TEMP/plan.json" --root "${ROOT_DIR:-.}" --receipt "$RUNNER_TEMP/sections.json"
+          npx -y "@bettercms-ai/convert@>=0.57.0 <0.59.0" --componentize --brief "$RUNNER_TEMP/brief.json" --plan "$RUNNER_TEMP/plan.json" --root "${ROOT_DIR:-.}" --receipt "$RUNNER_TEMP/sections.json"
 
       # The pages --componentize could not lift keep their sections hard-coded. --sections wraps
       # them where they stand in <BcmsSections>, so this build still renders the CMS order; the page
@@ -177,7 +179,7 @@ jobs:
             *) ADD_SDK="--add-sdk" ;;
           esac
           if [ -f "$RUNNER_TEMP/pages.json" ]; then
-            npx -y "@bettercms-ai/convert@>=0.55.0 <0.57.0" --sections $ADD_SDK --pages "$RUNNER_TEMP/pages.json" --root "${ROOT_DIR:-.}" --receipt "$RUNNER_TEMP/wrap.json" || echo "sections: not applied, see above"
+            npx -y "@bettercms-ai/convert@>=0.57.0 <0.59.0" --sections $ADD_SDK --pages "$RUNNER_TEMP/pages.json" --root "${ROOT_DIR:-.}" --receipt "$RUNNER_TEMP/wrap.json" || echo "sections: not applied, see above"
           fi
           if [ -n "$ADD_SDK" ] && [ -n "$LOCK" ] && ! git diff --quiet -- "${ROOT_DIR:-.}/package.json"; then
             case "$LOCK" in
@@ -196,7 +198,7 @@ jobs:
         env:
           BETTERCMS_API_KEY: ${{ github.event.client_payload.callbackToken }}
         run: |
-          npx -y "@bettercms-ai/cli@>=0.26.0 <0.27.0" media cdn --project-id "$PROJECT_ID" --api "$API_URL" --dir "${ROOT_DIR:-.}" --no-commit --json || echo "media: not moved, see above"
+          npx -y "@bettercms-ai/cli@>=0.27.0 <0.28.0" media cdn --project-id "$PROJECT_ID" --api "$API_URL" --dir "${ROOT_DIR:-.}" --no-commit --json || echo "media: not moved, see above"
 
       # A commit only when a file changed, as the Actions bot, [skip ci] for the repository's own
       # CI. A GITHUB_TOKEN push starts no workflow of ours either — the receipt step asks for the
@@ -258,9 +260,10 @@ jobs:
 
       # A setup plan's run says how it ended, with its page, the commit it pushed and the files that
       # commit changed: the plan shows them beside the live build. One that failed is sent again at once
-      # instead of waiting out the report window, and its page is shown if it fails every time.
+      # instead of waiting out the report window, and its page is shown if it fails every time. A sections
+      # run reports too, under its runId, so componentize_sections { codemod, runId } can read its end.
       - name: Report the run
-        if: always() && contains(env.KINDS, 'plan')
+        if: always() && (contains(env.KINDS, 'plan') || contains(env.KINDS, 'sections'))
         env:
           CALLBACK_TOKEN: ${{ github.event.client_payload.callbackToken }}
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -271,7 +274,7 @@ jobs:
           RECEIPT_STATUS: ${{ steps.receipt.outputs.status }}
           RECEIPT_CODE: ${{ steps.receipt.outputs.code }}
         run: |
-          node -e 'fetch(process.env.API_URL + "/api/v1/management/projects/current/convert-run", { method: "POST", headers: { Authorization: "Bearer " + process.env.CALLBACK_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify({ runUrl: process.env.RUN_URL, dispatched: process.env.BCMS_DISPATCH, status: process.env.STATUS, commit: process.env.COMMIT || null, files: process.env.FILES ? Number(process.env.FILES) : null, changed: (process.env.CHANGED || "").split(",").filter(Boolean), receipt: process.env.RECEIPT_STATUS ? { status: Number(process.env.RECEIPT_STATUS), code: process.env.RECEIPT_CODE || null } : null }) }).then(async (res) => console.log(res.status + " " + (await res.text()).slice(0, 300)))'
+          node -e 'fetch(process.env.API_URL + "/api/v1/management/projects/current/convert-run", { method: "POST", headers: { Authorization: "Bearer " + process.env.CALLBACK_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify({ runUrl: process.env.RUN_URL, dispatched: process.env.BCMS_DISPATCH, runId: process.env.BCMS_RUN_ID || null, status: process.env.STATUS, commit: process.env.COMMIT || null, files: process.env.FILES ? Number(process.env.FILES) : null, changed: (process.env.CHANGED || "").split(",").filter(Boolean), receipt: process.env.RECEIPT_STATUS ? { status: Number(process.env.RECEIPT_STATUS), code: process.env.RECEIPT_CODE || null } : null }) }).then(async (res) => console.log(res.status + " " + (await res.text()).slice(0, 300)))'
 
       # Each extracted section becomes its component's recorded source, so Output can build it.
       # Best-effort: the order already ships from the commit above, whatever this answers.
