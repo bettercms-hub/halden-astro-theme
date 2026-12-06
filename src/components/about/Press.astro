@@ -1,4 +1,6 @@
 ---
+import bcmsAbout from "../../../bcms-content/about.json";
+import { bcmsOption } from "../../bcms-content";
 import { Image } from "astro:assets";
 import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
@@ -28,12 +30,12 @@ const initials = (name: string) =>
 
 {
   posts.length > 0 && (
-    <section class="bg-surface pt-16 pb-20 sm:pt-24 lg:pt-[120px] lg:pb-[140px]" aria-labelledby="press-title" data-press>
-      <Container>
+    <section class="bg-surface pt-16 pb-20 sm:pt-24 lg:pt-[120px] lg:pb-[140px]" aria-labelledby="press-title" data-press data-bcms-section-label="Press">
+      <Container size={bcmsOption(bcmsAbout, "container-4.size", "site", ["site","wide"])}>
         <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <Eyebrow {...press.eyebrow} />
-            <SplitText as="h2" id="press-title" mode="chars" text={press.title} class="mt-4 text-h1 leading-[1.3] font-medium tracking-[-0.0375em] text-ink-2" />
+            <SplitText as="h2" id="press-title" mode="chars" text={press.title} class="mt-4 text-h1 leading-[1.3] font-medium tracking-[-0.0375em] text-ink-2" trigger={bcmsOption(bcmsAbout, "splitText-13.trigger", "view", ["load","view"])} />
           </div>
           <Button href={press.viewAll.href} variant="outline" size="xl" class="border-black/16 bg-transparent text-ink">
             {press.viewAll.label}
@@ -77,7 +79,7 @@ const initials = (name: string) =>
                     as="h3"
                     mode="chars"
                     text={post.data.title}
-                    class="press-title mt-4 text-[22px] leading-[1.22] font-medium tracking-[-0.015em] text-ink-2 transition-colors duration-300 sm:text-2xl"
+                    class="press-title mt-4 text-[22px] leading-[1.22] font-medium tracking-[-0.015em] text-ink-2 transition-colors duration-300 sm:text-2xl" trigger={bcmsOption(bcmsAbout, "splitText-14.trigger", "view", ["load","view"])}
                   />
                   <p class="mt-[7px] max-w-[360px] text-base leading-[26px] text-[#4c565f]">{post.data.excerpt}</p>
                   <a href={`/blog/${post.id}`} class="absolute inset-0 rounded-lg outline-offset-4 focus-visible:outline-2 focus-visible:outline-brand" aria-label={post.data.title} />

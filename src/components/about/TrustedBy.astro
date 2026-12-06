@@ -1,4 +1,6 @@
 ---
+import bcmsAbout from "../../../bcms-content/about.json";
+import { bcmsOption } from "../../bcms-content";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
@@ -10,8 +12,8 @@ import { trustedBy } from "@/config/pages/about";
  */
 ---
 
-<section class="py-16 sm:py-24 lg:py-[120px]">
-  <Container class="flex flex-col items-center">
+<section class="py-16 sm:py-24 lg:py-[120px]" data-bcms-section-label="Trusted by">
+  <Container class="flex flex-col items-center" size={bcmsOption(bcmsAbout, "container-3.size", "site", ["site","wide"])}>
     <Eyebrow {...trustedBy.eyebrow} />
     <ul class="mt-8 grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:mt-10 lg:grid-cols-6">
       {
@@ -23,7 +25,7 @@ import { trustedBy } from "@/config/pages/about";
             ]}
             style={`background:${clinic.bg}`}
           >
-            <SplitText as="span" text={clinic.name} delay={0.3 + (i % 6) * 0.05 + Math.floor(i / 6) * 0.08} />
+            <SplitText as="span" text={clinic.name} delay={0.3 + (i % 6) * 0.05 + Math.floor(i / 6) * 0.08} mode={bcmsOption(bcmsAbout, "splitText-12.mode", "words", ["chars","words"])} trigger={bcmsOption(bcmsAbout, "splitText-12.trigger", "view", ["load","view"])} />
           </li>
         ))
       }

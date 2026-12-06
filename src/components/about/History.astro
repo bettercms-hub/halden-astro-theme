@@ -1,4 +1,6 @@
 ---
+import bcmsAbout from "../../../bcms-content/about.json";
+import { bcmsOption } from "../../bcms-content";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
 import { history } from "@/config/pages/about";
@@ -19,15 +21,15 @@ const fade = [0.72, 0.718, 0.712, 0.702, 0.688, 0.67, 0.649, 0.624, 0.596, 0.566
 const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0);
 ---
 
-<section class="history relative isolate overflow-hidden" aria-labelledby="history-title" data-history data-autoplay={h.autoplay} style={`--i:${h.start};--start:${h.start}`}>
+<section class="history relative isolate overflow-hidden" aria-labelledby="history-title" data-history data-autoplay={h.autoplay} style={`--i:${h.start};--start:${h.start}`} data-bcms-section-label="History">
   <div class="glow -top-[120px] -left-[200px] h-[520px] w-[760px] bg-[#7baff9] opacity-45" aria-hidden="true"></div>
   <div class="glow top-[380px] left-[calc(50%-300px)] h-[420px] w-[600px] bg-brand opacity-25" aria-hidden="true"></div>
   <div class="glow top-[520px] left-[calc(50%+180px)] h-[560px] w-[760px] bg-violet-tint opacity-45" aria-hidden="true"></div>
 
   <div class="relative flex flex-col items-center px-4 pt-12 text-center sm:px-6 lg:pt-[66px]">
     <Eyebrow {...h.eyebrow} />
-    <SplitText as="h2" id="history-title" mode="chars" text={h.title} class="mt-4 text-display leading-[1.3] font-medium tracking-[-0.042em] text-ink-2" />
-    <SplitText text={h.description} class="mt-[3px] text-lg leading-[23px] text-body" />
+    <SplitText as="h2" id="history-title" mode={bcmsOption(bcmsAbout, "splitText-8.mode", "chars", ["chars","words"])} text={h.title} class="mt-4 text-display leading-[1.3] font-medium tracking-[-0.042em] text-ink-2" trigger={bcmsOption(bcmsAbout, "splitText-8.trigger", "view", ["load","view"])} />
+    <SplitText text={h.description} class="mt-[3px] text-lg leading-[23px] text-body" mode={bcmsOption(bcmsAbout, "splitText-9.mode", "words", ["chars","words"])} trigger={bcmsOption(bcmsAbout, "splitText-9.trigger", "view", ["load","view"])} />
   </div>
 
   <div class="stage relative mt-[170px] lg:mt-[241px]" role="region" aria-roledescription="carousel" aria-label={h.labels.region}>
@@ -63,8 +65,8 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
             aria-current={i === h.start ? "true" : undefined}
           >
             <p class="self-start rounded-lg border-[1.5px] border-ink-2/12 px-3 py-[5px] font-mono text-[15px] leading-5 font-medium tracking-[0.04em] text-ink-2">{m.year}</p>
-            <SplitText as="h3" text={m.title} mode="chars" class="mt-[18px] text-[24px] leading-[1.2] font-medium tracking-[-0.015em] text-ink-2 sm:text-[26px]" />
-            <SplitText text={m.text} class="mt-[18px] mb-[18px] text-base leading-[26px] tracking-[-0.01em] text-body" />
+            <SplitText as="h3" text={m.title} mode="chars" class="mt-[18px] text-[24px] leading-[1.2] font-medium tracking-[-0.015em] text-ink-2 sm:text-[26px]" trigger={bcmsOption(bcmsAbout, "splitText-10.trigger", "view", ["load","view"])} />
+            <SplitText text={m.text} class="mt-[18px] mb-[18px] text-base leading-[26px] tracking-[-0.01em] text-body" mode={bcmsOption(bcmsAbout, "splitText-11.mode", "words", ["chars","words"])} trigger={bcmsOption(bcmsAbout, "splitText-11.trigger", "view", ["load","view"])} />
             <div class="progress relative mt-auto h-[52px] shrink-0 rounded-[14px] bg-ink-2/5" aria-hidden="true">
               <span class="bars absolute inset-y-[14px] left-[14px] w-[264px] opacity-25" />
               <span class="bars bars-on absolute inset-y-[14px] left-[14px]" style={`width:${Math.round(m.progress * bars) * 6.4 - 4.9}px`} />

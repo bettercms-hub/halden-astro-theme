@@ -1,4 +1,6 @@
 ---
+import bcmsPlatform from "../../../bcms-content/platform.json";
+import { bcmsOption } from "../../bcms-content";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { integrations } from "@/config/pages/platform";
 
@@ -11,9 +13,9 @@ import { integrations } from "@/config/pages/platform";
 const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
 ---
 
-<section id={integrations.id} class="scroll-mt-24 bg-canvas py-20 lg:py-[120px]">
+<section id={integrations.id} class="scroll-mt-24 bg-canvas py-20 lg:py-[120px]" data-bcms-section-label="Integrations">
   <div class="px-4 sm:px-6" data-fx-auto>
-    <SectionHeading {...integrations.heading} align="center" class="[&>p:first-child]:!mb-4" descriptionClass="!mt-4 max-w-[546px] !text-muted" />
+    <SectionHeading {...integrations.heading} align={bcmsOption(bcmsPlatform, "sectionHeading-3.align", "center", ["left","center"])} class="[&>p:first-child]:!mb-4" descriptionClass="!mt-4 max-w-[546px] !text-muted" />
   </div>
 
   <div class="relative mt-12 flex flex-col gap-4 overflow-hidden py-2 lg:mt-16" data-marquee data-speed={integrations.speed}>

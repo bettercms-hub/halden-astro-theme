@@ -1,4 +1,6 @@
 ---
+import bcmsPricing from "../../../bcms-content/pricing.json";
+import { bcmsOption } from "../../bcms-content";
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
 import { included } from "@/config/pages/pricing";
@@ -8,9 +10,9 @@ const s = included;
 const tiles = { sky: "bg-[#c8defb]", violet: "bg-violet-tint", mint: "bg-mint-tint", lime: "bg-lime-tint" } as const;
 ---
 
-<section class="bg-sky-tint py-20 lg:py-[120px]" aria-labelledby="included-title">
-  <Container>
-    <SectionIntro id="included-title" eyebrow={s.eyebrow} title={s.title} description={s.description} />
+<section class="bg-sky-tint py-20 lg:py-[120px]" aria-labelledby="included-title" data-bcms-section-label="Included">
+  <Container size={bcmsOption(bcmsPricing, "container-3.size", "site", ["site","wide"])}>
+    <SectionIntro id="included-title" eyebrow={s.eyebrow} title={s.title} description={s.description} theme={bcmsOption(bcmsPricing, "sectionIntro-3.theme", "dark", ["dark","light"])} gap={bcmsOption(bcmsPricing, "sectionIntro-3.gap", "md", ["sm","md"])} />
     <ul data-stagger class="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
       {
         s.items.map((item) => (
