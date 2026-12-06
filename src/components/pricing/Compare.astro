@@ -1,4 +1,6 @@
 ---
+import bcmsPricing from "../../../bcms-content/pricing.json";
+import { bcmsOption } from "../../bcms-content";
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
 import { compare } from "@/config/pages/pricing";
@@ -13,9 +15,9 @@ const featured = c.plans.map((plan) => Boolean(plan.featured));
 const col = (i: number) => (featured[i] ? "bg-[rgb(200_222_251/0.28)]" : "");
 ---
 
-<section class="bg-canvas-2 py-20 lg:py-[120px]" aria-labelledby="compare-title">
-  <Container>
-    <SectionIntro id="compare-title" eyebrow={c.eyebrow} title={c.title} />
+<section class="bg-canvas-2 py-20 lg:py-[120px]" aria-labelledby="compare-title" data-bcms-section-label="Compare">
+  <Container size={bcmsOption(bcmsPricing, "container-2.size", "site", ["site","wide"])}>
+    <SectionIntro id="compare-title" eyebrow={c.eyebrow} title={c.title} theme={bcmsOption(bcmsPricing, "sectionIntro-2.theme", "dark", ["dark","light"])} gap={bcmsOption(bcmsPricing, "sectionIntro-2.gap", "md", ["sm","md"])} />
 
     <div class="compare-scroll relative mt-12 overflow-x-auto rounded-card bg-surface lg:mt-16" tabindex="0" role="region" aria-labelledby="compare-title">
       <table class="w-full min-w-[680px] border-collapse text-left md:min-w-0">

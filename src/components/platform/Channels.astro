@@ -1,4 +1,6 @@
 ---
+import bcmsPlatform from "../../../bcms-content/platform.json";
+import { bcmsOption } from "../../bcms-content";
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { channelIcons, channels } from "@/config/pages/platform";
@@ -6,12 +8,12 @@ import { channelIcons, channels } from "@/config/pages/platform";
 /** Channels: "One agent, every channel" – four coloured cards with a navy icon tile (Figma 1440×804). */
 ---
 
-<section class="bg-surface py-20 lg:py-[120px]">
-  <Container>
+<section class="bg-surface py-20 lg:py-[120px]" data-bcms-section-label="Channels">
+  <Container size={bcmsOption(bcmsPlatform, "container-2.size", "site", ["site","wide"])}>
     <div data-fx-auto>
       <SectionHeading
         {...channels.heading}
-        align="center"
+        align={bcmsOption(bcmsPlatform, "sectionHeading-4.align", "center", ["left","center"])}
         class="[&>p:first-child]:!mb-4"
         descriptionClass="!mt-4 max-w-[484px] !text-muted"
       />

@@ -1,4 +1,6 @@
 ---
+import bcmsAbout from "../../../bcms-content/about.json";
+import { bcmsOption } from "../../bcms-content";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
@@ -12,14 +14,14 @@ import { values } from "@/config/pages/about";
 ---
 
 <section class="py-20 sm:py-24 lg:py-[140px]">
-  <Container>
+  <Container size={bcmsOption(bcmsAbout, "container-2.size", "site", ["site","wide"])}>
     <div class="flex flex-col items-start">
       <Eyebrow {...values.eyebrow} class="mb-4" />
       <SplitText
         as="h2"
-        mode="chars"
+        mode={bcmsOption(bcmsAbout, "splitText-5.mode", "chars", ["chars","words"])}
         class="text-h1 font-medium tracking-[-0.0375em] text-balance text-ink"
-        text={[{ text: values.title }, { text: values.titleMuted, class: "text-muted" }]}
+        text={[{ text: values.title }, { text: values.titleMuted, class: "text-muted" }]} trigger={bcmsOption(bcmsAbout, "splitText-5.trigger", "view", ["load","view"])}
       />
     </div>
     <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
@@ -31,8 +33,8 @@ import { values } from "@/config/pages/about";
               <path d={item.icon} stroke="#0c1a2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <div>
-              <SplitText as="h3" text={item.title} class="text-[22px] leading-[1.2] font-medium tracking-[-0.015em] text-ink-2" />
-              <SplitText text={item.text} class="mt-1 text-base leading-[26px] text-body" />
+              <SplitText as="h3" text={item.title} class="text-[22px] leading-[1.2] font-medium tracking-[-0.015em] text-ink-2" mode={bcmsOption(bcmsAbout, "splitText-6.mode", "words", ["chars","words"])} trigger={bcmsOption(bcmsAbout, "splitText-6.trigger", "view", ["load","view"])} />
+              <SplitText text={item.text} class="mt-1 text-base leading-[26px] text-body" mode={bcmsOption(bcmsAbout, "splitText-7.mode", "words", ["chars","words"])} trigger={bcmsOption(bcmsAbout, "splitText-7.trigger", "view", ["load","view"])} />
             </div>
           </li>
         ))

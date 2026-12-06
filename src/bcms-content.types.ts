@@ -611,6 +611,158 @@ export interface BetterCMSRefs {
   readonly "blog": {};
 }
 
+/** The page `about` (/about): the fields its code binds. */
+export interface AboutPage {
+  /** Split Text */
+  readonly splitText?: {
+    readonly nonRepeatable?: {
+    /** Mode */
+    readonly mode?: "chars" | "words";
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Split Text 2 */
+  readonly "splitText-2"?: {
+    readonly nonRepeatable?: {
+    /** Mode */
+    readonly mode?: "chars" | "words";
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Container */
+  readonly container?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+  /** Split Text 3 */
+  readonly "splitText-3"?: {
+    readonly nonRepeatable?: {
+    /** Mode */
+    readonly mode?: "chars" | "words";
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Split Text 4 */
+  readonly "splitText-4"?: {
+    readonly nonRepeatable?: {
+    /** Mode */
+    readonly mode?: "chars" | "words";
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Split Text 5 */
+  readonly "splitText-5"?: {
+    readonly nonRepeatable?: {
+    /** Mode */
+    readonly mode?: "chars" | "words";
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Container 2 */
+  readonly "container-2"?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+  /** Split Text 6 */
+  readonly "splitText-6"?: {
+    readonly nonRepeatable?: {
+    /** Mode */
+    readonly mode?: "chars" | "words";
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Split Text 7 */
+  readonly "splitText-7"?: {
+    readonly nonRepeatable?: {
+    /** Mode */
+    readonly mode?: "chars" | "words";
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Split Text 8 */
+  readonly "splitText-8"?: {
+    readonly nonRepeatable?: {
+    /** Mode */
+    readonly mode?: "chars" | "words";
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Split Text 9 */
+  readonly "splitText-9"?: {
+    readonly nonRepeatable?: {
+    /** Mode */
+    readonly mode?: "chars" | "words";
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Split Text 10 */
+  readonly "splitText-10"?: {
+    readonly nonRepeatable?: {
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Split Text 11 */
+  readonly "splitText-11"?: {
+    readonly nonRepeatable?: {
+    /** Mode */
+    readonly mode?: "chars" | "words";
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Container 3 */
+  readonly "container-3"?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+  /** Split Text 12 */
+  readonly "splitText-12"?: {
+    readonly nonRepeatable?: {
+    /** Mode */
+    readonly mode?: "chars" | "words";
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Container 4 */
+  readonly "container-4"?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+  /** Split Text 13 */
+  readonly "splitText-13"?: {
+    readonly nonRepeatable?: {
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+  /** Split Text 14 */
+  readonly "splitText-14"?: {
+    readonly nonRepeatable?: {
+    /** Trigger */
+    readonly trigger?: "load" | "view";
+    };
+  };
+}
+
 /** The page `blog` (/blog): the fields its code binds. */
 export interface BlogPage {
   /** Container */
@@ -636,6 +788,17 @@ export interface BlogPage {
   };
 }
 
+/** The page `book-a-demo` (/book-a-demo): the fields its code binds. */
+export interface BookADemoPage {
+  /** Container */
+  readonly container?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+}
+
 /** The page `home` (/): the fields its code binds. */
 export interface HomePage {
   /** Eyebrow */
@@ -654,10 +817,172 @@ export interface HomePage {
   };
 }
 
+/** The page `platform` (/platform): the fields its code binds. */
+export interface PlatformPage {
+  /** Section Heading */
+  readonly sectionHeading?: {
+    readonly nonRepeatable?: {
+    /** Align */
+    readonly align?: "left" | "center";
+    };
+  };
+  /** Section Heading 2 */
+  readonly "sectionHeading-2"?: {
+    readonly nonRepeatable?: {
+    /** Align */
+    readonly align?: "left" | "center";
+    };
+  };
+  /** Section Heading 3 */
+  readonly "sectionHeading-3"?: {
+    readonly nonRepeatable?: {
+    /** Align */
+    readonly align?: "left" | "center";
+    };
+  };
+  /** Container */
+  readonly container?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+  /** Section Heading 4 */
+  readonly "sectionHeading-4"?: {
+    readonly nonRepeatable?: {
+    /** Align */
+    readonly align?: "left" | "center";
+    };
+  };
+  /** Container 2 */
+  readonly "container-2"?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+  /** Section Heading 5 */
+  readonly "sectionHeading-5"?: {
+    readonly nonRepeatable?: {
+    /** Theme */
+    readonly theme?: "dark" | "light";
+    };
+  };
+  /** Container 3 */
+  readonly "container-3"?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+}
+
+/** The page `pricing` (/pricing): the fields its code binds. */
+export interface PricingPage {
+  /** Container */
+  readonly container?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+  /** Section Intro */
+  readonly sectionIntro?: {
+    readonly nonRepeatable?: {
+    /** Theme */
+    readonly theme?: "dark" | "light";
+    /** Gap */
+    readonly gap?: "sm" | "md";
+    };
+  };
+  /** Container 2 */
+  readonly "container-2"?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+  /** Section Intro 2 */
+  readonly "sectionIntro-2"?: {
+    readonly nonRepeatable?: {
+    /** Theme */
+    readonly theme?: "dark" | "light";
+    /** Gap */
+    readonly gap?: "sm" | "md";
+    };
+  };
+  /** Container 3 */
+  readonly "container-3"?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+  /** Section Intro 3 */
+  readonly "sectionIntro-3"?: {
+    readonly nonRepeatable?: {
+    /** Theme */
+    readonly theme?: "dark" | "light";
+    /** Gap */
+    readonly gap?: "sm" | "md";
+    };
+  };
+}
+
+/** The page `security` (/security): the fields its code binds. */
+export interface SecurityPage {
+  /** Section Intro */
+  readonly sectionIntro?: {
+    readonly nonRepeatable?: {
+    /** Gap */
+    readonly gap?: "sm" | "md";
+    /** Theme */
+    readonly theme?: "dark" | "light";
+    };
+  };
+  /** Container */
+  readonly container?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+  /** Section Intro 2 */
+  readonly "sectionIntro-2"?: {
+    readonly nonRepeatable?: {
+    /** Theme */
+    readonly theme?: "dark" | "light";
+    /** Gap */
+    readonly gap?: "sm" | "md";
+    };
+  };
+  /** Container 2 */
+  readonly "container-2"?: {
+    readonly nonRepeatable?: {
+    /** Size */
+    readonly size?: "site" | "wide";
+    };
+  };
+  /** Section Intro 3 */
+  readonly "sectionIntro-3"?: {
+    readonly nonRepeatable?: {
+    /** Theme */
+    readonly theme?: "dark" | "light";
+    /** Gap */
+    readonly gap?: "sm" | "md";
+    };
+  };
+}
+
 /** Each page's fields, by its slug: what `bcms-content/<slug>.json` holds. */
 export interface BetterCMSPages {
+  readonly about: AboutPage;
   readonly blog: BlogPage;
+  readonly "book-a-demo": BookADemoPage;
   readonly home: HomePage;
+  readonly platform: PlatformPage;
+  readonly pricing: PricingPage;
+  readonly security: SecurityPage;
 }
 
 /** Union of all page slugs. */

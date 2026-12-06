@@ -210,6 +210,406 @@
         "install": 7957,
         "render": 1064
       }
+    },
+    {
+      "id": "f56de7e7-8025-4d77-b181-8691ca2333b5",
+      "kind": "sectionize",
+      "at": "2026-12-06T17:29:40.854Z",
+      "from": "9cca3496bd6e2003e7aa9849c4160ffdc7028fec",
+      "branch": "bettercms/editable",
+      "files": [
+        "src/pages/about.astro",
+        "src/pages/book-a-demo.astro",
+        "src/pages/platform.astro",
+        "src/pages/pricing.astro",
+        "src/pages/security.astro",
+        "src/components/legal/LegalPage.astro",
+        "src/pages/privacy-policy.astro",
+        "src/pages/terms-of-service.astro"
+      ],
+      "pages": [
+        {
+          "page": "about",
+          "file": "src/pages/about.astro",
+          "sections": [
+            {
+              "id": "sec0",
+              "name": "About hero",
+              "sectionType": "about-hero",
+              "component": "src/components/about/AboutHero.astro"
+            },
+            {
+              "id": "sec1",
+              "name": "Story",
+              "sectionType": "story",
+              "component": "src/components/about/Story.astro"
+            },
+            {
+              "id": "sec2",
+              "name": "Values",
+              "sectionType": "values",
+              "component": "src/components/about/Values.astro"
+            },
+            {
+              "id": "sec3",
+              "name": "History",
+              "sectionType": "history",
+              "component": "src/components/about/History.astro"
+            },
+            {
+              "id": "sec4",
+              "name": "Client logos",
+              "sectionType": "trusted-by",
+              "component": "src/components/about/TrustedBy.astro"
+            },
+            {
+              "id": "sec5",
+              "name": "Press coverage",
+              "sectionType": "press",
+              "component": "src/components/about/Press.astro"
+            },
+            {
+              "id": "sec6",
+              "name": "Closing CTA",
+              "sectionType": "cta-band",
+              "component": "src/components/sections/CtaBand.astro"
+            }
+          ]
+        },
+        {
+          "page": "blog",
+          "template": true,
+          "file": "src/pages/blog/[slug].astro",
+          "sections": [
+            {
+              "id": "sec1",
+              "name": "Post header",
+              "sectionType": "post-hero",
+              "component": "src/components/blog/PostHero.astro"
+            },
+            {
+              "id": "sec2",
+              "name": "Cover image",
+              "sectionType": "post-cover",
+              "component": "src/components/blog/PostCover.astro"
+            },
+            {
+              "id": "sec3",
+              "name": "Article body",
+              "sectionType": "post-body",
+              "component": "src/components/blog/PostBody.astro"
+            },
+            {
+              "id": "sec4",
+              "name": "Related posts",
+              "sectionType": "related-posts",
+              "component": "src/components/blog/RelatedPosts.astro"
+            },
+            {
+              "id": "sec5",
+              "name": "Closing CTA",
+              "sectionType": "cta-band",
+              "component": "src/components/sections/CtaBand.astro"
+            }
+          ]
+        },
+        {
+          "page": "blog",
+          "file": "src/pages/blog/index.astro",
+          "sections": [
+            {
+              "id": "sec0",
+              "name": "Blog hero",
+              "sectionType": "blog-hero",
+              "component": "src/components/blog/BlogHero.astro"
+            },
+            {
+              "id": "sec1",
+              "name": "Post list",
+              "sectionType": "blog-posts",
+              "component": "src/components/blog/BlogPosts.astro"
+            },
+            {
+              "id": "sec2",
+              "name": "Closing CTA",
+              "sectionType": "cta-band",
+              "component": "src/components/sections/CtaBand.astro"
+            }
+          ]
+        },
+        {
+          "page": "book-a-demo",
+          "file": "src/pages/book-a-demo.astro",
+          "sections": [
+            {
+              "id": "sec0",
+              "name": "Demo booking",
+              "sectionType": "demo-booking",
+              "component": null
+            }
+          ]
+        },
+        {
+          "page": "home",
+          "file": "src/pages/index.astro",
+          "sections": [
+            {
+              "id": "sec0",
+              "name": "Hero",
+              "sectionType": "hero",
+              "component": "src/components/home/Hero.astro"
+            },
+            {
+              "id": "sec1",
+              "name": "Resolution stats",
+              "sectionType": "resolved",
+              "component": "src/components/home/Resolved.astro"
+            },
+            {
+              "id": "sec2",
+              "name": "Results",
+              "sectionType": "results",
+              "component": "src/components/home/Results.astro"
+            },
+            {
+              "id": "sec3",
+              "name": "How it works",
+              "sectionType": "how-it-works",
+              "component": "src/components/home/HowItWorks.astro"
+            },
+            {
+              "id": "sec4",
+              "name": "Platform features",
+              "sectionType": "platform",
+              "component": "src/components/home/Platform.astro"
+            },
+            {
+              "id": "sec5",
+              "name": "Security",
+              "sectionType": "security",
+              "component": "src/components/home/Security.astro"
+            },
+            {
+              "id": "sec6",
+              "name": "FAQ",
+              "sectionType": "faq",
+              "component": "src/components/sections/Faq.astro"
+            },
+            {
+              "id": "sec7",
+              "name": "Closing CTA",
+              "sectionType": "cta-band",
+              "component": "src/components/sections/CtaBand.astro"
+            }
+          ]
+        },
+        {
+          "page": "platform",
+          "file": "src/pages/platform.astro",
+          "sections": [
+            {
+              "id": "sec0",
+              "name": "Platform hero",
+              "sectionType": "platform-hero",
+              "component": "src/components/platform/PlatformHero.astro"
+            },
+            {
+              "id": "sec1",
+              "name": "Job steps",
+              "sectionType": "platform-how-it-works",
+              "component": "src/components/platform/HowItWorks.astro"
+            },
+            {
+              "id": "sec2",
+              "name": "Features",
+              "sectionType": "features",
+              "component": "src/components/platform/Features.astro"
+            },
+            {
+              "id": "sec3",
+              "name": "Integrations",
+              "sectionType": "integrations",
+              "component": "src/components/platform/Integrations.astro"
+            },
+            {
+              "id": "sec4",
+              "name": "Setup steps",
+              "sectionType": "setup",
+              "component": "src/components/platform/Setup.astro"
+            },
+            {
+              "id": "sec5",
+              "name": "Channels",
+              "sectionType": "channels",
+              "component": "src/components/platform/Channels.astro"
+            },
+            {
+              "id": "sec6",
+              "name": "Testimonials",
+              "sectionType": "testimonials",
+              "component": "src/components/platform/Testimonials.astro"
+            },
+            {
+              "id": "sec7",
+              "name": "FAQ",
+              "sectionType": "faq",
+              "component": "src/components/sections/Faq.astro"
+            },
+            {
+              "id": "sec8",
+              "name": "Closing CTA",
+              "sectionType": "cta-band",
+              "component": "src/components/sections/CtaBand.astro"
+            }
+          ]
+        },
+        {
+          "page": "pricing",
+          "file": "src/pages/pricing.astro",
+          "sections": [
+            {
+              "id": "sec0",
+              "name": "Pricing hero",
+              "sectionType": "page-hero",
+              "component": "src/components/security/PageHero.astro"
+            },
+            {
+              "id": "sec1",
+              "name": "Pricing plans",
+              "sectionType": "plans",
+              "component": "src/components/pricing/Plans.astro"
+            },
+            {
+              "id": "sec2",
+              "name": "Plan comparison",
+              "sectionType": "compare",
+              "component": "src/components/pricing/Compare.astro"
+            },
+            {
+              "id": "sec3",
+              "name": "Included features",
+              "sectionType": "included",
+              "component": "src/components/pricing/Included.astro"
+            },
+            {
+              "id": "sec4",
+              "name": "FAQ",
+              "sectionType": "faq",
+              "component": "src/components/sections/Faq.astro"
+            },
+            {
+              "id": "sec5",
+              "name": "Closing CTA",
+              "sectionType": "cta-band",
+              "component": "src/components/sections/CtaBand.astro"
+            }
+          ]
+        },
+        {
+          "page": "privacy-policy",
+          "file": "src/pages/privacy-policy.astro",
+          "sections": [
+            {
+              "id": "sec0",
+              "name": "Legal header",
+              "sectionType": "legal-header",
+              "component": null
+            },
+            {
+              "id": "sec1",
+              "name": "Legal body",
+              "sectionType": "legal-body",
+              "component": null
+            }
+          ]
+        },
+        {
+          "page": "security",
+          "file": "src/pages/security.astro",
+          "sections": [
+            {
+              "id": "sec0",
+              "name": "Security hero",
+              "sectionType": "page-hero",
+              "component": "src/components/security/PageHero.astro"
+            },
+            {
+              "id": "sec1",
+              "name": "Security standards",
+              "sectionType": "standards",
+              "component": "src/components/security/Standards.astro"
+            },
+            {
+              "id": "sec2",
+              "name": "Privacy practices",
+              "sectionType": "privacy",
+              "component": "src/components/security/Privacy.astro"
+            },
+            {
+              "id": "sec3",
+              "name": "Compliance",
+              "sectionType": "compliance",
+              "component": "src/components/security/Compliance.astro"
+            },
+            {
+              "id": "sec4",
+              "name": "FAQ",
+              "sectionType": "faq",
+              "component": "src/components/sections/Faq.astro"
+            },
+            {
+              "id": "sec5",
+              "name": "Closing CTA",
+              "sectionType": "cta-band",
+              "component": "src/components/sections/CtaBand.astro"
+            }
+          ]
+        },
+        {
+          "page": "terms-of-service",
+          "file": "src/pages/terms-of-service.astro",
+          "sections": [
+            {
+              "id": "sec0",
+              "name": "Legal header",
+              "sectionType": "legal-header",
+              "component": null
+            },
+            {
+              "id": "sec1",
+              "name": "Legal body",
+              "sectionType": "legal-body",
+              "component": null
+            }
+          ]
+        }
+      ],
+      "renderEqual": [
+        "/",
+        "/404",
+        "/about",
+        "/blog",
+        "/blog/a-week-behind-a-pediatric-front-desk",
+        "/blog/fill-same-day-cancellations-before-lunch",
+        "/blog/halden-now-speaks-30-languages",
+        "/blog/how-a-dermatology-clinic-stopped-losing-monday-mornings",
+        "/blog/prescription-refill-calls-handled-safely",
+        "/blog/referral-faxes-read-and-booked",
+        "/blog/the-real-cost-of-a-missed-patient-call",
+        "/blog/what-your-hipaa-baa-should-actually-cover",
+        "/book-a-demo",
+        "/platform",
+        "/pricing",
+        "/privacy-policy",
+        "/security",
+        "/terms-of-service"
+      ],
+      "ms": {
+        "build": 3897,
+        "wrap": 4237,
+        "install": 0,
+        "render": 3106
+      }
     }
   ]
 }

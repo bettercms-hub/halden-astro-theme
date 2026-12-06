@@ -12,7 +12,7 @@ import { isExternal } from "@/lib/utils";
  * Dark photo with blue / violet / teal glows. Text lives in src/config/pages/shared.ts.
  */
 const c = ctaBand;
-const { class: className, imageField } = Astro.props as { class?: string; imageField?: string };
+const { class: className, "data-bcms-field": imageField } = Astro.props as { class?: string; "data-bcms-field"?: string };
 ---
 
 <section class:list={["relative isolate overflow-hidden rounded-[24px] lg:rounded-[32px]", className]}>
