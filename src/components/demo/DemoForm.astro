@@ -1,4 +1,6 @@
 ---
+import bcmsBookADemo from "../../../bcms-content/book-a-demo.json";
+import { bcmsIcon } from "../../bcms-content";
 import { bookDemo } from "@/config/pages/book-a-demo";
 import { buttonClasses } from "@/lib/button";
 import { cn } from "@/lib/utils";
@@ -24,7 +26,7 @@ const textFields = [
 ] as const;
 ---
 
-<div class="demo-card rounded-[28px] bg-surface p-6 sm:p-10 xl:w-[600px] xl:shrink-0" data-demo data-summary={f.errorSummary}>
+<div class="demo-card rounded-[28px] bg-surface p-6 sm:p-10 xl:w-[600px] xl:shrink-0" data-demo data-summary={f.errorSummary} data-bcms-section-label="Demo form">
   <form class="flex flex-col gap-6" novalidate data-demo-form>
     <div class="flex flex-col gap-2">
       <h2 class="text-[28px] leading-9 font-medium tracking-[-0.015em] text-ink">{f.title}</h2>
@@ -69,9 +71,9 @@ const textFields = [
             <option value="" disabled selected>{locations.placeholder}</option>
             {locations.options.map((option) => <option class="text-ink">{option}</option>)}
           </select>
-          <svg class="demo-chevron pointer-events-none absolute top-1/2 right-[22px] h-[5px] w-2.5 -translate-y-1/2 text-muted" viewBox="0 0 10 5" fill="none" aria-hidden="true" data-no-draw>
+          {bcmsIcon(bcmsBookADemo, "contactIcon", <svg class="demo-chevron pointer-events-none absolute top-1/2 right-[22px] h-[5px] w-2.5 -translate-y-1/2 text-muted" viewBox="0 0 10 5" fill="none" aria-hidden="true" data-no-draw data-bcms-field="contactIcon" data-bcms-kind="image">
             <path d="m.5.5 4.5 4 4.5-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
+          </svg>, (src) => <img src={src} alt="" class="demo-chevron pointer-events-none absolute top-1/2 right-[22px] h-[5px] w-2.5 -translate-y-1/2 text-muted" data-bcms-field="contactIcon" data-bcms-kind="image" />, "1oxbaau")}
         </div>
         <p id="demo-locations-error" class={errorClass} data-error={locations.error}></p>
       </div>

@@ -1,4 +1,6 @@
 ---
+import bcmsPlatform from "../../../bcms-content/platform.json";
+import { bcmsIcon } from "../../bcms-content";
 import { features, type FeatureArt } from "@/config/pages/platform";
 import Avatar from "./Avatar.astro";
 import Mark from "./Mark.astro";
@@ -23,7 +25,7 @@ const bars = [3, 14, 21, 5, 18, 25, 8, 13, 20, 8, 9, 17, 9, 10];
 const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } as const;
 ---
 
-<div class="feature-art relative shrink-0" aria-hidden="true">
+<div class="feature-art relative shrink-0" aria-hidden="true" data-bcms-section-label="Feature art">
   {
     art === "records" && (
       <div class="relative h-[190px] w-[394px]">
@@ -66,22 +68,22 @@ const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } 
     art === "language" && (
       <div class="relative h-[210px] w-[356px]">
         <span class="absolute top-[26px] left-0 flex size-[52px] items-center justify-center rounded-full bg-brand-bright" data-b="pop" style="--i:1">
-          <svg class="size-[22px]" viewBox="0 0 22 22" fill="none">
+          {bcmsIcon(bcmsPlatform, "sectionIcon4", <svg class="size-[22px]" viewBox="0 0 22 22" fill="none" data-bcms-field="sectionIcon4" data-bcms-kind="image">
             <path
               d="M4.583 3.709H8.25l1.65 4.125-2.2 1.467a10.08 10.08 0 0 0 5.042 5.041l1.466-2.2 4.125 1.65v3.667a1.375 1.375 0 0 1-1.375 1.375A14.67 14.67 0 0 1 3.208 5.084a1.375 1.375 0 0 1 1.375-1.375Z"
               stroke="#fcfbf8"
               stroke-width="1.467"
               stroke-linejoin="round"
             />
-          </svg>
+          </svg>, (src) => <img src={src} alt="" class="size-[22px]" data-bcms-field="sectionIcon4" data-bcms-kind="image" />, "1xw0py")}
         </span>
         <span class:list={["absolute top-[51px] left-[62px] w-[54px] border-t-[3px] border-[#988abf]", dash]} />
         <div class:list={["absolute top-0 left-[126px] flex size-[104px] items-center justify-center rounded-[24px]", mockTile, mockShadow]} data-b="pop" style="--i:0">
-          <svg class="size-[54px]" viewBox="0 0 54 54" fill="none">
+          {bcmsIcon(bcmsPlatform, "sectionIcon5", <svg class="size-[54px]" viewBox="0 0 54 54" fill="none" data-bcms-field="sectionIcon5" data-bcms-kind="image">
             <circle cx="27" cy="27.5" r="23.885" stroke="#071A31" stroke-width="4.569" />
             <path d="M16.615 15.039v24.923M37.385 15.039v24.923M16.615 27.5h20.77" stroke="#071A31" stroke-width="4.569" stroke-linecap="round" />
             <circle cx="37.4" cy="16.45" r="5.4" fill="#C3DFFE" />
-          </svg>
+          </svg>, (src) => <img src={src} alt="" class="size-[54px]" data-bcms-field="sectionIcon5" data-bcms-kind="image" />, "1p73a1v")}
         </div>
         <span class:list={["absolute top-[51px] left-[240px] w-[54px] border-t-[3px] border-[#988abf]", dash]} />
         <span
@@ -227,17 +229,17 @@ const slotColor = { o: "bg-[#cbdefc]", "-": "bg-[#d0d3d8]", x: "bg-[#e7f0c1]" } 
           data-b="pop"
           style="--i:1"
         >
-          <svg class="size-[38px]" viewBox="0 0 38 38" fill="none">
+          {bcmsIcon(bcmsPlatform, "sectionIcon9", <svg class="size-[38px]" viewBox="0 0 38 38" fill="none" data-bcms-field="sectionIcon9" data-bcms-kind="image">
             <path d="M19 5.25 7.125 10v8.709c0 7.283 5.067 13.142 11.875 15.041 6.808-1.9 11.875-7.758 11.875-15.041V10L19 5.25Z" stroke="#071A31" stroke-width="2.375" stroke-linejoin="round" />
             <path d="m13.933 19.5 3.484 3.484 6.808-6.967" stroke="#071A31" stroke-width="2.375" />
-          </svg>
+          </svg>, (src) => <img src={src} alt="" class="size-[38px]" data-bcms-field="sectionIcon9" data-bcms-kind="image" />, "fl576o")}
         </div>
         <span class:list={["absolute top-[112px] left-[94px] w-10 border-t-[3px] border-[#a7a7a5]", dash]} />
         <div class:list={["absolute top-[83px] left-[144px] flex h-[61px] w-[169px] items-center gap-2.5 rounded-[16px] px-3", surface]} data-b="up" style="--i:2">
           <span class:list={["flex size-9 shrink-0 items-center justify-center rounded-full bg-ink-2", mockShadow]} data-b="pop" style="--i:3">
-            <svg class="size-[18px]" viewBox="0 0 18 18" fill="none">
+            {bcmsIcon(bcmsPlatform, "sectionIcon10", <svg class="size-[18px]" viewBox="0 0 18 18" fill="none" data-bcms-field="sectionIcon10" data-bcms-kind="image">
               <path d="M9 4.25v10.5M3.75 9.5h10.5" stroke="#FCFBF8" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
+            </svg>, (src) => <img src={src} alt="" class="size-[18px]" data-bcms-field="sectionIcon10" data-bcms-kind="image" />, "1rkweej")}
           </span>
           <span class="flex flex-col gap-0.5">
             <span class="text-[15px] leading-[19px] font-medium text-ink">{t.safety.title}</span>
