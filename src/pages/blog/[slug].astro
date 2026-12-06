@@ -1,4 +1,5 @@
 ---
+import BcmsSections from "@bettercms-ai/astro/components/BcmsSections.astro";
 import { getImage as optimizeImage } from "astro:assets";
 import { render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -68,12 +69,14 @@ const articleLd = {
 
 <BaseLayout title={data.title} description={data.excerpt} type="article" image={og.src}>
   <JsonLd slot="head" data={articleLd} />
-  <PostHero post={post} />
-  <PostCover post={post} />
-  <PostBody post={post} url={url} headings={toc}>
+  <BcmsSections page="blog" template>
+  <Fragment slot="sec1"><PostHero post={post} /></Fragment>
+  <Fragment slot="sec2"><PostCover post={post} /></Fragment>
+  <Fragment slot="sec3"><PostBody post={post} url={url} headings={toc}>
     <Content components={blogMdx} />
-  </PostBody>
-  <RelatedPosts posts={related} />
-  <CtaBand />
+  </PostBody></Fragment>
+  <Fragment slot="sec4"><RelatedPosts posts={related} /></Fragment>
+  <Fragment slot="sec5"><CtaBand /></Fragment>
+  </BcmsSections>
   <TextEffects slot="effects" />
 </BaseLayout>

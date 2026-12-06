@@ -7,4 +7,4 @@ const entry = await getEntry("legal", "privacy");
 if (!entry) throw new Error("Missing src/content/legal/privacy.mdx");
 ---
 
-<LegalPage entry={entry} />
+<LegalPage entry={entry} bcmsPage="privacy-policy" />

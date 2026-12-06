@@ -7,4 +7,4 @@ const entry = await getEntry("legal", "terms");
 if (!entry) throw new Error("Missing src/content/legal/terms.mdx");
 ---
 
-<LegalPage entry={entry} />
+<LegalPage entry={entry} bcmsPage="terms-of-service" />

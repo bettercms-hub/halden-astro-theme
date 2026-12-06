@@ -1,4 +1,5 @@
 ---
+import BcmsSections from "@bettercms-ai/astro/components/BcmsSections.astro";
 import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Container from "@/components/ui/Container.astro";
@@ -10,6 +11,7 @@ import { formatDate } from "@/lib/content";
 import { legalMdx } from "./index";
 
 interface Props {
+  bcmsPage?: string;
   entry: CollectionEntry<"legal">;
 }
 
@@ -24,14 +26,15 @@ const sections = headings.filter((h) => h.depth === 2);
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="flex flex-col items-center gap-4 px-4 py-14 text-center sm:py-[90px]" style={`background: ${meshBackground}`}>
+  <BcmsSections page={Astro.props.bcmsPage ?? ""}>
+  <Fragment slot="sec0"><section class="flex flex-col items-center gap-4 px-4 py-14 text-center sm:py-[90px]" style={`background: ${meshBackground}`}>
     <h1 class="text-display leading-[1.05] font-medium tracking-[-0.035em] text-ink-2" data-split="chars">{title}</h1>
     <p class="text-[15px] leading-5 font-medium text-body">
       {legalPage.updatedPrefix} <time datetime={updated}>{formatDate(updated, "long")}</time>
     </p>
-  </section>
+  </section></Fragment>
 
-  <section class="pt-10 pb-20 lg:pt-[72px] lg:pb-[120px]">
+  <Fragment slot="sec1"><section class="pt-10 pb-20 lg:pt-[72px] lg:pb-[120px]">
     <Container class="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-24">
       {
         sections.length > 0 && (
@@ -59,7 +62,8 @@ const sections = headings.filter((h) => h.depth === 2);
         <Content components={legalMdx} />
       </article>
     </Container>
-  </section>
+  </section></Fragment>
+  </BcmsSections>
   <TocSpy slot="effects" />
   <TextEffects slot="effects" />
 </BaseLayout>

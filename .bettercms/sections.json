@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "template": "src/pages/404.astro",
+      "candidates": "sha256:40b60a094a77df4a763404b14bf69f5ca4eacd63f0b01ea1a2f790c0a2ab674e",
+      "sections": [
+        {
+          "id": "sec0",
+          "name": "Not found",
+          "sectionType": "not-found"
+        }
+      ]
+    },
+    {
+      "template": "src/pages/about.astro",
+      "candidates": "sha256:416de9d5b30994ead2214b11d66b7b07d7c26a3a05571a1bfe43f22efee74d7a",
+      "sections": [
+        {
+          "id": "sec0",
+          "name": "About hero",
+          "sectionType": "about-hero"
+        },
+        {
+          "id": "sec1",
+          "name": "Story",
+          "sectionType": "story"
+        },
+        {
+          "id": "sec2",
+          "name": "Values",
+          "sectionType": "values"
+        },
+        {
+          "id": "sec3",
+          "name": "History",
+          "sectionType": "history"
+        },
+        {
+          "id": "sec4",
+          "name": "Trusted by",
+          "sectionType": "trusted-by"
+        },
+        {
+          "id": "sec5",
+          "name": "Press",
+          "sectionType": "press"
+        },
+        {
+          "id": "sec6",
+          "name": "Closing CTA",
+          "sectionType": "cta-band"
+        }
+      ]
+    },
+    {
+      "template": "src/pages/blog/[slug].astro",
+      "candidates": "sha256:d13be3baada89d86d680884bf844f4fe8dc1c3b8b8c6e70fd9efdfc8411babac",
+      "sections": [
+        {
+          "id": "sec1",
+          "name": "Post hero",
+          "sectionType": "post-hero"
+        },
+        {
+          "id": "sec2",
+          "name": "Post cover",
+          "sectionType": "post-cover"
+        },
+        {
+          "id": "sec3",
+          "name": "Post body",
+          "sectionType": "post-body"
+        },
+        {
+          "id": "sec4",
+          "name": "Related posts",
+          "sectionType": "related-posts"
+        },
+        {
+          "id": "sec5",
+          "name": "Closing CTA",
+          "sectionType": "cta-band"
+        }
+      ]
+    },
+    {
+      "template": "src/pages/blog/index.astro",
+      "candidates": "sha256:cd393af41b11c550c93c08d9df854427a7a47dd8666cdc0cdb2c7f05d8d3a48f",
+      "sections": [
+        {
+          "id": "sec0",
+          "name": "Blog hero",
+          "sectionType": "blog-hero"
+        },
+        {
+          "id": "sec1",
+          "name": "Blog posts",
+          "sectionType": "blog-posts"
+        },
+        {
+          "id": "sec2",
+          "name": "Closing CTA",
+          "sectionType": "cta-band"
+        }
+      ]
+    },
+    {
+      "template": "src/pages/book-a-demo.astro",
+      "candidates": "sha256:40b60a094a77df4a763404b14bf69f5ca4eacd63f0b01ea1a2f790c0a2ab674e",
+      "sections": [
+        {
+          "id": "sec0",
+          "name": "Demo booking",
+          "sectionType": "demo-booking"
+        }
+      ]
+    },
+    {
+      "template": "src/pages/index.astro",
+      "candidates": "sha256:73eb82a6f4bafdae14cd83d064b91dbedbf853d02fecfa808dd48637f6fd7f2d",
+      "sections": [
+        {
+          "id": "sec0",
+          "name": "Hero",
+          "sectionType": "hero"
+        },
+        {
+          "id": "sec1",
+          "name": "Resolved",
+          "sectionType": "resolved"
+        },
+        {
+          "id": "sec2",
+          "name": "Results",
+          "sectionType": "results"
+        },
+        {
+          "id": "sec3",
+          "name": "How it works",
+          "sectionType": "how-it-works"
+        },
+        {
+          "id": "sec4",
+          "name": "Platform overview",
+          "sectionType": "platform-overview"
+        },
+        {
+          "id": "sec5",
+          "name": "Security overview",
+          "sectionType": "security-overview"
+        },
+        {
+          "id": "sec6",
+          "name": "FAQ",
+          "sectionType": "faq"
+        },
+        {
+          "id": "sec7",
+          "name": "Closing CTA",
+          "sectionType": "cta-band"
+        }
+      ]
+    },
+    {
+      "template": "src/pages/platform.astro",
+      "candidates": "sha256:f3599e40e0be4ec02b4162c9e996020cc3a3f0dc81d96745b927f7909d414b4a",
+      "sections": [
+        {
+          "id": "sec0",
+          "name": "Platform hero",
+          "sectionType": "platform-hero"
+        },
+        {
+          "id": "sec1",
+          "name": "How it works",
+          "sectionType": "platform-how-it-works"
+        },
+        {
+          "id": "sec2",
+          "name": "Features",
+          "sectionType": "features"
+        },
+        {
+          "id": "sec3",
+          "name": "Integrations",
+          "sectionType": "integrations"
+        },
+        {
+          "id": "sec4",
+          "name": "Setup",
+          "sectionType": "setup"
+        },
+        {
+          "id": "sec5",
+          "name": "Channels",
+          "sectionType": "channels"
+        },
+        {
+          "id": "sec6",
+          "name": "Testimonials",
+          "sectionType": "testimonials"
+        },
+        {
+          "id": "sec7",
+          "name": "FAQ",
+          "sectionType": "faq"
+        },
+        {
+          "id": "sec8",
+          "name": "Closing CTA",
+          "sectionType": "cta-band"
+        }
+      ]
+    },
+    {
+      "template": "src/pages/pricing.astro",
+      "candidates": "sha256:6f581a1e6c6358b1f2354f5f92a6ef8ee62ab9049fa13096135bb02108417af3",
+      "sections": [
+        {
+          "id": "sec0",
+          "name": "Page hero",
+          "sectionType": "page-hero"
+        },
+        {
+          "id": "sec1",
+          "name": "Plans",
+          "sectionType": "plans"
+        },
+        {
+          "id": "sec2",
+          "name": "Compare",
+          "sectionType": "compare"
+        },
+        {
+          "id": "sec3",
+          "name": "Included",
+          "sectionType": "included"
+        },
+        {
+          "id": "sec4",
+          "name": "FAQ",
+          "sectionType": "faq"
+        },
+        {
+          "id": "sec5",
+          "name": "Closing CTA",
+          "sectionType": "cta-band"
+        }
+      ]
+    },
+    {
+      "template": "src/pages/privacy-policy.astro",
+      "candidates": "sha256:8ddcba23486eee6abc4e1f15ad5f9af397396d68c937d822467bdc78468d0ec9",
+      "sections": [
+        {
+          "id": "sec0",
+          "name": "Legal header",
+          "sectionType": "legal-header"
+        },
+        {
+          "id": "sec1",
+          "name": "Legal body",
+          "sectionType": "legal-body"
+        }
+      ]
+    },
+    {
+      "template": "src/pages/security.astro",
+      "candidates": "sha256:3eea17ae11a79c19e1df6ad3522b0d9f97986e64d87acdb100ca20dff9554ed3",
+      "sections": [
+        {
+          "id": "sec0",
+          "name": "Page hero",
+          "sectionType": "page-hero"
+        },
+        {
+          "id": "sec1",
+          "name": "Standards",
+          "sectionType": "standards"
+        },
+        {
+          "id": "sec2",
+          "name": "Privacy",
+          "sectionType": "privacy"
+        },
+        {
+          "id": "sec3",
+          "name": "Compliance",
+          "sectionType": "compliance"
+        },
+        {
+          "id": "sec4",
+          "name": "FAQ",
+          "sectionType": "faq"
+        },
+        {
+          "id": "sec5",
+          "name": "Closing CTA",
+          "sectionType": "cta-band"
+        }
+      ]
+    },
+    {
+      "template": "src/pages/terms-of-service.astro",
+      "candidates": "sha256:8ddcba23486eee6abc4e1f15ad5f9af397396d68c937d822467bdc78468d0ec9",
+      "sections": [
+        {
+          "id": "sec0",
+          "name": "Legal header",
+          "sectionType": "legal-header"
+        },
+        {
+          "id": "sec1",
+          "name": "Legal body",
+          "sectionType": "legal-body"
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "sectionType": "cta-band",
+      "name": "Closing CTA",
+      "component": "src/components/sections/CtaBand.astro"
+    },
+    {
+      "sectionType": "faq",
+      "name": "FAQ",
+      "component": "src/components/sections/Faq.astro"
+    },
+    {
+      "sectionType": "page-hero",
+      "name": "Page hero",
+      "component": "src/components/security/PageHero.astro"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 ---
+import BcmsSections from "@bettercms-ai/astro/components/BcmsSections.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import TextEffects from "@/components/ui/TextEffects.astro";
 import { notFound } from "@/config/pages/not-found";
@@ -9,7 +10,8 @@ const n = notFound;
 ---
 
 <BaseLayout title={n.seo.title} description={n.seo.description} noindex>
-  <section
+  <BcmsSections page="404">
+  <Fragment slot="sec0"><section
     class="flex flex-col items-center gap-6 px-4 py-20 text-center sm:py-[120px]"
     style="background: radial-gradient(55.6% 41.7% at 50% 58.3%, var(--sky-soft), #eff5fe 45%, var(--canvas) 100%)"
   >
@@ -29,6 +31,7 @@ const n = notFound;
         <a href={n.secondary.href} class={buttonClasses({ variant: "outline", size: "xl", className: "border-ink! bg-transparent!" })}>{n.secondary.label}</a>
       </div>
     </div>
-  </section>
+  </section></Fragment>
+  </BcmsSections>
   <TextEffects slot="effects" />
 </BaseLayout>
