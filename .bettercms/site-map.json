@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "toolVersion": "0.56.0",
-  "sha": "02c805435d9e46322565d99e3eb5acc0728f753a",
+  "toolVersion": "0.58.0",
+  "sha": null,
   "framework": "astro",
   "build": {
     "command": "npm run build",
@@ -62,10 +62,7 @@
           "component": "src/components/ui/TextEffects.astro",
           "props": [],
           "repeats": [
-            "src/pages/blog/[slug].astro",
-            "src/pages/blog/index.astro",
             "src/pages/book-a-demo.astro",
-            "src/pages/index.astro",
             "src/pages/pricing.astro",
             "src/pages/privacy-policy.astro",
             "src/pages/security.astro",
@@ -214,6 +211,7 @@
           "component": "src/components/sections/CtaBand.astro",
           "props": [],
           "repeats": [
+            "src/pages/blog/[slug].astro",
             "src/pages/blog/index.astro",
             "src/pages/index.astro",
             "src/pages/platform.astro",
@@ -264,7 +262,7 @@
         "src/components/ui/TextEffects.astro"
       ],
       "literals": {
-        "text": 0,
+        "text": 1,
         "image": 0,
         "link": 0,
         "video": 0
@@ -274,13 +272,15 @@
         {
           "id": "sec1",
           "file": "src/pages/blog/[slug].astro",
-          "start": 2610,
-          "end": 2634,
-          "line": 71,
+          "start": 2726,
+          "end": 2783,
+          "line": 73,
           "kind": "component",
           "sectionType": "post-hero",
           "label": "Post hero",
-          "fields": [],
+          "fields": [
+            "category"
+          ],
           "component": "src/components/blog/PostHero.astro",
           "props": [
             "post"
@@ -293,13 +293,16 @@
         {
           "id": "sec2",
           "file": "src/pages/blog/[slug].astro",
-          "start": 2637,
-          "end": 2662,
-          "line": 72,
+          "start": 2786,
+          "end": 2844,
+          "line": 74,
           "kind": "component",
           "sectionType": "post-cover",
           "label": "Post cover",
-          "fields": [],
+          "fields": [
+            "image",
+            "imageAlt"
+          ],
           "component": "src/components/blog/PostCover.astro",
           "props": [
             "post"
@@ -312,13 +315,15 @@
         {
           "id": "sec3",
           "file": "src/pages/blog/[slug].astro",
-          "start": 2665,
-          "end": 2763,
-          "line": 73,
+          "start": 2847,
+          "end": 2978,
+          "line": 75,
           "kind": "component",
           "sectionType": "post-body",
           "label": "Post body",
-          "fields": [],
+          "fields": [
+            "tags[]"
+          ],
           "component": "src/components/blog/PostBody.astro",
           "props": [
             "post",
@@ -331,9 +336,9 @@
         {
           "id": "sec4",
           "file": "src/pages/blog/[slug].astro",
-          "start": 2766,
-          "end": 2798,
-          "line": 76,
+          "start": 2981,
+          "end": 3046,
+          "line": 78,
           "kind": "component",
           "sectionType": "related-posts",
           "label": "Related posts",
@@ -351,43 +356,27 @@
         {
           "id": "sec5",
           "file": "src/pages/blog/[slug].astro",
-          "start": 2900,
-          "end": 2968,
-          "line": 78,
-          "kind": "element",
-          "sectionType": "mx-auto",
-          "label": "Mx auto",
-          "fields": [],
-          "component": null,
-          "props": [],
-          "repeats": [],
-          "variants": []
-        },
-        {
-          "id": "sec6",
-          "file": "src/pages/blog/[slug].astro",
-          "start": 2971,
-          "end": 2986,
-          "line": 81,
+          "start": 3148,
+          "end": 3251,
+          "line": 80,
           "kind": "component",
-          "sectionType": "text-effects",
-          "label": "Text effects",
+          "sectionType": "cta-band",
+          "label": "Cta band",
           "fields": [],
-          "component": "src/components/ui/TextEffects.astro",
+          "component": "src/components/sections/CtaBand.astro",
           "props": [],
           "repeats": [
-            "src/pages/404.astro",
+            "src/pages/about.astro",
             "src/pages/blog/index.astro",
-            "src/pages/book-a-demo.astro",
             "src/pages/index.astro",
+            "src/pages/platform.astro",
             "src/pages/pricing.astro",
-            "src/pages/privacy-policy.astro",
-            "src/pages/security.astro",
-            "src/pages/terms-of-service.astro"
+            "src/pages/security.astro"
           ],
           "variants": []
         }
-      ]
+      ],
+      "sectionsWrapped": true
     },
     {
       "id": "src/pages/blog/index.astro",
@@ -428,9 +417,9 @@
         {
           "id": "sec0",
           "file": "src/pages/blog/index.astro",
-          "start": 727,
-          "end": 757,
-          "line": 17,
+          "start": 834,
+          "end": 897,
+          "line": 19,
           "kind": "component",
           "sectionType": "blog-hero",
           "label": "Blog hero",
@@ -448,9 +437,9 @@
         {
           "id": "sec1",
           "file": "src/pages/blog/index.astro",
-          "start": 760,
-          "end": 787,
-          "line": 18,
+          "start": 900,
+          "end": 960,
+          "line": 20,
           "kind": "component",
           "sectionType": "blog-posts",
           "label": "Blog posts",
@@ -468,9 +457,9 @@
         {
           "id": "sec2",
           "file": "src/pages/blog/index.astro",
-          "start": 790,
-          "end": 801,
-          "line": 19,
+          "start": 963,
+          "end": 1007,
+          "line": 21,
           "kind": "component",
           "sectionType": "cta-band",
           "label": "Cta band",
@@ -479,38 +468,16 @@
           "props": [],
           "repeats": [
             "src/pages/about.astro",
+            "src/pages/blog/[slug].astro",
             "src/pages/index.astro",
             "src/pages/platform.astro",
             "src/pages/pricing.astro",
             "src/pages/security.astro"
           ],
           "variants": []
-        },
-        {
-          "id": "sec3",
-          "file": "src/pages/blog/index.astro",
-          "start": 804,
-          "end": 819,
-          "line": 20,
-          "kind": "component",
-          "sectionType": "text-effects",
-          "label": "Text effects",
-          "fields": [],
-          "component": "src/components/ui/TextEffects.astro",
-          "props": [],
-          "repeats": [
-            "src/pages/404.astro",
-            "src/pages/blog/[slug].astro",
-            "src/pages/book-a-demo.astro",
-            "src/pages/index.astro",
-            "src/pages/pricing.astro",
-            "src/pages/privacy-policy.astro",
-            "src/pages/security.astro",
-            "src/pages/terms-of-service.astro"
-          ],
-          "variants": []
         }
-      ]
+      ],
+      "sectionsWrapped": true
     },
     {
       "id": "src/pages/book-a-demo.astro",
@@ -571,9 +538,6 @@
           "props": [],
           "repeats": [
             "src/pages/404.astro",
-            "src/pages/blog/[slug].astro",
-            "src/pages/blog/index.astro",
-            "src/pages/index.astro",
             "src/pages/pricing.astro",
             "src/pages/privacy-policy.astro",
             "src/pages/security.astro",
@@ -626,9 +590,9 @@
         {
           "id": "sec0",
           "file": "src/pages/index.astro",
-          "start": 722,
-          "end": 730,
-          "line": 19,
+          "start": 829,
+          "end": 870,
+          "line": 21,
           "kind": "component",
           "sectionType": "hero",
           "label": "Hero",
@@ -641,13 +605,15 @@
         {
           "id": "sec1",
           "file": "src/pages/index.astro",
-          "start": 733,
-          "end": 745,
-          "line": 20,
+          "start": 873,
+          "end": 918,
+          "line": 22,
           "kind": "component",
           "sectionType": "resolved",
           "label": "Resolved",
-          "fields": [],
+          "fields": [
+            "res-icon"
+          ],
           "component": "src/components/home/Resolved.astro",
           "props": [],
           "repeats": [],
@@ -656,9 +622,9 @@
         {
           "id": "sec2",
           "file": "src/pages/index.astro",
-          "start": 748,
-          "end": 759,
-          "line": 21,
+          "start": 921,
+          "end": 965,
+          "line": 23,
           "kind": "component",
           "sectionType": "results",
           "label": "Results",
@@ -671,9 +637,9 @@
         {
           "id": "sec3",
           "file": "src/pages/index.astro",
-          "start": 762,
-          "end": 776,
-          "line": 22,
+          "start": 968,
+          "end": 1015,
+          "line": 24,
           "kind": "component",
           "sectionType": "how-it-works",
           "label": "How it works",
@@ -686,13 +652,19 @@
         {
           "id": "sec4",
           "file": "src/pages/index.astro",
-          "start": 779,
-          "end": 791,
-          "line": 23,
+          "start": 1018,
+          "end": 1063,
+          "line": 25,
           "kind": "component",
           "sectionType": "platform",
           "label": "Platform",
-          "fields": [],
+          "fields": [
+            "section-icon-10",
+            "section-icon-3",
+            "section-icon-4",
+            "section-icon-7",
+            "section-icon-9"
+          ],
           "component": "src/components/home/Platform.astro",
           "props": [],
           "repeats": [],
@@ -701,13 +673,15 @@
         {
           "id": "sec5",
           "file": "src/pages/index.astro",
-          "start": 794,
-          "end": 806,
-          "line": 24,
+          "start": 1066,
+          "end": 1111,
+          "line": 26,
           "kind": "component",
           "sectionType": "security",
           "label": "Security",
-          "fields": [],
+          "fields": [
+            "tabs2-icon-2"
+          ],
           "component": "src/components/home/Security.astro",
           "props": [],
           "repeats": [],
@@ -716,9 +690,9 @@
         {
           "id": "sec6",
           "file": "src/pages/index.astro",
-          "start": 809,
-          "end": 830,
-          "line": 25,
+          "start": 1114,
+          "end": 1168,
+          "line": 27,
           "kind": "component",
           "sectionType": "faq",
           "label": "Faq",
@@ -741,9 +715,9 @@
         {
           "id": "sec7",
           "file": "src/pages/index.astro",
-          "start": 833,
-          "end": 844,
-          "line": 26,
+          "start": 1171,
+          "end": 1215,
+          "line": 28,
           "kind": "component",
           "sectionType": "cta-band",
           "label": "Cta band",
@@ -752,38 +726,16 @@
           "props": [],
           "repeats": [
             "src/pages/about.astro",
+            "src/pages/blog/[slug].astro",
             "src/pages/blog/index.astro",
             "src/pages/platform.astro",
             "src/pages/pricing.astro",
             "src/pages/security.astro"
           ],
           "variants": []
-        },
-        {
-          "id": "sec8",
-          "file": "src/pages/index.astro",
-          "start": 847,
-          "end": 862,
-          "line": 27,
-          "kind": "component",
-          "sectionType": "text-effects",
-          "label": "Text effects",
-          "fields": [],
-          "component": "src/components/ui/TextEffects.astro",
-          "props": [],
-          "repeats": [
-            "src/pages/404.astro",
-            "src/pages/blog/[slug].astro",
-            "src/pages/blog/index.astro",
-            "src/pages/book-a-demo.astro",
-            "src/pages/pricing.astro",
-            "src/pages/privacy-policy.astro",
-            "src/pages/security.astro",
-            "src/pages/terms-of-service.astro"
-          ],
-          "variants": []
         }
-      ]
+      ],
+      "sectionsWrapped": true
     },
     {
       "id": "src/pages/platform.astro",
@@ -971,6 +923,7 @@
           "props": [],
           "repeats": [
             "src/pages/about.astro",
+            "src/pages/blog/[slug].astro",
             "src/pages/blog/index.astro",
             "src/pages/index.astro",
             "src/pages/pricing.astro",
@@ -1139,6 +1092,7 @@
           "props": [],
           "repeats": [
             "src/pages/about.astro",
+            "src/pages/blog/[slug].astro",
             "src/pages/blog/index.astro",
             "src/pages/index.astro",
             "src/pages/platform.astro",
@@ -1160,10 +1114,7 @@
           "props": [],
           "repeats": [
             "src/pages/404.astro",
-            "src/pages/blog/[slug].astro",
-            "src/pages/blog/index.astro",
             "src/pages/book-a-demo.astro",
-            "src/pages/index.astro",
             "src/pages/privacy-policy.astro",
             "src/pages/security.astro",
             "src/pages/terms-of-service.astro"
@@ -1262,10 +1213,7 @@
           "props": [],
           "repeats": [
             "src/pages/404.astro",
-            "src/pages/blog/[slug].astro",
-            "src/pages/blog/index.astro",
             "src/pages/book-a-demo.astro",
-            "src/pages/index.astro",
             "src/pages/pricing.astro",
             "src/pages/security.astro",
             "src/pages/terms-of-service.astro"
@@ -1418,6 +1366,7 @@
           "props": [],
           "repeats": [
             "src/pages/about.astro",
+            "src/pages/blog/[slug].astro",
             "src/pages/blog/index.astro",
             "src/pages/index.astro",
             "src/pages/platform.astro",
@@ -1439,10 +1388,7 @@
           "props": [],
           "repeats": [
             "src/pages/404.astro",
-            "src/pages/blog/[slug].astro",
-            "src/pages/blog/index.astro",
             "src/pages/book-a-demo.astro",
-            "src/pages/index.astro",
             "src/pages/pricing.astro",
             "src/pages/privacy-policy.astro",
             "src/pages/terms-of-service.astro"
@@ -1541,10 +1487,7 @@
           "props": [],
           "repeats": [
             "src/pages/404.astro",
-            "src/pages/blog/[slug].astro",
-            "src/pages/blog/index.astro",
             "src/pages/book-a-demo.astro",
-            "src/pages/index.astro",
             "src/pages/pricing.astro",
             "src/pages/privacy-policy.astro",
             "src/pages/security.astro"
@@ -2097,7 +2040,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 1,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -2122,7 +2065,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 1,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -2147,7 +2090,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 2,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -2853,7 +2796,7 @@
       "literals": {
         "text": 0,
         "image": 0,
-        "link": 1,
+        "link": 0,
         "video": 0
       },
       "sectionCandidate": false
@@ -2980,9 +2923,9 @@
         "noindex"
       ],
       "literals": {
-        "text": 1,
+        "text": 0,
         "image": 0,
-        "link": 1,
+        "link": 0,
         "video": 0
       },
       "sectionCandidate": false
@@ -3100,7 +3043,7 @@
     }
   ],
   "media": {
-    "images": 28,
+    "images": 43,
     "videos": 0,
     "remoteHosts": [],
     "overPolicy": []
