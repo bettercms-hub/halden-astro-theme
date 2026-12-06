@@ -1,4 +1,6 @@
 ---
+import bcmsPlatform from "../../../bcms-content/platform.json";
+import { bcmsIcon } from "../../bcms-content";
 import { howItWorks } from "@/config/pages/platform";
 import Avatar from "./Avatar.astro";
 import Mark from "./Mark.astro";
@@ -23,15 +25,15 @@ const rowPos = [
 ];
 ---
 
-<div class="absolute inset-0" aria-hidden="true">
-  <svg class="absolute top-[96px] left-[40px] h-[383px] w-[748px]" viewBox="0 0 748 383" fill="none">
+<div class="absolute inset-0" aria-hidden="true" data-bcms-section-label="Job answer">
+  {bcmsIcon(bcmsPlatform, "testimonialsIcon", <svg class="absolute top-[96px] left-[40px] h-[383px] w-[748px]" viewBox="0 0 748 383" fill="none" data-bcms-field="testimonialsIcon" data-bcms-kind="image">
     <path d="M72 88C150 88 170 192 236 192" stroke="#0C1A2F" stroke-width="1.6" stroke-linecap="round"></path>
     <path class="hiw-flow" d="M72 192H236" stroke="#626D76" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"></path>
     <path class="hiw-flow" d="M72 296C150 296 170 192 236 192" stroke="#626D76" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"></path>
     <path d="M316 192C366 192 370 81 420 81" stroke="#0C1A2F" stroke-width="1.6" stroke-linecap="round"></path>
     <path class="hiw-flow" d="M316 192C366 192 370 191 420 191" stroke="#626D76" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"></path>
     <path class="hiw-flow" d="M316 192C366 192 370 301 420 301" stroke="#626D76" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 5"></path>
-  </svg>
+  </svg>, (src) => <img src={src} alt="" class="absolute top-[96px] left-[40px] h-[383px] w-[748px]" data-bcms-field="testimonialsIcon" data-bcms-kind="image" />, "1myu9ek")}
 
   {
     a.channels.map((label, i) => (
