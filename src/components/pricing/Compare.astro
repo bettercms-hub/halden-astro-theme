@@ -90,7 +90,7 @@ const col = (i: number) => (featured[i] ? "bg-[rgb(200_222_251/0.28)]" : "");
                       ) : value === false ? (
                         <span class="mx-auto flex size-6 items-center justify-center">
                           <span class="h-0.5 w-3 rounded-[1px] bg-[#9ca3aa]" aria-hidden="true" />
-                          <span class="sr-only">{c.labels.notIncluded}</span>
+                          <span class="sr-only" data-bcms-field="section2NotIncluded" data-bcms-kind="text">{c.labels.notIncluded}</span>
                         </span>
                       ) : (
                         <span data-split="words">{value}</span>
