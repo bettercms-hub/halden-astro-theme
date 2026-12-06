@@ -27,7 +27,7 @@ const image = {
 }[variant];
 ---
 
-<article class={cn("group relative flex flex-col", className)} {...attrs}>
+<article class={cn("group relative flex flex-col", className)} {...attrs} data-bcms-section-label="Post card">
   <div class={cn("overflow-hidden bg-canvas-2", image)}>
     <Image
       src={data.image}
@@ -43,7 +43,7 @@ const image = {
     <PostMeta post={post} />
     <div class="flex flex-col gap-[7px]">
       <Heading class="text-[22px] leading-[1.22] font-medium tracking-[-0.015em] text-pretty text-ink-2 sm:text-2xl">
-        <a href={`/blog/${post.id}`} class="rounded-sm after:absolute after:inset-0 after:content-['']">
+        <a href={`/blog/${post.id}`} class="rounded-sm after:absolute after:inset-0 after:content-['']" data-bcms-entry={`blog/${post.id}`} data-bcms-entry-from="slug|route">
           <span data-split={splitTitle ? "chars" : undefined}>{data.title}</span>
         </a>
       </Heading>

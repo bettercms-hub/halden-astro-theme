@@ -1,4 +1,6 @@
 ---
+import bcmsSecurity from "../../../bcms-content/security.json";
+import { bcmsOption } from "../../bcms-content";
 import Container from "@/components/ui/Container.astro";
 import { compliance } from "@/config/pages/security";
 import SectionIntro from "./SectionIntro.astro";
@@ -7,9 +9,9 @@ import SectionIntro from "./SectionIntro.astro";
 const c = compliance;
 ---
 
-<section id={c.id} class="py-20 lg:py-[120px]" aria-labelledby="compliance-title">
-  <Container>
-    <SectionIntro id="compliance-title" eyebrow={c.eyebrow} title={c.title} titleMuted={c.titleMuted} description={c.description} />
+<section id={c.id} class="py-20 lg:py-[120px]" aria-labelledby="compliance-title" data-bcms-section-label="Compliance">
+  <Container size={bcmsOption(bcmsSecurity, "container-2.size", "site", ["site","wide"])}>
+    <SectionIntro id="compliance-title" eyebrow={c.eyebrow} title={c.title} titleMuted={c.titleMuted} description={c.description} theme={bcmsOption(bcmsSecurity, "sectionIntro-3.theme", "dark", ["dark","light"])} gap={bcmsOption(bcmsSecurity, "sectionIntro-3.gap", "md", ["sm","md"])} />
     <ol class="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
       {
         c.items.map((item, i) => (

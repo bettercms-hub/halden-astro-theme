@@ -1,4 +1,6 @@
 ---
+import bcmsPlatform from "../../../bcms-content/platform.json";
+import { bcmsOption } from "../../bcms-content";
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { testimonials } from "@/config/pages/platform";
@@ -7,10 +9,10 @@ import Avatar from "./Avatar.astro";
 /** Results: three customer quotes on the navy band (Figma 1440×633). */
 ---
 
-<section class="bg-ink py-20 lg:py-[120px]">
-  <Container>
+<section class="bg-ink py-20 lg:py-[120px]" data-bcms-section-label="Testimonials">
+  <Container size={bcmsOption(bcmsPlatform, "container-4.size", "site", ["site","wide"])}>
     <div data-fx-auto>
-      <SectionHeading {...testimonials.heading} theme="light" class="[&>p:first-child]:!mb-4" />
+      <SectionHeading {...testimonials.heading} theme={bcmsOption(bcmsPlatform, "sectionHeading-5.theme", "light", ["dark","light"])} class="[&>p:first-child]:!mb-4" />
     </div>
     <ul class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3">
       {

@@ -1,4 +1,6 @@
 ---
+import bcmsPlatform from "../../../bcms-content/platform.json";
+import { bcmsOption } from "../../bcms-content";
 import { Image } from "astro:assets";
 import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
@@ -8,8 +10,8 @@ import { getImage } from "@/lib/images";
 /** Platform hero: rounded photo card (Figma 1376×600) with a centred heading and one button. */
 ---
 
-<section class="pb-6 lg:pb-8">
-  <Container size="wide">
+<section class="pb-6 lg:pb-8" data-bcms-section-label="Platform hero">
+  <Container size={bcmsOption(bcmsPlatform, "container.size", "wide", ["site","wide"])}>
     <div class="relative isolate flex min-h-[410px] items-center justify-center overflow-hidden rounded-card px-5 py-16 sm:min-h-[480px] lg:h-[600px] lg:py-0">
       <Image
         src={getImage(hero.image)}

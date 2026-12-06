@@ -1,4 +1,6 @@
 ---
+import bcmsSecurity from "../../../bcms-content/security.json";
+import { bcmsOption } from "../../bcms-content";
 import { buttonClasses } from "@/lib/button";
 import { privacy, type StatusTone } from "@/config/pages/security";
 import SectionIntro from "./SectionIntro.astro";
@@ -15,7 +17,7 @@ const statusColor: Record<StatusTone, string> = { ink: "text-ink-2", blue: "text
 const lines = (text: string) => text.split("\n");
 ---
 
-<section class="privacy relative overflow-hidden rounded-[24px] lg:rounded-[32px]" aria-labelledby="privacy-title" data-privacy>
+<section class="privacy relative overflow-hidden rounded-[24px] lg:rounded-[32px]" aria-labelledby="privacy-title" data-privacy data-bcms-section-label="Privacy">
   <div class="mx-auto max-w-[1200px] px-4 pt-16 pb-16 sm:px-6 lg:px-10 lg:pt-[120px] lg:pb-[112px]">
     <div class="border-l border-canvas/24">
       <SectionIntro
@@ -23,8 +25,8 @@ const lines = (text: string) => text.split("\n");
         eyebrow={p.eyebrow}
         title={p.title}
         titleAccent={p.titleAccent}
-        theme="light"
-        class="mx-auto max-w-[731px] px-4 lg:px-0"
+        theme={bcmsOption(bcmsSecurity, "sectionIntro-2.theme", "light", ["dark","light"])}
+        class="mx-auto max-w-[731px] px-4 lg:px-0" gap={bcmsOption(bcmsSecurity, "sectionIntro-2.gap", "md", ["sm","md"])}
       />
 
       <!-- Tabs + text + illustration -->

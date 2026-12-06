@@ -1,4 +1,6 @@
 ---
+import bcmsAbout from "../../../bcms-content/about.json";
+import { bcmsOption } from "../../bcms-content";
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { values } from "@/config/pages/about";
@@ -7,8 +9,8 @@ import { values } from "@/config/pages/about";
 ---
 
 <section class="py-20 sm:py-24 lg:py-[140px]">
-  <Container>
-    <SectionHeading eyebrow={values.eyebrow} title={values.title} titleMuted={values.titleMuted} class="[&>p]:mb-4" />
+  <Container size={bcmsOption(bcmsAbout, "container-2.size", "site", ["site","wide"])}>
+    <SectionHeading eyebrow={values.eyebrow} title={values.title} titleMuted={values.titleMuted} class="[&>p]:mb-4" align={bcmsOption(bcmsAbout, "sectionHeading.align", "left", ["left","center"])} theme={bcmsOption(bcmsAbout, "sectionHeading.theme", "dark", ["dark","light"])} size={bcmsOption(bcmsAbout, "sectionHeading.size", "h1", ["h1","h2"])} />
     <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
       {
         values.items.map((item) => (

@@ -1,4 +1,6 @@
 ---
+import bcmsAbout from "../../../bcms-content/about.json";
+import { bcmsOption } from "../../bcms-content";
 import { Image } from "astro:assets";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
@@ -10,13 +12,13 @@ import { getImage } from "@/lib/images";
 const [wide, tall] = story.photos;
 ---
 
-<section class="pt-16 pb-6 sm:pt-24 lg:pt-[140px] lg:pb-11">
-  <Container>
+<section class="pt-16 pb-6 sm:pt-24 lg:pt-[140px] lg:pb-11" data-bcms-section-label="Story">
+  <Container size={bcmsOption(bcmsAbout, "container.size", "site", ["site","wide"])}>
     <div class="grid gap-6 md:grid-cols-2 md:gap-12 lg:gap-24">
       <Eyebrow {...story.eyebrow} class="self-start" />
       <div class="flex flex-col gap-5 text-[17px] leading-[28px] sm:text-lg sm:leading-[30px]">
-        {story.paragraphs.map((text) => <SplitText text={text} class="text-body" />)}
-        <SplitText text={story.highlight} class="font-medium text-ink-2" />
+        {story.paragraphs.map((text) => <SplitText text={text} class="text-body" mode={bcmsOption(bcmsAbout, "splitText-3.mode", "words", ["chars","words"])} trigger={bcmsOption(bcmsAbout, "splitText-3.trigger", "view", ["load","view"])} />)}
+        <SplitText text={story.highlight} class="font-medium text-ink-2" mode={bcmsOption(bcmsAbout, "splitText-4.mode", "words", ["chars","words"])} trigger={bcmsOption(bcmsAbout, "splitText-4.trigger", "view", ["load","view"])} />
       </div>
     </div>
 

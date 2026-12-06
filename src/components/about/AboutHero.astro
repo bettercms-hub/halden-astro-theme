@@ -1,4 +1,6 @@
 ---
+import bcmsAbout from "../../../bcms-content/about.json";
+import { bcmsOption } from "../../bcms-content";
 import Button from "@/components/ui/Button.astro";
 import PlayIcon from "@/components/ui/PlayIcon.astro";
 import SplitText from "./SplitText.astro";
@@ -10,12 +12,12 @@ import { hero } from "@/config/pages/about";
  */
 ---
 
-<section class="about-hero relative overflow-hidden">
+<section class="about-hero relative overflow-hidden" data-bcms-section-label="About hero">
   <div class="mx-auto flex max-w-[928px] flex-col items-center px-4 pt-14 pb-20 text-center sm:px-6 sm:pt-24 sm:pb-28 lg:px-6 lg:py-[176px]">
     <SplitText
       as="h1"
-      mode="chars"
-      trigger="load"
+      mode={bcmsOption(bcmsAbout, "splitText.mode", "chars", ["chars","words"])}
+      trigger={bcmsOption(bcmsAbout, "splitText.trigger", "load", ["load","view"])}
       delay={0.1}
       stagger={0.03}
       class="text-[clamp(2.75rem,1.78rem+4.13vw,5.5rem)] leading-[1.02] font-normal tracking-[-0.045em] text-subtle lg:tracking-[-0.055em]"
@@ -26,8 +28,8 @@ import { hero } from "@/config/pages/about";
     />
     <SplitText
       text={hero.description}
-      mode="words"
-      trigger="load"
+      mode={bcmsOption(bcmsAbout, "splitText-2.mode", "words", ["chars","words"])}
+      trigger={bcmsOption(bcmsAbout, "splitText-2.trigger", "load", ["load","view"])}
       delay={0.35}
       stagger={0.025}
       class="mt-5 max-w-[670px] text-lg leading-[30px] text-body sm:text-xl sm:leading-8"

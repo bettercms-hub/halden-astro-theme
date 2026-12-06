@@ -1,4 +1,5 @@
 ---
+import { bcmsLayout } from "../../bcms-content";
 import Button from "@/components/ui/Button.astro";
 import { siteConfig } from "@/config/site";
 import { cn, isActivePath } from "@/lib/utils";
@@ -19,15 +20,15 @@ const bar = "absolute left-1/2 h-[1.5px] w-5 -translate-x-1/2 rounded-full bg-cu
   data-menu-toggle
   aria-expanded="false"
   aria-controls="mobile-menu"
-  aria-label="Open menu"
-  class="group relative -mr-2 flex size-11 items-center justify-center rounded-xl text-ink hover:bg-ink/5 lg:hidden"
+  aria-label={bcmsLayout("mobile-menu:group.aria", "Open menu")}
+  class="group relative -mr-2 flex size-11 items-center justify-center rounded-xl text-ink hover:bg-ink/5 lg:hidden" data-bcms-props="layout:mobile-menu:group.aria|text|aria-label"
 >
   <span class={cn(bar, "top-[17px] group-aria-expanded:top-[21px] group-aria-expanded:rotate-45")}></span>
   <span class={cn(bar, "top-[25px] group-aria-expanded:top-[21px] group-aria-expanded:-rotate-45")}></span>
 </button>
 
 <div id="mobile-menu" data-menu-panel hidden class="fixed inset-x-0 bottom-0 z-50 overflow-y-auto bg-canvas lg:hidden" style="top: 64px">
-  <nav aria-label="Mobile" class="flex min-h-full flex-col px-4 pt-2 pb-8 sm:px-6">
+  <nav aria-label={bcmsLayout("mobile-menu:flex.aria", "Mobile")} class="flex min-h-full flex-col px-4 pt-2 pb-8 sm:px-6" data-bcms-props="layout:mobile-menu:flex.aria|text|aria-label">
     <ul class="flex flex-col">
       {
         links.map((link) => (

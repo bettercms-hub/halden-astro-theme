@@ -1,4 +1,6 @@
 ---
+import bcmsBlog from "../../../bcms-content/blog.json";
+import { bcmsOption } from "../../bcms-content";
 import Container from "@/components/ui/Container.astro";
 import { blogPage } from "@/config/pages/blog";
 import { buttonClasses } from "@/lib/button";
@@ -15,8 +17,8 @@ const b = blogPage;
 const [all, ...categories] = b.categories;
 ---
 
-<section class="bg-canvas pt-12 pb-20 lg:pt-16 lg:pb-[120px]" data-blog-posts data-page-size={b.pageSize}>
-  <Container class="flex flex-col gap-12">
+<section class="bg-canvas pt-12 pb-20 lg:pt-16 lg:pb-[120px]" data-blog-posts data-page-size={b.pageSize} data-bcms-section-label="Blog posts">
+  <Container class="flex flex-col gap-12" size={bcmsOption(bcmsBlog, "container-2.size", "site", ["site","wide"])}>
     <div class="flex flex-col gap-8">
       <div class="flex flex-wrap gap-2" role="group" aria-label={b.filterLabel}>
         {
@@ -39,7 +41,7 @@ const [all, ...categories] = b.categories;
       {
         posts.map((post) => (
           <li data-category={post.data.category} data-featured={post.data.featured ? "" : undefined} hidden={post.data.featured}>
-            <PostCard post={post} splitTitle />
+            <PostCard post={post} splitTitle variant={bcmsOption(bcmsBlog, "postCard.variant", "grid", ["grid","featured","featured-tall"])} />
           </li>
         ))
       }

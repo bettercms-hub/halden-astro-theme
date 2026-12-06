@@ -1,4 +1,6 @@
 ---
+import bcmsPricing from "../../../bcms-content/pricing.json";
+import { bcmsOption } from "../../bcms-content";
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
 import { plans } from "@/config/pages/pricing";
@@ -8,15 +10,15 @@ import { cn } from "@/lib/utils";
 const s = plans;
 ---
 
-<section class="py-20 lg:py-[120px]" aria-labelledby="plans-title">
-  <Container>
+<section class="py-20 lg:py-[120px]" aria-labelledby="plans-title" data-bcms-section-label="Plans">
+  <Container size={bcmsOption(bcmsPricing, "container.size", "site", ["site","wide"])}>
     <SectionIntro
       id="plans-title"
       eyebrow={s.eyebrow}
       title={s.title}
       titleMuted={s.titleMuted}
       description={s.description}
-      descriptionClass="max-w-[438px]"
+      descriptionClass="max-w-[438px]" theme={bcmsOption(bcmsPricing, "sectionIntro.theme", "dark", ["dark","light"])} gap={bcmsOption(bcmsPricing, "sectionIntro.gap", "md", ["sm","md"])}
     />
 
     <ul class="mt-12 grid gap-4 md:grid-cols-3 lg:mt-16 lg:min-h-[602px]">

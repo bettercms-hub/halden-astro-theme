@@ -1,4 +1,6 @@
 ---
+import bcmsPlatform from "../../../bcms-content/platform.json";
+import { bcmsOption } from "../../bcms-content";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { features } from "@/config/pages/platform";
 import FeatureArt from "./FeatureArt.astro";
@@ -9,12 +11,12 @@ import FeatureArt from "./FeatureArt.astro";
  */
 ---
 
-<section class="bg-surface px-2 pt-20 pb-20 lg:pt-[120px] lg:pb-[130px]">
+<section class="bg-surface px-2 pt-20 pb-20 lg:pt-[120px] lg:pb-[130px]" data-bcms-section-label="Features">
   <div class="mx-auto max-w-[1424px]">
     <div data-fx-auto class="px-2">
       <SectionHeading
         {...features.heading}
-        align="center"
+        align={bcmsOption(bcmsPlatform, "sectionHeading-2.align", "center", ["left","center"])}
         class="[&>p:first-child]:!mb-2.5"
         descriptionClass="!mt-2.5 max-w-[504px] !text-muted"
       />

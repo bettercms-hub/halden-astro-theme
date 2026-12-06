@@ -1,4 +1,6 @@
 ---
+import bcmsBlog from "../../../bcms-content/blog.json";
+import { bcmsOption } from "../../bcms-content";
 import Container from "@/components/ui/Container.astro";
 import { blogPage } from "@/config/pages/blog";
 import type { Post } from "@/lib/content";
@@ -12,8 +14,8 @@ const { posts } = Astro.props;
 const { hero } = blogPage;
 ---
 
-<section class="bg-surface pt-10 pb-14 lg:pt-20 lg:pb-[74px]">
-  <Container size="wide" class="flex flex-col gap-10 xl:flex-row xl:items-start xl:justify-between">
+<section class="bg-surface pt-10 pb-14 lg:pt-20 lg:pb-[74px]" data-bcms-section-label="Blog hero">
+  <Container size={bcmsOption(bcmsBlog, "container.size", "wide", ["site","wide"])} class="flex flex-col gap-10 xl:flex-row xl:items-start xl:justify-between">
     <div class="flex max-w-[368px] flex-col gap-5">
       <h1 class="text-display leading-[1.04] font-medium tracking-[-0.035em] whitespace-pre-line text-ink-2" data-split="chars">{hero.title}</h1>
       <p class="text-lead text-body" data-split="words">{hero.description}</p>
