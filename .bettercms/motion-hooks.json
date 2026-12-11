@@ -1,0 +1,70 @@
+{
+  "hooks": [
+    {
+      "id": "history",
+      "selector": "[data-history]",
+      "file": "src/components/about/History.astro",
+      "line": 196
+    },
+    {
+      "id": "about-split",
+      "selector": "[data-about-split]",
+      "file": "src/components/about/SplitText.astro",
+      "line": 179
+    },
+    {
+      "id": "blog-posts",
+      "selector": "[data-blog-posts]",
+      "file": "src/components/blog/BlogPosts.astro",
+      "line": 140
+    },
+    {
+      "id": "hero-flow",
+      "selector": "[data-hero-flow]",
+      "file": "src/components/home/HeroFlow.astro",
+      "line": 191
+    },
+    {
+      "id": "steps",
+      "selector": "[data-step]",
+      "file": "src/components/home/steps.ts",
+      "line": 110
+    },
+    {
+      "id": "features",
+      "selector": "[data-feature]",
+      "file": "src/components/platform/Features.astro",
+      "line": 101
+    },
+    {
+      "id": "hiw",
+      "selector": "[data-hiw-job]",
+      "file": "src/components/platform/HowItWorks.astro",
+      "line": 391
+    },
+    {
+      "id": "marquee",
+      "selector": "[data-marquee]",
+      "file": "src/components/platform/Integrations.astro",
+      "line": 106
+    },
+    {
+      "id": "fx",
+      "selector": "[data-fx]",
+      "file": "src/components/platform/TextFx.astro",
+      "line": 81
+    },
+    {
+      "id": "split",
+      "selector": "[data-split]",
+      "file": "src/components/ui/TextEffects.astro",
+      "line": 66
+    },
+    {
+      "id": "reveal",
+      "selector": "[data-reveal], [data-stagger], [data-count]",
+      "file": "src/scripts/motion.ts",
+      "line": 68
+    }
+  ]
+}
