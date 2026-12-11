@@ -1,6 +1,12 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_blogPosts = bcmsBlueprint.section("blogPosts");
+const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
+const blogPage = bcmsData(bcms_blogPosts, "content.blogPage") ?? {};
+bcmsKeepSource(blogPage, bcmsSource_blogPage, [["seo"],["hero"],["pageSize"]]);
 import Container from "@/components/ui/Container.astro";
-import { blogPage } from "@/config/pages/blog";
+import { blogPage as bcmsSource_blogPage } from "@/config/pages/blog";
 import { buttonClasses } from "@/lib/button";
 import type { Post } from "@/lib/content";
 import PostCard from "./PostCard.astro";
@@ -15,7 +21,7 @@ const b = blogPage;
 const [all, ...categories] = b.categories;
 ---
 
-<section class="bg-canvas pt-12 pb-20 lg:pt-16 lg:pb-[120px]" data-blog-posts data-page-size={b.pageSize}>
+<section data-bcms-block="blogPosts" class="bg-canvas pt-12 pb-20 lg:pt-16 lg:pb-[120px]" data-blog-posts data-page-size={b.pageSize}>
   <Container class="flex flex-col gap-12">
     <div class="flex flex-col gap-8">
       <div class="flex flex-wrap gap-2" role="group" aria-label={b.filterLabel}>

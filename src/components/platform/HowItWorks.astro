@@ -1,4 +1,7 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_platformHowItWorks = bcmsBlueprint.section("platformHowItWorks");
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { howItWorks } from "@/config/pages/platform";
 import JobAnswer from "./JobAnswer.astro";
@@ -24,11 +27,11 @@ const washes = [
 ];
 ---
 
-<section id={h.id} class="hiw bg-canvas" data-hiw>
+<section data-bcms-block="platformHowItWorks" id={h.id} class="hiw bg-canvas" data-hiw>
   <div class="mx-auto max-w-[1360px] px-4 pt-20 pb-20 sm:px-6 lg:px-10 lg:pt-32 lg:pb-32">
     <div data-fx-auto>
       <SectionHeading
-        {...h.heading}
+        {...{ ...h.heading, eyebrow: { ...h.heading.eyebrow, label: bcmsText(bcms_platformHowItWorks, "content.howItWorks.heading.eyebrow.label") }, title: bcmsText(bcms_platformHowItWorks, "content.howItWorks.heading.title"), description: bcmsText(bcms_platformHowItWorks, "content.howItWorks.heading.description") }}
         align="center"
         class="[&>p:first-child]:!mb-[19px]"
         descriptionClass="!mt-[19px] max-w-[620px] !text-muted"
@@ -37,9 +40,9 @@ const washes = [
 
     <div class="hiw-track mt-12 lg:mt-8" data-hiw-track>
       <div class="hiw-sticky">
-        <div role="tablist" aria-label={h.tabsLabel} aria-orientation="vertical" class="hiw-tabs hidden flex-col gap-1" data-hiw-tabs>
+        <div role="tablist" aria-label={bcmsText(bcms_platformHowItWorks, "content.howItWorks.tabsLabel")} aria-orientation="vertical" class="hiw-tabs hidden flex-col gap-1" data-hiw-tabs>
           {
-            h.jobs.map((job, i) => (
+            bcmsItems(bcms_platformHowItWorks, "content.howItWorks.jobs").map((it) => ({ ...((h.jobs)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), number: bcmsText(it, "number"), title: bcmsText(it, "title"), description: bcmsText(it, "description") })).map((job, i) => (
               <button
                 type="button"
                 role="tab"
@@ -68,7 +71,7 @@ const washes = [
 
         <div class="hiw-jobs">
           {
-            h.jobs.map((job, i) => {
+            bcmsItems(bcms_platformHowItWorks, "content.howItWorks.jobs").map((it) => ({ ...((h.jobs)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), number: bcmsText(it, "number"), title: bcmsText(it, "title"), description: bcmsText(it, "description") })).map((job, i) => {
               const Art = arts[i];
               return (
                 <article id={`hiw-job-${job.id}`} class:list={["hiw-job", i === 0 && "is-active"]} data-tab={`hiw-tab-${job.id}`} data-hiw-job>
@@ -87,7 +90,7 @@ const washes = [
                           </span>
                           <span class="flex h-7 items-center gap-2 rounded-full bg-canvas px-3 text-[13px] leading-4 text-ink">
                             <span class="hiw-dot size-1.5 rounded-full bg-[#6bb1ff]" />
-                            {h.status}
+                            {bcmsText(bcms_platformHowItWorks, "content.howItWorks.status")}
                           </span>
                         </div>
                         <div class="hiw-stage absolute inset-0">

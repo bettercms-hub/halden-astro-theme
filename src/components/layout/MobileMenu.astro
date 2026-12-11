@@ -1,6 +1,12 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_header = bcmsBlueprint.section("header");
+const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
+const siteConfig = bcmsData(bcms_header, "content.siteConfig") ?? {};
+bcmsKeepSource(siteConfig, bcmsSource_siteConfig, [["legalName"],["url"],["title"],["description"],["email"],["locale"],["footer"],["socials"]]);
 import Button from "@/components/ui/Button.astro";
-import { siteConfig } from "@/config/site";
+import { siteConfig as bcmsSource_siteConfig } from "@/config/site";
 import { cn, isActivePath } from "@/lib/utils";
 
 /**

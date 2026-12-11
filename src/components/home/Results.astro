@@ -1,4 +1,7 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_results = bcmsBlueprint.section("results");
 import { Image } from "astro:assets";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { results as r } from "@/config/pages/home";
@@ -11,12 +14,12 @@ import { getImage } from "@/lib/images";
 const corners = ["top-6 left-6", "top-6 right-6", "bottom-6 left-6", "right-6 bottom-6"];
 ---
 
-<section class="results rounded-[24px] px-4 py-16 sm:px-6 md:py-24 lg:rounded-[32px] lg:px-12 lg:py-[120px] xl:px-24" aria-labelledby="results-title">
+<section data-bcms-block="results" class="results rounded-[24px] px-4 py-16 sm:px-6 md:py-24 lg:rounded-[32px] lg:px-12 lg:py-[120px] xl:px-24" aria-labelledby="results-title">
   <div class="mx-auto max-w-site">
     <div class="flex flex-col items-center text-center">
-      <Eyebrow {...r.eyebrow} theme="light" />
+      <Eyebrow {...{ ...r.eyebrow, label: bcmsText(bcms_results, "content.results.eyebrow.label") }} theme="light" />
       <h2 id="results-title" class="mt-4 text-h1 font-medium whitespace-pre-line text-balance text-white" data-split="chars">
-        {r.title}<span class="text-white/78">{r.titleMuted}</span>
+        {bcmsText(bcms_results, "content.results.title")}<span class="text-white/78">{r.titleMuted}</span>
       </h2>
     </div>
 
@@ -25,11 +28,11 @@ const corners = ["top-6 left-6", "top-6 right-6", "bottom-6 left-6", "right-6 bo
         {corners.map((c) => <span class={`absolute hidden size-2.5 bg-[#7baff9] md:block ${c}`} aria-hidden="true" />)}
         <div class="max-w-[784px] md:mb-0 lg:pb-0">
           <blockquote class="text-[22px] leading-[1.27] tracking-[-0.025em] text-white sm:text-[28px] lg:text-[36px] lg:leading-[1.18]" data-split="words">
-            <p>{r.quote.before}<strong class="font-medium text-sky-soft underline decoration-2 underline-offset-[6px]">{r.quote.highlight}</strong>{r.quote.after}</p>
+            <p>{bcmsText(bcms_results, "content.results.quote.before")}<strong class="font-medium text-sky-soft underline decoration-2 underline-offset-[6px]">{r.quote.highlight}</strong>{r.quote.after}</p>
           </blockquote>
           <figcaption class="mt-8 lg:mt-14">
-            <span class="block text-lg leading-[23px] font-medium text-white">{r.quote.name}</span>
-            <span class="mt-1 block text-base leading-[21px] text-[#f1f1f1]">{r.quote.role}</span>
+            <span class="block text-lg leading-[23px] font-medium text-white">{bcmsText(bcms_results, "content.results.quote.name")}</span>
+            <span class="mt-1 block text-base leading-[21px] text-[#f1f1f1]">{bcmsText(bcms_results, "content.results.quote.role")}</span>
           </figcaption>
         </div>
         <Image
@@ -43,7 +46,7 @@ const corners = ["top-6 left-6", "top-6 right-6", "bottom-6 left-6", "right-6 bo
 
       <dl class="grid grid-cols-2 border-t border-white/30 md:grid-cols-4">
         {
-          r.stats.map((s, i) => (
+          bcmsItems(bcms_results, "content.results.stats").map((it) => ({ value: bcmsText(it, "value"), label: bcmsText(it, "label"), count: ((bcmsGet(it, "count") as boolean | undefined)) })).map((s, i) => (
             <div class:list={["flex flex-col-reverse items-center justify-center gap-3 px-3 py-8 text-center sm:px-8", i % 2 === 1 && "border-l border-white/30", i > 1 && "border-t border-white/30 md:border-t-0", i === 2 && "md:border-l"]}>
               <dt class:list={["text-[15px] leading-[22px] whitespace-pre-line", i === 3 ? "text-[#dde8fd]" : "text-[#f1f1f1]"]}>{s.label}</dt>
               <dd class="text-[36px] leading-[1.3] font-medium tracking-[-0.03em] text-white lg:text-[44px]" data-count={s.count ? s.value : undefined}>

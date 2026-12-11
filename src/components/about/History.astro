@@ -1,7 +1,15 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_history = bcmsBlueprint.section("history");
+const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
+const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
+const history = bcmsData(bcms_history, "content.history") ?? {};
+bcmsKeepSource(history, bcmsSource_history, [["autoplay"]]);
+bcmsKeepIcons(history, [[["eyebrow","icon"],{"69afbfab9e6a7b831d8184581342b2265131d559":"M8.875 8.875h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Zm-6.15 6.15h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Z"}]]);
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { history } from "@/config/pages/about";
+import { history as bcmsSource_history } from "@/config/pages/about";
 
 /**
  * "Company History" (Figma "History", 1440×976): a dial of ticks above a horizontal
@@ -17,7 +25,7 @@ const fade = [0.72, 0.718, 0.712, 0.702, 0.688, 0.67, 0.649, 0.624, 0.596, 0.566
 const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0);
 ---
 
-<section class="history relative isolate overflow-hidden" aria-labelledby="history-title" data-history data-autoplay={h.autoplay} style={`--i:${h.start};--start:${h.start}`}>
+<section data-bcms-block="history" class="history relative isolate overflow-hidden" aria-labelledby="history-title" data-history data-autoplay={h.autoplay} style={`--i:${h.start};--start:${h.start}`}>
   <div class="glow -top-[120px] -left-[200px] h-[520px] w-[760px] bg-[#7baff9] opacity-45" aria-hidden="true"></div>
   <div class="glow top-[380px] left-[calc(50%-300px)] h-[420px] w-[600px] bg-brand opacity-25" aria-hidden="true"></div>
   <div class="glow top-[520px] left-[calc(50%+180px)] h-[560px] w-[760px] bg-violet-tint opacity-45" aria-hidden="true"></div>
@@ -52,7 +60,7 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
 
     <ol class="track relative ml-[50%] flex w-max gap-6" data-track>
       {
-        h.milestones.map((m, i) => (
+        bcmsItems(bcms_history, "content.history.milestones").map((it) => ({ ...((h.milestones)[["i1","i2","i3","i4","i5","i6","i7"].indexOf(it.id)] ?? {}), year: bcmsText(it, "year"), text: bcmsText(it, "text"), title: ((bcmsGet(it, "title") as string | undefined)) })).map((m, i) => (
           <li
             class="card flex min-h-[312px] shrink-0 flex-col rounded-[28px] border border-white/90 bg-white/70 px-[23px] py-[31px] sm:px-[29px]"
             data-card

@@ -1,6 +1,12 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_privacy = bcmsBlueprint.section("privacy");
+const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
+const privacy = bcmsData(bcms_privacy, "content.privacy");
+bcmsKeepIcons(privacy, [[["eyebrow","icon"],{"69c82356259f60f1117861d0f59979d0a88a5d67":"M11.786 13.959l1.64 1.64 2.952-3.116M14 8.055l5.33 2.05v3.69c0 3.116-2.296 5.248-5.33 6.15-3.034-.902-5.33-3.034-5.33-6.15v-3.69L14 8.055Z"}]]);
 import { buttonClasses } from "@/lib/button";
-import { privacy, type StatusTone } from "@/config/pages/security";
+import { privacy as bcmsSource_privacy, type StatusTone } from "@/config/pages/security";
 import SectionIntro from "./SectionIntro.astro";
 
 /**
@@ -15,7 +21,7 @@ const statusColor: Record<StatusTone, string> = { ink: "text-ink-2", blue: "text
 const lines = (text: string) => text.split("\n");
 ---
 
-<section class="privacy relative overflow-hidden rounded-[24px] lg:rounded-[32px]" aria-labelledby="privacy-title" data-privacy>
+<section data-bcms-block="privacy" class="privacy relative overflow-hidden rounded-[24px] lg:rounded-[32px]" aria-labelledby="privacy-title" data-privacy>
   <div class="mx-auto max-w-[1200px] px-4 pt-16 pb-16 sm:px-6 lg:px-10 lg:pt-[120px] lg:pb-[112px]">
     <div class="border-l border-canvas/24">
       <SectionIntro
@@ -32,7 +38,7 @@ const lines = (text: string) => text.split("\n");
         <div class="flex flex-col gap-10 lg:h-[450px] lg:w-[334px] lg:shrink-0 lg:gap-[75px]">
           <div role="tablist" aria-label={p.tabsLabel} class="-ml-px flex flex-col gap-0.5 lg:w-[321px]" data-tabs>
             {
-              p.steps.map((step, i) => (
+              bcmsItems(bcms_privacy, "content.privacy.steps").map((it) => ({ ...((p.steps)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), tab: bcmsText(it, "tab"), text: bcmsText(it, "text"), title: ((bcmsGet(it, "title") as string | undefined)) })).map((step, i) => (
                 <button
                   type="button"
                   role="tab"
@@ -51,7 +57,7 @@ const lines = (text: string) => text.split("\n");
 
           <div class="grid pl-5 lg:w-[341px]">
             {
-              p.steps.map((step, i) => (
+              bcmsItems(bcms_privacy, "content.privacy.steps").map((it) => ({ ...((p.steps)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), tab: bcmsText(it, "tab"), text: bcmsText(it, "text"), title: ((bcmsGet(it, "title") as string | undefined)) })).map((step, i) => (
                 <div
                   role="tabpanel"
                   id={`privacy-panel-${i}`}
@@ -82,7 +88,7 @@ const lines = (text: string) => text.split("\n");
 
             <div class="absolute top-0 left-[308px] grid w-[292px]">
               {
-                p.steps.map((step, i) => (
+                bcmsItems(bcms_privacy, "content.privacy.steps").map((it) => ({ ...((p.steps)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), tab: bcmsText(it, "tab"), text: bcmsText(it, "text"), title: ((bcmsGet(it, "title") as string | undefined)) })).map((step, i) => (
                   <div
                     class="privacy-card col-start-1 row-start-1 rounded-card border border-canvas bg-canvas px-[18px] pt-[18px] pb-4 shadow-[0_18px_44px_0_rgb(50_25_4/0.12),0_1px_2px_0_rgb(50_25_4/0.05)]"
                     data-card={i}
@@ -121,7 +127,7 @@ const lines = (text: string) => text.split("\n");
 
       <ul class="mt-7 grid border-y border-canvas/24 lg:grid-cols-3">
         {
-          p.stats.map((stat) => (
+          bcmsItems(bcms_privacy, "content.privacy.stats").map((it) => ({ value: bcmsText(it, "value"), label: bcmsText(it, "label") })).map((stat) => (
             <li class="flex items-center gap-[22px] border-canvas/24 px-5 py-6 not-last:border-b sm:px-8 lg:py-[30px] lg:not-last:border-r lg:not-last:border-b-0 lg:nth-2:mr-[51px]">
               <p class="text-[44px] leading-[1.1] font-medium tracking-[-0.03em] text-canvas" data-count={/\d/.test(stat.value) ? stat.value : undefined}>
                 {stat.value}

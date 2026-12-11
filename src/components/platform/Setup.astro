@@ -1,4 +1,7 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_setup = bcmsBlueprint.section("setup");
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { setup } from "@/config/pages/platform";
@@ -6,14 +9,14 @@ import { setup } from "@/config/pages/platform";
 /** Setup: "Live in about two weeks" – three numbered step cards (Figma 1440×691). */
 ---
 
-<section class="bg-canvas-2 py-20 lg:py-[120px]">
+<section data-bcms-block="setup" class="bg-canvas-2 py-20 lg:py-[120px]">
   <Container>
     <div data-fx-auto>
-      <SectionHeading {...setup.heading} class="[&>p:first-child]:!mb-4" />
+      <SectionHeading {...{ ...setup.heading, eyebrow: { ...setup.heading.eyebrow, label: bcmsText(bcms_setup, "content.setup.heading.eyebrow.label") }, title: bcmsText(bcms_setup, "content.setup.heading.title") }} class="[&>p:first-child]:!mb-4" />
     </div>
     <ol class="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3">
       {
-        setup.steps.map((step) => (
+        bcmsItems(bcms_setup, "content.setup.steps").map((it) => ({ when: bcmsText(it, "when"), title: bcmsText(it, "title"), description: bcmsText(it, "description"), number: String(it.index + 1).padStart(2, "0") })).map((step) => (
           <li class="flex flex-col gap-10 rounded-card bg-surface p-7 lg:min-h-[284px] lg:p-9">
             <p class="flex items-center gap-3">
               <span class="flex size-11 items-center justify-center rounded-full bg-brand font-mono text-sm leading-[18px] font-medium text-white">

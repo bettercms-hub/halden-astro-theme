@@ -1,12 +1,18 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_trustedBy = bcmsBlueprint.section("trustedBy");
+const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
+const trustedBy = bcmsData(bcms_trustedBy, "content.trustedBy");
+bcmsKeepIcons(trustedBy, [[["eyebrow","icon"],{"4b4e315a717a961c7387b69402fe3747fa874eef":"M9.9 8.67h8.2M9.9 19.33h8.2M10.884 8.67c0 3.362 6.232 3.362 6.232 5.33 0 1.968-6.232 1.968-6.232 5.33M17.116 8.67c0 3.362-6.232 3.362-6.232 5.33 0 1.968 6.232 1.968 6.232 5.33"}]]);
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
-import { trustedBy } from "@/config/pages/about";
+import { trustedBy as bcmsSource_trustedBy } from "@/config/pages/about";
 
 /** "Trusted by clinic teams" (Figma "Trusted by", 1440×468): twelve coloured name tiles. */
 ---
 
-<section class="py-16 sm:py-24 lg:py-[120px]">
+<section data-bcms-block="trustedBy" class="py-16 sm:py-24 lg:py-[120px]">
   <Container class="flex flex-col items-center">
     <Eyebrow {...trustedBy.eyebrow} />
     <ul class="mt-8 grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:mt-10 lg:grid-cols-6">

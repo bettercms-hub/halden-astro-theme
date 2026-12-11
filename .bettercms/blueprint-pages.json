@@ -1,0 +1,144 @@
+[
+  {
+    "route": "/",
+    "file": "src/pages/index.astro",
+    "pageType": "home",
+    "match": "id",
+    "sections": [
+      "hero",
+      "resolved",
+      "results",
+      "howItWorks",
+      "platform",
+      "security",
+      "faq",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/404",
+    "file": "src/pages/404.astro",
+    "pageType": "404",
+    "match": "id",
+    "sections": [
+      "page404"
+    ]
+  },
+  {
+    "route": "/about",
+    "file": "src/pages/about.astro",
+    "pageType": "about",
+    "match": "id",
+    "sections": [
+      "aboutHero",
+      "story",
+      "values",
+      "history",
+      "trustedBy",
+      "press",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/blog",
+    "file": "src/pages/blog/index.astro",
+    "pageType": "blog",
+    "match": "id",
+    "sections": [
+      "blogHero",
+      "blogPosts",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/blog/[slug]",
+    "file": "src/pages/blog/[slug].astro",
+    "pageType": "blogEntry",
+    "match": "entry",
+    "sections": [
+      "postHero",
+      "postCover",
+      "postBody",
+      "relatedPosts",
+      "ctaBand"
+    ],
+    "entry": {
+      "kind": "blog",
+      "collection": "blog",
+      "param": "slug"
+    },
+    "skip": "ENTRY_TEMPLATE_DEFERRED"
+  },
+  {
+    "route": "/book-a-demo",
+    "file": "src/pages/book-a-demo.astro",
+    "pageType": "book-a-demo",
+    "match": "id",
+    "sections": [
+      "bookADemo"
+    ]
+  },
+  {
+    "route": "/platform",
+    "file": "src/pages/platform.astro",
+    "pageType": "platform",
+    "match": "id",
+    "sections": [
+      "platformHero",
+      "platformHowItWorks",
+      "features",
+      "integrations",
+      "setup",
+      "channels",
+      "testimonials",
+      "faq",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/pricing",
+    "file": "src/pages/pricing.astro",
+    "pageType": "pricing",
+    "match": "id",
+    "sections": [
+      "pageHero",
+      "plans",
+      "compare",
+      "included",
+      "faq",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/privacy-policy",
+    "file": "src/pages/privacy-policy.astro",
+    "pageType": "privacy-policy",
+    "match": "id",
+    "sections": [
+      "legalPage"
+    ]
+  },
+  {
+    "route": "/security",
+    "file": "src/pages/security.astro",
+    "pageType": "security",
+    "match": "id",
+    "sections": [
+      "pageHero",
+      "standards",
+      "privacy",
+      "compliance",
+      "faq",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/terms-of-service",
+    "file": "src/pages/terms-of-service.astro",
+    "pageType": "terms-of-service",
+    "match": "id",
+    "sections": [
+      "legalPage"
+    ]
+  }
+]

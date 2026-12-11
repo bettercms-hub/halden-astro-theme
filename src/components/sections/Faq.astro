@@ -1,4 +1,11 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_faq = bcmsBlueprint.section("faq");
+const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
+const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
+const content = bcmsData(bcms_faq, "content.content") ?? {};
+bcmsKeepIcons(content, [[["heading","eyebrow","icon"],{"bb7d1f2339dc864e099213720a81260d6241f651":"M11.54 11.571c0-2.296 4.92-2.296 4.92.164 0 1.804-2.46 1.968-2.46 3.772M14 17.803v.328"}],[["heading","eyebrow","icon"],{"bb7d1f2339dc864e099213720a81260d6241f651":"M11.54 11.571c0-2.296 4.92-2.296 4.92.164 0 1.804-2.46 1.968-2.46 3.772M14 17.803v.328"}],[["heading","eyebrow","icon"],{"bb7d1f2339dc864e099213720a81260d6241f651":"M11.54 11.571c0-2.296 4.92-2.296 4.92.164 0 1.804-2.46 1.968-2.46 3.772M14 17.803v.328"}],[["heading","eyebrow","icon"],{"bb7d1f2339dc864e099213720a81260d6241f651":"M11.54 11.571c0-2.296 4.92-2.296 4.92.164 0 1.804-2.46 1.968-2.46 3.772M14 17.803v.328"}]]);
 import SectionHeading, { type HeadingContent } from "@/components/ui/SectionHeading.astro";
 import Container from "@/components/ui/Container.astro";
 import JsonLd from "@/components/JsonLd.astro";
@@ -25,7 +32,10 @@ interface Props {
  * Uses <details>/<summary>, so it works without JavaScript. A small script
  * animates the height and keeps one item open at a time.
  */
-const { content, openFirst = true, schema = true, id = "faq", class: className } = Astro.props;
+const { content: bcmsSource_content, openFirst: bcmsProp_openFirst = true, schema: bcmsProp_schema = true, id = "faq", class: className } = Astro.props;
+bcmsKeepSource(content, bcmsSource_content, [["heading","titleMuted"],["heading","titleMuted"],["heading","titleMuted"]]);
+const openFirst = ((bcmsGet(bcms_faq, "content.openFirst") as typeof bcmsProp_openFirst | undefined) ?? bcmsProp_openFirst);
+const schema = ((bcmsGet(bcms_faq, "content.schema") as typeof bcmsProp_schema | undefined) ?? bcmsProp_schema);
 const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -37,7 +47,7 @@ const faqLd = {
 };
 ---
 
-<section id={id} class={cn(!className?.includes("bg-") && "bg-canvas-2", "py-20 lg:py-[120px]", className)}>
+<section data-bcms-block="faq" id={id} class={cn(!className?.includes("bg-") && "bg-canvas-2", "py-20 lg:py-[120px]", className)}>
   {schema && <JsonLd data={faqLd} />}
   <Container class="grid gap-10 lg:grid-cols-[minmax(0,474fr)_minmax(0,710fr)] lg:gap-16">
     <div data-reveal><SectionHeading {...content.heading} descriptionClass="max-w-[429px]" /></div>

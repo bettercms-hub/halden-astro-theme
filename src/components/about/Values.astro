@@ -1,4 +1,8 @@
 ---
+import { bcmsIcon as bcmsIconDraw } from "@bettercms-ai/astro/blueprint";
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_values = bcmsBlueprint.section("values");
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { values } from "@/config/pages/about";
@@ -6,16 +10,16 @@ import { values } from "@/config/pages/about";
 /** "Our values" (Figma "Our values", 1440×687): heading + four cards with an icon tile. */
 ---
 
-<section class="py-20 sm:py-24 lg:py-[140px]">
+<section data-bcms-block="values" class="py-20 sm:py-24 lg:py-[140px]">
   <Container>
-    <SectionHeading eyebrow={values.eyebrow} title={values.title} titleMuted={values.titleMuted} class="[&>p]:mb-4" />
+    <SectionHeading eyebrow={{ ...values.eyebrow, label: bcmsText(bcms_values, "content.values.eyebrow.label") }} title={bcmsText(bcms_values, "content.values.title")} titleMuted={values.titleMuted} class="[&>p]:mb-4" />
     <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
       {
-        values.items.map((item) => (
+        bcmsItems(bcms_values, "content.values.items").map((it) => ({ ...((values.items)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), title: bcmsText(it, "title"), text: bcmsText(it, "text"), tile: ((bcmsGet(it, "tile") as string | undefined)) })).map((item) => (
           <li class="flex min-h-[200px] flex-col justify-between gap-14 rounded-card border border-ink-2/10 bg-surface p-5 sm:p-7 lg:min-h-[248px]">
             <svg class="size-12 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <rect width="48" height="48" rx="14" fill={item.tile} />
-              <path d={item.icon} stroke="#0c1a2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              {bcmsIconDraw(item as never, "icon", {"form":"geometry","wrapper":{"attrs":{"class":"size-12 shrink-0","fill":"none","aria-hidden":"true"},"viewBox":"0 0 48 48"},"owned":[{"tag":"path","attrs":{"stroke":"#0c1a2f","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round"}}],"ink":{"kind":"token","value":"--ink-2","colourField":"iconColor"},"strokeStyle":{"width":"1.8","linecap":"round","linejoin":"round"},"others":[{"field":"tile","attr":"fill"}]}).then((bcmsIc) => bcmsIc.native ? <path d={bcmsIc.parts[0]?.["d"] ?? (item.icon)} stroke="#0c1a2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /> : bcmsIc.markup ? <Fragment set:html={bcmsIc.markup} /> : <path d={item.icon} stroke="#0c1a2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />)}
             </svg>
             <div>
               <h3 class="text-[22px] leading-[1.2] font-medium tracking-[-0.015em] text-ink-2">{item.title}</h3>

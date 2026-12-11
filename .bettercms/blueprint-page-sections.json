@@ -1,0 +1,105 @@
+[
+  {
+    "route": "/",
+    "file": "src/pages/index.astro",
+    "sections": [
+      "hero",
+      "resolved",
+      "results",
+      "howItWorks",
+      "platform",
+      "security",
+      "faq",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/404",
+    "file": "src/pages/404.astro",
+    "sections": [
+      "page404"
+    ]
+  },
+  {
+    "route": "/about",
+    "file": "src/pages/about.astro",
+    "sections": [
+      "aboutHero",
+      "story",
+      "values",
+      "history",
+      "trustedBy",
+      "press",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/blog",
+    "file": "src/pages/blog/index.astro",
+    "sections": [
+      "blogHero",
+      "blogPosts",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/book-a-demo",
+    "file": "src/pages/book-a-demo.astro",
+    "sections": [
+      "bookADemo"
+    ]
+  },
+  {
+    "route": "/platform",
+    "file": "src/pages/platform.astro",
+    "sections": [
+      "platformHero",
+      "platformHowItWorks",
+      "features",
+      "integrations",
+      "setup",
+      "channels",
+      "testimonials",
+      "faq",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/pricing",
+    "file": "src/pages/pricing.astro",
+    "sections": [
+      "pageHero",
+      "plans",
+      "compare",
+      "included",
+      "faq",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/privacy-policy",
+    "file": "src/pages/privacy-policy.astro",
+    "sections": [
+      "legalPage"
+    ]
+  },
+  {
+    "route": "/security",
+    "file": "src/pages/security.astro",
+    "sections": [
+      "pageHero",
+      "standards",
+      "privacy",
+      "compliance",
+      "faq",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/terms-of-service",
+    "file": "src/pages/terms-of-service.astro",
+    "sections": [
+      "legalPage"
+    ]
+  }
+]

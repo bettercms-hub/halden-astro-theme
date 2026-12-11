@@ -1,14 +1,22 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_plans = bcmsBlueprint.section("plans");
+const bcmsRowValues = (value: any, paths: string[][], kind: "text" | "cell" | "list"): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (!o || !Array.isArray(o[k])) continue; o[k] = o[k].map((row: any) => kind === "list" ? (Array.isArray(row?.items) ? row.items : []) : kind === "text" ? (typeof row?.text === "string" ? row.text : "") : typeof row?.text === "string" && row.text.trim() !== "" ? row.text : row?.on === true); } };
+const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
+const plans = bcmsData(bcms_plans, "content.plans");
+bcmsKeepIcons(plans, [[["eyebrow","icon"],{"4b4e315a717a961c7387b69402fe3747fa874eef":"M9.9 8.67h8.2M9.9 19.33h8.2M10.884 8.67c0 3.362 6.232 3.362 6.232 5.33 0 1.968-6.232 1.968-6.232 5.33M17.116 8.67c0 3.362-6.232 3.362-6.232 5.33 0 1.968 6.232 1.968 6.232 5.33"}]]);
+bcmsRowValues(plans, [["items","*","features"]], "text");
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
-import { plans } from "@/config/pages/pricing";
+import { plans as bcmsSource_plans } from "@/config/pages/pricing";
 import { cn } from "@/lib/utils";
 
 /** Figma "Plans" (1440×1140): heading + three plan cards (the featured one is dark). Prices count up in view. */
 const s = plans;
 ---
 
-<section class="py-20 lg:py-[120px]" aria-labelledby="plans-title">
+<section data-bcms-block="plans" class="py-20 lg:py-[120px]" aria-labelledby="plans-title">
   <Container>
     <SectionIntro
       id="plans-title"
@@ -21,7 +29,7 @@ const s = plans;
 
     <ul class="mt-12 grid gap-4 md:grid-cols-3 lg:mt-16 lg:min-h-[602px]">
       {
-        s.items.map((plan) => {
+        bcmsItems(bcms_plans, "content.plans.items").map((it) => ({ ...((s.items)[["i1","i2","i3"].indexOf(it.id)] ?? {}), name: bcmsText(it, "name"), price: bcmsText(it, "price"), description: bcmsText(it, "description") })).map((plan) => {
           const dark = plan.featured;
           return (
             <li class={cn("flex flex-col gap-8 rounded-card p-5 sm:p-6 lg:p-10", dark ? "bg-ink" : "bg-canvas-2")}>

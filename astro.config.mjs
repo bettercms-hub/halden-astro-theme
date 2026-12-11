@@ -3,6 +3,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
+import bettercms from "@bettercms-ai/astro";
 
 /**
  * The public URL of your site. Used for canonical links, Open Graph and the sitemap.
@@ -20,7 +21,7 @@ export default defineConfig({
   site,
   trailingSlash: "ignore",
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
-  integrations: [mdx(), sitemap({ filter: (page) => !page.includes("/404") })],
+  integrations: [bettercms({ apiUrl: process.env.PUBLIC_BCMS_API_URL || "https://api.bettercms.ai", workspace: process.env.PUBLIC_BCMS_WORKSPACE || "himanshu-sahu", projectId: process.env.PUBLIC_BCMS_PROJECT_ID || "zy6PRquMeWnymVxPR3C8Y" }), mdx(), sitemap({ filter: (page) => !page.includes("/404") })],
   vite: {
     plugins: [tailwindcss()],
   },

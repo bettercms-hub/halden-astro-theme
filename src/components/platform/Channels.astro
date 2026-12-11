@@ -1,4 +1,8 @@
 ---
+import { bcmsIcon as bcmsIconDraw } from "@bettercms-ai/astro/blueprint";
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_channels = bcmsBlueprint.section("channels");
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { channelIcons, channels } from "@/config/pages/platform";
@@ -6,11 +10,11 @@ import { channelIcons, channels } from "@/config/pages/platform";
 /** Channels: "One agent, every channel" – four coloured cards with a navy icon tile (Figma 1440×804). */
 ---
 
-<section class="bg-surface py-20 lg:py-[120px]">
+<section data-bcms-block="channels" class="bg-surface py-20 lg:py-[120px]">
   <Container>
     <div data-fx-auto>
       <SectionHeading
-        {...channels.heading}
+        {...{ ...channels.heading, eyebrow: { ...channels.heading.eyebrow, label: bcmsText(bcms_channels, "content.channels.heading.eyebrow.label") }, title: bcmsText(bcms_channels, "content.channels.heading.title"), description: bcmsText(bcms_channels, "content.channels.heading.description") }}
         align="center"
         class="[&>p:first-child]:!mb-4"
         descriptionClass="!mt-4 max-w-[484px] !text-muted"
@@ -18,11 +22,11 @@ import { channelIcons, channels } from "@/config/pages/platform";
     </div>
     <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
       {
-        channels.items.map((item) => (
+        bcmsItems(bcms_channels, "content.channels.items").map((it) => ({ ...((channels.items)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), title: bcmsText(it, "title"), description: bcmsText(it, "description"), background: ((bcmsGet(it, "background") as string | undefined)) })).map((item) => (
           <li class="flex min-h-[230px] flex-col justify-between gap-14 rounded-card p-8 lg:min-h-[266px]" style={`background:${item.background}`}>
             <svg class="size-12" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <rect width="48" height="48" rx="14" fill="#071A31" />
-              <path d={channelIcons[item.icon]} stroke={item.background} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              {bcmsIconDraw({ "value": (channelIcons[item.icon]) } as never, "value", {"form":"geometry","wrapper":{"attrs":{"class":"size-12","fill":"none","aria-hidden":"true"},"viewBox":"0 0 48 48"},"owned":[{"tag":"path","attrs":{"stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round"}}],"ink":{"kind":"expr","value":"item.background","colourField":"iconColor"},"strokeStyle":{"width":"1.8","linecap":"round","linejoin":"round"},"others":[{"field":"background","attr":"stroke"}]}).then((bcmsIc) => bcmsIc.native ? <path d={bcmsIc.parts[0]?.["d"] ?? (channelIcons[item.icon])} stroke={item.background} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /> : bcmsIc.markup ? <Fragment set:html={bcmsIc.markup} /> : <path d={channelIcons[item.icon]} stroke={item.background} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />)}
             </svg>
             <div class="flex flex-col gap-2">
               <h3 class="text-h3 font-medium text-ink" data-fx="chars">

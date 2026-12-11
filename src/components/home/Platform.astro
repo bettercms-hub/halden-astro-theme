@@ -1,4 +1,7 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_platform = bcmsBlueprint.section("platform");
 import { Image } from "astro:assets";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { platform as p } from "@/config/pages/home";
@@ -40,11 +43,11 @@ const cal = [
 ];
 ---
 
-<section class="bg-white px-2 pt-20 pb-20 lg:pt-[120px] lg:pb-[130px]" aria-labelledby="platform-title">
+<section data-bcms-block="platform" class="bg-white px-2 pt-20 pb-20 lg:pt-[120px] lg:pb-[130px]" aria-labelledby="platform-title">
   <div class="flex flex-col items-center px-4 text-center sm:px-6 lg:px-8">
-    <Eyebrow {...p.eyebrow} />
-    <h2 id="platform-title" class="mt-2.5 text-h1 font-medium text-balance text-ink" data-split="chars">{p.title}</h2>
-    <p class="mt-2.5 max-w-[504px] text-lead text-muted" data-split="words">{p.description}</p>
+    <Eyebrow {...{ ...p.eyebrow, label: bcmsText(bcms_platform, "content.platform.eyebrow.label") }} />
+    <h2 id="platform-title" class="mt-2.5 text-h1 font-medium text-balance text-ink" data-split="chars">{bcmsText(bcms_platform, "content.platform.title")}</h2>
+    <p class="mt-2.5 max-w-[504px] text-lead text-muted" data-split="words">{bcmsText(bcms_platform, "content.platform.description")}</p>
   </div>
 
   <ul class="mx-auto mt-12 grid max-w-[1424px] gap-3 md:grid-cols-2 lg:mt-[88px] lg:grid-cols-3">
@@ -56,7 +59,7 @@ const cal = [
               {card.key === "records" && (
                 <div class="relative flex h-[230px] w-[394px] items-center">
                   <div class="flex h-[190px] w-[150px] flex-col gap-2 rounded-[7px] bg-canvas p-3.5">
-                    <span class="text-[11px] leading-[14px] font-medium text-ink-2">{c.records.record}</span>
+                    <span class="text-[11px] leading-[14px] font-medium text-ink-2">{bcmsText(bcms_platform, "content.platform.cards.records.record")}</span>
                     {[84, 108, 66, 96, 48, 78, 102].map((w) => (
                       <span class="h-2 rounded bg-line-2" style={`width:${w}px`} />
                     ))}
@@ -68,7 +71,7 @@ const cal = [
                     <div class={`${chip} relative flex h-16 w-[200px] items-center gap-3 pr-[18px] pl-3 shadow-[0_1px_2px_0_rgb(50_25_4/0.05),0_10px_28px_0_rgb(50_25_4/0.07)]`}>
                       <Image src={getImage(c.records.doctor.avatar)} alt="" width={40} height={40} densities={[1, 2]} class="size-10 rounded-full object-cover" />
                       <span>
-                        <span class={name}>{c.records.doctor.name}</span>
+                        <span class={name}>{bcmsText(bcms_platform, "content.platform.cards.records.doctor.name")}</span>
                         <span class={meta}>{c.records.doctor.time}</span>
                       </span>
                       <span class="absolute -top-[7.5px] -right-[4px] flex size-[22px] items-center justify-center rounded-full bg-[#6bb1ff] shadow-[0_1px_2px_0_rgb(50_25_4/0.05),0_10px_28px_0_rgb(50_25_4/0.07)]">
@@ -76,7 +79,7 @@ const cal = [
                       </span>
                     </div>
                     <div class={`${chip} flex w-[200px] flex-col gap-[7px] px-3.5 pt-3 pb-3.5`}>
-                      <span class="text-[11px] leading-[14px] font-medium text-ink-2">{c.records.notes}</span>
+                      <span class="text-[11px] leading-[14px] font-medium text-ink-2">{bcmsText(bcms_platform, "content.platform.cards.records.notes")}</span>
                       <span class="flex flex-col gap-[5px]">
                         {[163, 146, 103].map((w) => (
                           <span class="h-2 rounded bg-line-2" style={`width:${w}px`} />
@@ -98,12 +101,12 @@ const cal = [
                       <svg class="size-[54px]" viewBox="0 0 28 28" fill="none" stroke="#071A31" stroke-width="2.36" stroke-linecap="round"><path d={mark.ring} /><path d={mark.h} /><circle cx="19.38" cy="7.53" r="2.8" fill="#C3DFFE" stroke="none" /></svg>
                     </span>
                     <span class="plat-dash w-[54px] text-[#988abf]" />
-                    <span class="flex size-[52px] items-center justify-center rounded-full bg-brand text-[15px] leading-5 font-semibold text-canvas">{c.language.code}</span>
+                    <span class="flex size-[52px] items-center justify-center rounded-full bg-brand text-[15px] leading-5 font-semibold text-canvas">{bcmsText(bcms_platform, "content.platform.cards.language.code")}</span>
                   </div>
                   <span class="plat-vdash h-10 text-[#988abf]" />
                   <div class={`${chip} w-[297px] px-[18px] py-3.5`}>
-                    <span class="block text-[15px] leading-[18px] font-medium tracking-[-0.015em] text-ink">{c.language.quote}</span>
-                    <span class="mt-1 block text-xs leading-4 text-body">{c.language.meta}</span>
+                    <span class="block text-[15px] leading-[18px] font-medium tracking-[-0.015em] text-ink">{bcmsText(bcms_platform, "content.platform.cards.language.quote")}</span>
+                    <span class="mt-1 block text-xs leading-4 text-body">{bcmsText(bcms_platform, "content.platform.cards.language.meta")}</span>
                   </div>
                 </div>
               )}
@@ -118,7 +121,7 @@ const cal = [
                     <div class={`${chip} flex h-16 w-[202px] items-center gap-3 pr-[18px] pl-3`}>
                       <Image src={getImage(c.handoff.person.avatar)} alt="" width={40} height={40} densities={[1, 2]} class="size-10 rounded-full object-cover" />
                       <span>
-                        <span class={name}>{c.handoff.person.name}</span>
+                        <span class={name}>{bcmsText(bcms_platform, "content.platform.cards.handoff.person.name")}</span>
                         <span class={meta}>{c.handoff.person.topic}</span>
                       </span>
                     </div>
@@ -130,8 +133,8 @@ const cal = [
                   <span class="plat-vdash h-8 text-[#96c4c1]" />
                   <div class={`${chip} w-[281px] px-4 py-3`}>
                     <span class="flex items-center justify-between">
-                      <span class="text-[11px] leading-5 font-medium text-ink-2">{c.handoff.summary}</span>
-                      <span class="plat-ring rounded-full bg-[#f6f9e8] px-2 py-[3px] text-[11px] leading-[14px] font-medium text-[#4d5c12]">{c.handoff.status}</span>
+                      <span class="text-[11px] leading-5 font-medium text-ink-2">{bcmsText(bcms_platform, "content.platform.cards.handoff.summary")}</span>
+                      <span class="plat-ring rounded-full bg-[#f6f9e8] px-2 py-[3px] text-[11px] leading-[14px] font-medium text-[#4d5c12]">{bcmsText(bcms_platform, "content.platform.cards.handoff.status")}</span>
                     </span>
                     <span class="mt-2 flex flex-col gap-0.5">
                       <span class="h-2 w-[224px] rounded bg-[#e6e5e5]" />
@@ -145,15 +148,15 @@ const cal = [
                 <div class="relative w-[330px]">
                   <div class="overflow-hidden rounded-[24px] bg-canvas">
                     <div class="flex items-center justify-between border-b border-line px-3.5 py-3">
-                      <span class="text-xs leading-4 font-medium text-ink-2">{c.log.heading}</span>
+                      <span class="text-xs leading-4 font-medium text-ink-2">{bcmsText(bcms_platform, "content.platform.cards.log.heading")}</span>
                       <span class="plat-bars flex h-[26px] w-[81px] items-center gap-[3px]">
                         {logBars.map((h, i) => (
                           <span class="w-[3px] rounded-sm bg-brand-bright" style={`height:${h}px;--i:${i}`} />
                         ))}
                       </span>
                     </div>
-                    {c.log.calls.map((call, i) => (
-                      <div class:list={["flex items-center justify-between px-3.5 py-2.5", i < c.log.calls.length - 1 && "border-b border-line"]}>
+                    {bcmsItems(bcms_platform, "content.platform.cards.log.calls").map((it) => ({ ...((c.log.calls)[["i1","i2","i3"].indexOf(it.id)] ?? {}), name: bcmsText(it, "name"), topic: bcmsText(it, "topic"), status: bcmsText(it, "status"), transferred: ((bcmsGet(it, "transferred") as boolean | undefined)) })).map((call, i) => (
+                      <div class:list={["flex items-center justify-between px-3.5 py-2.5", i < bcmsItems(bcms_platform, "content.platform.cards.log.calls").map((it) => ({ ...((c.log.calls)[["i1","i2","i3"].indexOf(it.id)] ?? {}), name: bcmsText(it, "name"), topic: bcmsText(it, "topic"), status: bcmsText(it, "status"), transferred: ((bcmsGet(it, "transferred") as boolean | undefined)) })).length - 1 && "border-b border-line"]}>
                         <span class="flex items-center gap-2.5 text-[13px] leading-[17px] text-ink">
                           <Image src={getImage(call.avatar)} alt="" width={28} height={28} densities={[1, 2]} class="size-7 rounded-full object-cover" />
                           {call.name} {call.topic}
@@ -195,10 +198,10 @@ const cal = [
                   <div class={`${chip} relative flex h-16 w-[152px] items-center gap-3 pr-[18px] pl-3`}>
                     <Image src={getImage(c.rules.doctor.avatar)} alt="" width={40} height={40} densities={[1, 2]} class="size-10 rounded-full object-cover" />
                     <span>
-                      <span class={name}>{c.rules.doctor.name}</span>
+                      <span class={name}>{bcmsText(bcms_platform, "content.platform.cards.rules.doctor.name")}</span>
                       <span class={meta}>{c.rules.doctor.time}</span>
                     </span>
-                    <span class="absolute -top-[11.5px] left-[75px] rounded-full bg-[#dfecfd] px-2 py-[3px] text-xs leading-4 font-semibold whitespace-nowrap text-brand-text">{c.rules.filled}</span>
+                    <span class="absolute -top-[11.5px] left-[75px] rounded-full bg-[#dfecfd] px-2 py-[3px] text-xs leading-4 font-semibold whitespace-nowrap text-brand-text">{bcmsText(bcms_platform, "content.platform.cards.rules.filled")}</span>
                   </div>
                 </div>
               )}
@@ -207,7 +210,7 @@ const cal = [
                 <div class="flex w-[314px] flex-col items-center">
                   <div class={`${chip} flex w-[298px] items-center gap-2 px-4 py-3`}>
                     <span class="plat-ring size-2 shrink-0 rounded-full bg-brand" />
-                    <span class="text-sm leading-[18px] whitespace-nowrap text-ink">{c.safety.quote}</span>
+                    <span class="text-sm leading-[18px] whitespace-nowrap text-ink">{bcmsText(bcms_platform, "content.platform.cards.safety.quote")}</span>
                   </div>
                   <span class="plat-vdash h-[30px] text-[#a7a7a5]" />
                   <div class="flex w-full items-center gap-2.5">
@@ -220,7 +223,7 @@ const cal = [
                         <svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="#FCFBF8" stroke-width="1.8" stroke-linecap="round"><path d="M6 .75v10.5M.75 6h10.5" /></svg>
                       </span>
                       <span>
-                        <span class={name}>{c.safety.line.name}</span>
+                        <span class={name}>{bcmsText(bcms_platform, "content.platform.cards.safety.line.name")}</span>
                         <span class={meta}>{c.safety.line.status}</span>
                       </span>
                     </div>

@@ -1,9 +1,17 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_ctaBand = bcmsBlueprint.section("ctaBand");
+const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
+const bcmsKeepImages = (value: any, source: any, paths: string[][], modes: string[] = []): void => { const stem = (src: unknown) => { const file = String(src ?? "").split(/[?#]/)[0]!.split("/").pop() ?? ""; const dot = file.indexOf("."); return dot < 0 ? file : file.slice(0, dot); }; const at = (o: any, keys: string[]): unknown[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const keep = (o: any, s: any, keys: string[], own: unknown[], mode: string): void => { if (o == null) return; const [k, ...rest] = keys; if (k === "*") { if (Array.isArray(o)) o.forEach((x, i) => keep(x, Array.isArray(s) ? s[i] : undefined, rest, own, mode)); return; } if (rest.length) return keep(o[k!], s?.[k!], rest, own, mode); const v = o[k!]; if (!v || typeof v !== "object" || typeof v.src !== "string") return; const st = stem(v.src); const hit = own.find((x) => st !== "" && String(typeof x === "string" ? x : (x as any)?.src ?? "").includes("/" + st + ".")); if (hit !== undefined) o[k!] = hit; else if (mode === "draw") v.own = s?.[k!]; else if (mode === "own" && s?.[k!] !== undefined) o[k!] = s[k!]; else if (own.length && own.every((x) => typeof x === "string")) o[k!] = v.src; }; paths.forEach((p, i) => keep(value, source, p, at(source, p), modes[i] ?? "url")); };
+const ctaBand = bcmsData(bcms_ctaBand, "content.ctaBand");
+bcmsKeepImages(ctaBand, bcmsSource_ctaBand, [["image"]]);
+bcmsKeepIcons(ctaBand, [[["eyebrow","icon"],{"4b4e315a717a961c7387b69402fe3747fa874eef":"M9.9 8.67h8.2M9.9 19.33h8.2M10.884 8.67c0 3.362 6.232 3.362 6.232 5.33 0 1.968-6.232 1.968-6.232 5.33M17.116 8.67c0 3.362-6.232 3.362-6.232 5.33 0 1.968 6.232 1.968 6.232 5.33"}]]);
 import { Image } from "astro:assets";
 import Button from "@/components/ui/Button.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import PlayIcon from "@/components/ui/PlayIcon.astro";
-import { ctaBand } from "@/config/pages/shared";
+import { ctaBand as bcmsSource_ctaBand } from "@/config/pages/shared";
 import { getImage } from "@/lib/images";
 
 /**
@@ -13,7 +21,7 @@ import { getImage } from "@/lib/images";
 const c = ctaBand;
 ---
 
-<section class="relative isolate overflow-hidden rounded-[24px] lg:rounded-[32px]">
+<section data-bcms-block="ctaBand" class="relative isolate overflow-hidden rounded-[24px] lg:rounded-[32px]">
   <Image src={getImage(c.image)} alt="" widths={[720, 1024]} sizes="100vw" class="absolute inset-0 -z-20 size-full object-cover" loading="lazy" />
   <div
     class="absolute inset-0 -z-10"

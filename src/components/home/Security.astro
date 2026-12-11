@@ -1,4 +1,7 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_security = bcmsBlueprint.section("security");
 import Button from "@/components/ui/Button.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { security as s } from "@/config/pages/home";
@@ -19,22 +22,22 @@ const fan = [
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 ---
 
-<section class="security rounded-[24px] lg:rounded-[32px]" aria-labelledby="security-title" data-security>
+<section data-bcms-block="security" class="security rounded-[24px] lg:rounded-[32px]" aria-labelledby="security-title" data-security>
   <div class="mx-auto max-w-[1200px] px-4 pt-16 pb-16 sm:px-6 lg:px-10 lg:pt-[120px] lg:pb-[112px]">
     <div class="border-l border-canvas/24">
       <div class="mx-auto flex max-w-[731px] flex-col items-center px-4 text-center">
-        <Eyebrow {...s.eyebrow} theme="light" />
+        <Eyebrow {...{ ...s.eyebrow, label: bcmsText(bcms_security, "content.security.eyebrow.label") }} theme="light" />
         <h2 id="security-title" class="mt-4 text-h1 font-medium text-balance text-white" data-split="chars">
-          {s.title}<span class="text-[#d0ecdf]">{s.titleAccent}</span>
+          {bcmsText(bcms_security, "content.security.title")}<span class="text-[#d0ecdf]">{s.titleAccent}</span>
         </h2>
       </div>
 
       <div class="sec-track mt-10 lg:mt-0 lg:pt-[88px]" data-steps-track>
         <div class="sec-stage grid gap-10 lg:grid-cols-[341px_minmax(0,745px)] lg:gap-[33px] lg:items-start" data-steps-stage>
           <div>
-            <div class="sec-tabs -ml-px hidden w-full max-w-[321px] flex-col gap-0.5" role="tablist" aria-label={s.tabsLabel} aria-orientation="vertical">
+            <div class="sec-tabs -ml-px hidden w-full max-w-[321px] flex-col gap-0.5" role="tablist" aria-label={bcmsText(bcms_security, "content.security.tabsLabel")} aria-orientation="vertical">
               {
-                s.steps.map((step, i) => (
+                bcmsItems(bcms_security, "content.security.steps").map((it) => ({ ...((s.steps)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), label: bcmsText(it, "label"), title: bcmsText(it, "title"), description: bcmsText(it, "description") })).map((step, i) => (
                   <button
                     type="button"
                     role="tab"
@@ -52,7 +55,7 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
             </div>
             <div class="sec-panels mt-0 grid gap-10 pl-5 lg:mt-[75px]">
               {
-                s.steps.map((step, i) => (
+                bcmsItems(bcms_security, "content.security.steps").map((it) => ({ ...((s.steps)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), label: bcmsText(it, "label"), title: bcmsText(it, "title"), description: bcmsText(it, "description") })).map((step, i) => (
                   <div id={`sec-panel-${i}`} class="sec-panel" aria-labelledby={`sec-title-${i}`} data-step={i} data-step-panel data-active={i === 0 ? "" : undefined}>
                     <h3 id={`sec-title-${i}`} class="max-w-[321px] text-h3 font-medium whitespace-pre-line text-canvas">{step.title}</h3>
                     <p class="mt-[11px] max-w-[321px] text-base leading-[26px] text-canvas">{step.description}</p>
@@ -61,7 +64,7 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
               }
             </div>
             <div class="mt-7 pl-5">
-              <Button href={s.cta.href} variant="light" class="bg-canvas">{s.cta.label}</Button>
+              <Button href={bcmsText(bcms_security, "content.security.cta.href")} variant="light" class="bg-canvas">{bcmsText(bcms_security, "content.security.cta.label")}</Button>
             </div>
           </div>
 
@@ -73,7 +76,7 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
               <span class="absolute top-[104px] left-[279px] h-[270px] w-0.5 bg-linear-to-b from-white/6 to-[#c8defb]/28" />
               <div class="absolute top-0 left-[308px] grid w-[292px]">
                 {
-                  s.steps.map((step, i) => (
+                  bcmsItems(bcms_security, "content.security.steps").map((it) => ({ ...((s.steps)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), label: bcmsText(it, "label"), title: bcmsText(it, "title"), description: bcmsText(it, "description") })).map((step, i) => (
                     <div class="sec-card rounded-[24px] border border-canvas bg-canvas px-[18px] pt-[18px] pb-4 shadow-[0_1px_2px_0_rgb(50_25_4/0.05),0_18px_44px_0_rgb(50_25_4/0.12)]" data-step={i} data-active={i === 0 ? "" : undefined}>
                       <div class="flex items-center justify-between">
                         <p class="flex items-center gap-2.5 text-h4 leading-6 font-medium tracking-[-0.015em] text-ink">
@@ -102,10 +105,10 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
         </div>
       </div>
 
-      <p class="pt-16 pl-5 text-sm leading-[18px] font-medium tracking-[0.02em] text-canvas uppercase lg:pt-24">{s.statsLabel}</p>
+      <p class="pt-16 pl-5 text-sm leading-[18px] font-medium tracking-[0.02em] text-canvas uppercase lg:pt-24">{bcmsText(bcms_security, "content.security.statsLabel")}</p>
       <dl class="mt-7 grid border-y border-canvas/24 md:grid-cols-3">
         {
-          s.stats.map((stat, i) => (
+          bcmsItems(bcms_security, "content.security.stats").map((it) => ({ value: bcmsText(it, "value"), label: bcmsText(it, "label"), count: ((bcmsGet(it, "count") as boolean | undefined)) })).map((stat, i) => (
             <div class:list={["flex items-center gap-[22px] px-5 py-[30px] md:px-8", i > 0 && "border-t border-canvas/24 md:border-t-0", i < 2 && "md:border-r md:border-canvas/24"]}>
               <dt class="text-[15px] leading-[21px] whitespace-pre-line text-canvas">{stat.label}</dt>
               <dd class="order-first text-[44px] leading-[1.1] font-medium tracking-[-0.03em] text-canvas" data-count={stat.count ? stat.value : undefined}>

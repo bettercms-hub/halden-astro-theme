@@ -1,4 +1,7 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_integrations = bcmsBlueprint.section("integrations");
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { integrations } from "@/config/pages/platform";
 
@@ -10,9 +13,9 @@ import { integrations } from "@/config/pages/platform";
 const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
 ---
 
-<section id={integrations.id} class="scroll-mt-24 bg-canvas py-20 lg:py-[120px]">
+<section data-bcms-block="integrations" id={integrations.id} class="scroll-mt-24 bg-canvas py-20 lg:py-[120px]">
   <div class="px-4 sm:px-6" data-fx-auto>
-    <SectionHeading {...integrations.heading} align="center" class="[&>p:first-child]:!mb-4" descriptionClass="!mt-4 max-w-[546px] !text-muted" />
+    <SectionHeading {...{ ...integrations.heading, eyebrow: { ...integrations.heading.eyebrow, label: bcmsText(bcms_integrations, "content.integrations.heading.eyebrow.label") }, title: bcmsText(bcms_integrations, "content.integrations.heading.title"), description: bcmsText(bcms_integrations, "content.integrations.heading.description") }} align="center" class="[&>p:first-child]:!mb-4" descriptionClass="!mt-4 max-w-[546px] !text-muted" />
   </div>
 
   <div class="relative mt-12 flex flex-col gap-4 overflow-hidden py-2 lg:mt-16" data-marquee data-speed={integrations.speed}>
@@ -20,7 +23,7 @@ const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
       integrations.rows.map((row, r) => (
         <ul
           class:list={["marquee-row flex w-max gap-4", r === 1 && "marquee-reverse"]}
-          aria-label={integrations.listLabel}
+          aria-label={bcmsText(bcms_integrations, "content.integrations.listLabel")}
         >
           {[0, 1, 2].flatMap((copy) =>
             row.map((item) => (
