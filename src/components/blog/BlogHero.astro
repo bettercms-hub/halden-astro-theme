@@ -1,6 +1,12 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_blogHero = bcmsBlueprint.section("blogHero");
+const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
+const blogPage = bcmsData(bcms_blogHero, "content.blogPage") ?? {};
+bcmsKeepSource(blogPage, bcmsSource_blogPage, [["seo"],["categories"],["filterLabel"],["latestTitle"],["pageSize"],["loadMore"],["empty"],["newsletter"]]);
 import Container from "@/components/ui/Container.astro";
-import { blogPage } from "@/config/pages/blog";
+import { blogPage as bcmsSource_blogPage } from "@/config/pages/blog";
 import type { Post } from "@/lib/content";
 import PostCard from "./PostCard.astro";
 
@@ -12,7 +18,7 @@ const { posts } = Astro.props;
 const { hero } = blogPage;
 ---
 
-<section class="bg-surface pt-10 pb-14 lg:pt-20 lg:pb-[74px]">
+<section data-bcms-block="blogHero" class="bg-surface pt-10 pb-14 lg:pt-20 lg:pb-[74px]">
   <Container size="wide" class="flex flex-col gap-10 xl:flex-row xl:items-start xl:justify-between">
     <div class="flex max-w-[368px] flex-col gap-5">
       <h1 class="text-display leading-[1.04] font-medium tracking-[-0.035em] whitespace-pre-line text-ink-2" data-split="chars">{hero.title}</h1>

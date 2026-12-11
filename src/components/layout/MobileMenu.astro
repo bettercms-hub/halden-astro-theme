@@ -1,6 +1,12 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData, text as bcmsText } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_header = bcmsBlueprint.section("header");
+const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
+const siteConfig = bcmsData(bcms_header, "content.siteConfig") ?? {};
+bcmsKeepSource(siteConfig, bcmsSource_siteConfig, [["legalName"],["url"],["title"],["description"],["email"],["locale"],["footer"],["socials"]]);
 import Button from "@/components/ui/Button.astro";
-import { siteConfig } from "@/config/site";
+import { siteConfig as bcmsSource_siteConfig } from "@/config/site";
 import { cn, isActivePath } from "@/lib/utils";
 
 /**
@@ -9,7 +15,7 @@ import { cn, isActivePath } from "@/lib/utils";
  * Closes with Escape, the button or a link click. Focus stays inside while open; the page does not scroll.
  */
 const pathname = Astro.url.pathname;
-const links = [{ label: "Home", href: "/" }, ...siteConfig.nav.main];
+const links = [{ label: bcmsText(bcms_header, "content.links.label"), href: bcmsText(bcms_header, "content.links.href") }, ...siteConfig.nav.main];
 const extra = siteConfig.nav.pages.filter((p) => !links.some((l) => l.href === p.href));
 const bar = "absolute left-1/2 h-[1.5px] w-5 -translate-x-1/2 rounded-full bg-current transition-transform duration-300";
 ---

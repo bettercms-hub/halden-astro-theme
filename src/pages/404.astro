@@ -1,7 +1,13 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_page404 = bcmsBlueprint.section("page404");
+const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
+const notFound = bcmsData(bcms_page404, "content.notFound") ?? {};
+bcmsKeepSource(notFound, bcmsSource_notFound, [["seo"]]);
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import TextEffects from "@/components/ui/TextEffects.astro";
-import { notFound } from "@/config/pages/not-found";
+import { notFound as bcmsSource_notFound } from "@/config/pages/not-found";
 import { buttonClasses } from "@/lib/button";
 
 /** 404 – "This page missed its appointment". Text: src/config/pages/not-found.ts */
@@ -9,7 +15,7 @@ const n = notFound;
 ---
 
 <BaseLayout title={n.seo.title} description={n.seo.description} noindex>
-  <section
+  <section data-bcms-block="page404"
     class="flex flex-col items-center gap-6 px-4 py-20 text-center sm:py-[120px]"
     style="background: radial-gradient(55.6% 41.7% at 50% 58.3%, var(--sky-soft), #eff5fe 45%, var(--canvas) 100%)"
   >

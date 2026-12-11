@@ -1,4 +1,6 @@
 ---
+import { bcmsSeo as bcmsLoadSeo } from "@bettercms-ai/astro/blueprint";
+const bcmsSeoHead = await bcmsLoadSeo(Astro);
 import "@/styles/global.css";
 import JsonLd from "@/components/JsonLd.astro";
 import Footer from "@/components/layout/Footer.astro";
@@ -58,8 +60,8 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>document.documentElement.classList.add("js");</script>
     <meta name="generator" content={Astro.generator} />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <title>{bcmsSeoHead.title || (fullTitle)}</title>
+    <meta name="description" content={bcmsSeoHead.description || (description)} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
 
@@ -73,17 +75,17 @@ const jsonLd = {
 
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={bcmsSeoHead.og.title || (fullTitle)} />
+    <meta property="og:description" content={bcmsSeoHead.og.description || (description)} />
+    <meta property="og:site_name" content={bcmsSeoHead.og.siteName || (siteConfig.name)} />
     <meta property="og:locale" content={siteConfig.locale} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={bcmsSeoHead.og.image || (ogImage)} />
     <meta property="og:image:width" content={String(defaultOgImage.width)} />
     <meta property="og:image:height" content={String(defaultOgImage.height)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:title" content={bcmsSeoHead.twitter.title || (fullTitle)} />
+    <meta name="twitter:description" content={bcmsSeoHead.twitter.description || (description)} />
+    <meta name="twitter:image" content={bcmsSeoHead.twitter.image || (ogImage)} />
 
     <JsonLd data={jsonLd} />
     <slot name="head" />

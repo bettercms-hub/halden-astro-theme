@@ -1,12 +1,21 @@
 ---
+import { bcmsIcon as bcmsIconDraw } from "@bettercms-ai/astro/blueprint";
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData, marked as bcmsMarked } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_values = bcmsBlueprint.section("values");
+const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
+const bcmsSplitMarked = (value: any, paths: string[][], key: string, parts: string[], opts: { byLine?: boolean; trim?: boolean } = {}): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p)) { if (!o || typeof o !== "object" || typeof o[key] !== "string") continue; const segs: string[] = []; let last: boolean | undefined; if (opts.byLine) segs.push(...String(o[key]).split("\n")); else for (const part of bcmsMarked(o[key])) { const a = !!part.accent; if (!segs.length || a !== last) { segs.push(""); last = a; } segs[segs.length - 1] += part.text; } if (opts.byLine) while (segs.length > parts.length) segs[parts.length - 1] += "\n" + segs.splice(parts.length, 1)[0]; while (segs.length > parts.length) segs[parts.length - 1] += segs.splice(parts.length, 1)[0]; parts.forEach((k, i) => { let v = segs[i] ?? ""; if (opts.trim && i > 0) v = v.replace(/^ /, ""); if (opts.trim && i < parts.length - 1) v = v.replace(/ $/, ""); o[k] = v; }); } };
+const values = bcmsData(bcms_values, "content.values");
+bcmsSplitMarked(values, [[]], "title", ["title","titleMuted"]);
+bcmsKeepIcons(values, [[["eyebrow","icon"],{"4b4e315a717a961c7387b69402fe3747fa874eef":"M9.9 8.67h8.2M9.9 19.33h8.2M10.884 8.67c0 3.362 6.232 3.362 6.232 5.33 0 1.968-6.232 1.968-6.232 5.33M17.116 8.67c0 3.362-6.232 3.362-6.232 5.33 0 1.968 6.232 1.968 6.232 5.33"}],[["items","*","icon"],{"7fcc0cc2d5b87398c9716376f06bfdb7cd0c4a66":"M14 17.5c0-1.7 1.3-3 3-3h14c1.7 0 3 1.3 3 3v9c0 1.7-1.3 3-3 3h-9l-5 4v-4c-1.7 0-3-1.3-3-3v-9Z","b4862ff2c67c9ed308f7ba4737e1a8f9067a60ed":"M14 33c0-4 3-7 7-7s7 3 7 7m0-17.7c1.8.5 3 2 3 3.7s-1.2 3.2-3 3.7m2 3.6c2.4.9 4 3.4 4 6.7M21 23a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z","f6358c6ddfc5ba33c2487503feab9b1aebb54254":"M24 33c-6-4-10-7.5-10-12 0-3.3 2.5-6 5.5-6 2 0 3.5 1 4.5 2.6 1-1.6 2.5-2.6 4.5-2.6 3 0 5.5 2.7 5.5 6 0 4.5-4 8-10 12Z","90c342109db45cc7c911d9e67bc4413b6920aa33":"m20 24 3 3 5-6m-4-7 9 3.5V23c0 5.5-4 9.5-9 11-5-1.5-9-5.5-9-11v-5.5l9-3.5Z"}]]);
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { values } from "@/config/pages/about";
+import { values as bcmsSource_values } from "@/config/pages/about";
 
 /** "Our values" (Figma "Our values", 1440×687): heading + four cards with an icon tile. */
 ---
 
-<section class="py-20 sm:py-24 lg:py-[140px]">
+<section data-bcms-block="values" class="py-20 sm:py-24 lg:py-[140px]">
   <Container>
     <SectionHeading eyebrow={values.eyebrow} title={values.title} titleMuted={values.titleMuted} class="[&>p]:mb-4" />
     <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
@@ -15,7 +24,7 @@ import { values } from "@/config/pages/about";
           <li class="flex min-h-[200px] flex-col justify-between gap-14 rounded-card border border-ink-2/10 bg-surface p-5 sm:p-7 lg:min-h-[248px]">
             <svg class="size-12 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <rect width="48" height="48" rx="14" fill={item.tile} />
-              <path d={item.icon} stroke="#0c1a2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              {bcmsIconDraw(item as never, "icon", {"form":"geometry","wrapper":{"attrs":{"class":"size-12 shrink-0","fill":"none","aria-hidden":"true"},"viewBox":"0 0 48 48"},"owned":[{"tag":"path","attrs":{"stroke":"#0c1a2f","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round"}}],"ink":{"kind":"token","value":"--ink-2","colourField":"iconColor"},"strokeStyle":{"width":"1.8","linecap":"round","linejoin":"round"},"others":[{"field":"tile","attr":"fill"}]}).then((bcmsIc) => bcmsIc.native ? <path d={bcmsIc.parts[0]?.["d"] ?? (item.icon)} stroke="#0c1a2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /> : bcmsIc.markup ? <Fragment set:html={bcmsIc.markup} /> : <path d={item.icon} stroke="#0c1a2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />)}
             </svg>
             <div>
               <h3 class="text-[22px] leading-[1.2] font-medium tracking-[-0.015em] text-ink-2">{item.title}</h3>

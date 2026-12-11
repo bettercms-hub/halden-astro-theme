@@ -1,12 +1,21 @@
 ---
+import { bcmsIcon as bcmsIconDraw } from "@bettercms-ai/astro/blueprint";
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData, marked as bcmsMarked } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_channels = bcmsBlueprint.section("channels");
+const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
+const bcmsSplitMarked = (value: any, paths: string[][], key: string, parts: string[], opts: { byLine?: boolean; trim?: boolean } = {}): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p)) { if (!o || typeof o !== "object" || typeof o[key] !== "string") continue; const segs: string[] = []; let last: boolean | undefined; if (opts.byLine) segs.push(...String(o[key]).split("\n")); else for (const part of bcmsMarked(o[key])) { const a = !!part.accent; if (!segs.length || a !== last) { segs.push(""); last = a; } segs[segs.length - 1] += part.text; } if (opts.byLine) while (segs.length > parts.length) segs[parts.length - 1] += "\n" + segs.splice(parts.length, 1)[0]; while (segs.length > parts.length) segs[parts.length - 1] += segs.splice(parts.length, 1)[0]; parts.forEach((k, i) => { let v = segs[i] ?? ""; if (opts.trim && i > 0) v = v.replace(/^ /, ""); if (opts.trim && i < parts.length - 1) v = v.replace(/ $/, ""); o[k] = v; }); } };
+const channels = bcmsData(bcms_channels, "content.channels");
+bcmsSplitMarked(channels, [["heading"]], "title", ["title","titleMuted"]);
+bcmsKeepIcons(channels, [[["heading","eyebrow","icon"],{"69afbfab9e6a7b831d8184581342b2265131d559":"M8.875 8.875h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Zm-6.15 6.15h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Z"}],[["items","*","icon"],{"aa184cea904c5d3a48d7c9326e39fb5a8e9980d5":"fax","365463a55ddbc640208cc52f78b46be3523824d0":"phone","d81f236d7b458f6470614493f103569acb642b7d":"text","a7a2a04e2684df82ec12c2e853238d79240e7035":"web"}]]);
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { channelIcons, channels } from "@/config/pages/platform";
+import { channelIcons, channels as bcmsSource_channels } from "@/config/pages/platform";
 
 /** Channels: "One agent, every channel" – four coloured cards with a navy icon tile (Figma 1440×804). */
 ---
 
-<section class="bg-surface py-20 lg:py-[120px]">
+<section data-bcms-block="channels" class="bg-surface py-20 lg:py-[120px]">
   <Container>
     <div data-fx-auto>
       <SectionHeading
@@ -22,7 +31,7 @@ import { channelIcons, channels } from "@/config/pages/platform";
           <li class="flex min-h-[230px] flex-col justify-between gap-14 rounded-card p-8 lg:min-h-[266px]" style={`background:${item.background}`}>
             <svg class="size-12" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <rect width="48" height="48" rx="14" fill="#071A31" />
-              <path d={channelIcons[item.icon]} stroke={item.background} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              {bcmsIconDraw(item as never, "icon", {"form":"geometry","wrapper":{"attrs":{"class":"size-12","fill":"none","aria-hidden":"true"},"viewBox":"0 0 48 48"},"owned":[{"tag":"path","attrs":{"stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round"}}],"ink":{"kind":"expr","value":"item.background","colourField":"iconColor"},"strokeStyle":{"width":"1.8","linecap":"round","linejoin":"round"},"others":[{"field":"background","attr":"stroke"}]}).then((bcmsIc) => bcmsIc.native ? <path d={bcmsIc.parts[0]?.["d"] ?? (channelIcons[item.icon])} stroke={item.background} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /> : bcmsIc.markup ? <Fragment set:html={bcmsIc.markup} /> : <path d={channelIcons[item.icon]} stroke={item.background} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />)}
             </svg>
             <div class="flex flex-col gap-2">
               <h3 class="text-h3 font-medium text-ink" data-fx="chars">

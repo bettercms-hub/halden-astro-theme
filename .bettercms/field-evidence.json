@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "convertVersion": "0.76.0",
+  "convertVersion": "0.85.0",
   "components": [
     {
       "file": "src/components/JsonLd.astro",
@@ -4328,7 +4328,7 @@
             "lands": [
               "map"
             ],
-            "source": "computed",
+            "source": "collection",
             "value": {
               "kinds": [],
               "instances": 0,
@@ -4908,7 +4908,7 @@
               "kind": "unknown"
             },
             "lands": [
-              "style"
+              "attr:other"
             ],
             "source": "data",
             "value": {
@@ -4930,7 +4930,7 @@
             {
               "file": "src/components/blog/Newsletter.astro",
               "line": 37,
-              "landing": "style",
+              "landing": "attr:other",
               "host": 1712,
               "node": 1712
             }
@@ -4947,7 +4947,7 @@
               "kind": "unknown"
             },
             "lands": [
-              "style"
+              "attr:other"
             ],
             "source": "data",
             "value": {
@@ -4972,7 +4972,7 @@
             {
               "file": "src/components/blog/Newsletter.astro",
               "line": 37,
-              "landing": "style",
+              "landing": "attr:other",
               "host": 1712,
               "node": 1712
             }
@@ -5462,6 +5462,59 @@
               "breaks": "collapsed"
             }
           ]
+        },
+        {
+          "path": "label",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 77,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "font-mono text-xs leading-4 font-medium tracking-[0.08em] text-body uppercase"
+          ],
+          "reads": [
+            {
+              "file": "src/components/blog/PostAside.astro",
+              "line": 51,
+              "landing": "class",
+              "host": 1841,
+              "node": 1841
+            },
+            {
+              "file": "src/components/blog/PostAside.astro",
+              "line": 86,
+              "landing": "class",
+              "host": 3226,
+              "node": 3226
+            },
+            {
+              "file": "src/components/blog/PostAside.astro",
+              "line": 30,
+              "landing": "class",
+              "host": 1112,
+              "node": 1112
+            }
+          ],
+          "origin": {
+            "file": "src/components/blog/PostAside.astro",
+            "path": "label"
+          }
         },
         {
           "path": "postPage.copyLink.name",
@@ -7706,6 +7759,158 @@
       "ownCopy": false,
       "fields": [
         {
+          "path": "labelClass",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 47,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "text-[13px] leading-[17px] font-medium text-ink"
+          ],
+          "reads": [
+            {
+              "file": "src/components/demo/DemoForm.astro",
+              "line": 60,
+              "landing": "class",
+              "host": 2517,
+              "node": 2517
+            },
+            {
+              "file": "src/components/demo/DemoForm.astro",
+              "line": 80,
+              "landing": "class",
+              "host": 3541,
+              "node": 3541
+            },
+            {
+              "file": "src/components/demo/DemoForm.astro",
+              "line": 40,
+              "landing": "class",
+              "host": 1807,
+              "node": 1807
+            }
+          ],
+          "origin": {
+            "file": "src/components/demo/DemoForm.astro",
+            "path": "labelClass"
+          }
+        },
+        {
+          "path": "input",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 307,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "w-full rounded-[10px] border border-line bg-surface px-[18px] text-base leading-[26px] text-ink placeholder:text-muted transition-[border-color,box-shadow] hover:border-ink/25 focus:border-brand focus:ring-3 focus:ring-brand/15 focus:outline-none aria-invalid:border-[#b42318] aria-invalid:ring-[#b42318]/10"
+          ],
+          "reads": [
+            {
+              "file": "src/components/demo/DemoForm.astro",
+              "line": 67,
+              "landing": "class",
+              "host": 2631,
+              "node": 2631
+            },
+            {
+              "file": "src/components/demo/DemoForm.astro",
+              "line": 81,
+              "landing": "class",
+              "host": 3618,
+              "node": 3618
+            },
+            {
+              "file": "src/components/demo/DemoForm.astro",
+              "line": 52,
+              "landing": "class",
+              "host": 1920,
+              "node": 1920
+            }
+          ],
+          "origin": {
+            "file": "src/components/demo/DemoForm.astro",
+            "path": "input"
+          }
+        },
+        {
+          "path": "errorClass",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 54,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "text-[13px] leading-[17px] text-[#b42318] empty:hidden"
+          ],
+          "reads": [
+            {
+              "file": "src/components/demo/DemoForm.astro",
+              "line": 76,
+              "landing": "class",
+              "host": 3383,
+              "node": 3383
+            },
+            {
+              "file": "src/components/demo/DemoForm.astro",
+              "line": 54,
+              "landing": "class",
+              "host": 2336,
+              "node": 2336
+            }
+          ],
+          "origin": {
+            "file": "src/components/demo/DemoForm.astro",
+            "path": "errorClass"
+          }
+        },
+        {
           "path": "bookDemo.form.fields.locations.error",
           "evidence": {
             "declared": {
@@ -8539,7 +8744,7 @@
               "kind": "unknown"
             },
             "lands": [
-              "style"
+              "attr:other"
             ],
             "source": "data",
             "value": {
@@ -8564,7 +8769,7 @@
             {
               "file": "src/components/demo/DemoForm.astro",
               "line": 104,
-              "landing": "style",
+              "landing": "attr:other",
               "host": 4949,
               "node": 4949
             }
@@ -9533,6 +9738,57 @@
             "file": "src/config/pages/home.ts",
             "path": "hero.description"
           }
+        },
+        {
+          "path": "bars",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "map",
+              "style"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "array"
+              ],
+              "instances": 1,
+              "maxLen": 0,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "items": {
+                "kinds": [
+                  "array"
+                ]
+              }
+            },
+            "usedBy": 1
+          },
+          "samples": [],
+          "reads": [
+            {
+              "file": "src/components/home/Hero.astro",
+              "line": 38,
+              "landing": "style",
+              "host": 1759,
+              "node": 1759
+            },
+            {
+              "file": "src/components/home/Hero.astro",
+              "line": 38,
+              "landing": "map",
+              "host": 1575,
+              "node": 1691
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Hero.astro",
+            "path": "bars"
+          },
+          "rows": 16
         }
       ],
       "identity": "components/home/Hero"
@@ -13131,6 +13387,379 @@
             "file": "src/config/pages/home.ts",
             "path": "jobs.followUp.phone.confirmed"
           }
+        },
+        {
+          "path": "H",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "svg-geometry"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 128,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "M35.808 19A16.808 16.808 0 1 1 2.192 19a16.808 16.808 0 0 1 33.616 0ZM12.423 10.961v16.077M25.577 10.961v16.077M12.423 19h13.154"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 60,
+              "landing": "svg-geometry",
+              "host": 3492,
+              "node": 3492
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/JobVisual.astro",
+            "path": "H"
+          },
+          "icon": {
+            "slot": {
+              "form": "geometry",
+              "wrapper": {
+                "attrs": {
+                  "class": "size-[38px]",
+                  "fill": "none",
+                  "stroke": "#071A31",
+                  "stroke-width": "2.338",
+                  "stroke-linecap": "round"
+                },
+                "viewBox": "0 0 38 38"
+              },
+              "owned": [
+                {
+                  "tag": "path",
+                  "attrs": {}
+                }
+              ],
+              "ink": {
+                "kind": "literal",
+                "value": "#071A31"
+              },
+              "strokeStyle": {
+                "width": "2.338",
+                "linecap": "round"
+              }
+            },
+            "decoration": "DECORATIVE_REPEAT"
+          }
+        },
+        {
+          "path": "liveBars",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "map",
+              "style"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "array"
+              ],
+              "instances": 1,
+              "maxLen": 0,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "items": {
+                "kinds": [
+                  "number"
+                ]
+              }
+            },
+            "usedBy": 1
+          },
+          "samples": [],
+          "reads": [
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 63,
+              "landing": "style",
+              "host": 3819,
+              "node": 3819
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 63,
+              "landing": "map",
+              "host": 3536,
+              "node": 3742
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/JobVisual.astro",
+            "path": "liveBars"
+          },
+          "rows": 7
+        },
+        {
+          "path": "pillBase",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 63,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "shrink-0 rounded-full px-2.5 py-1 text-xs leading-4 font-medium"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 77,
+              "landing": "class",
+              "host": 4920,
+              "node": 4920
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 132,
+              "landing": "class",
+              "host": 7899,
+              "node": 7899
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 152,
+              "landing": "class",
+              "host": 9108,
+              "node": 9108
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 171,
+              "landing": "class",
+              "host": 10394,
+              "node": 10394
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 193,
+              "landing": "class",
+              "host": 11757,
+              "node": 11757
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/JobVisual.astro",
+            "path": "pillBase"
+          }
+        },
+        {
+          "path": "glass",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 129,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "absolute rounded-panel border border-ink-2/7 bg-white/92 shadow-[0_1px_2px_0_rgb(12_26_47/0.05),0_12px_32px_0_rgb(12_26_47/0.07)]"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 87,
+              "landing": "class",
+              "host": 5138,
+              "node": 5138
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 122,
+              "landing": "class",
+              "host": 6979,
+              "node": 6979
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 126,
+              "landing": "class",
+              "host": 7356,
+              "node": 7356
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 134,
+              "landing": "class",
+              "host": 7996,
+              "node": 7996
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 145,
+              "landing": "class",
+              "host": 8527,
+              "node": 8527
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 165,
+              "landing": "class",
+              "host": 9886,
+              "node": 9886
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 169,
+              "landing": "class",
+              "host": 10171,
+              "node": 10171
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 173,
+              "landing": "class",
+              "host": 10490,
+              "node": 10490
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 186,
+              "landing": "class",
+              "host": 11079,
+              "node": 11079
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/JobVisual.astro",
+            "path": "glass"
+          }
+        },
+        {
+          "path": "pill.mint",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 27,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "bg-[#dff5f1] text-[#316e60]"
+              ]
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "bg-[#dff5f1] text-[#316e60]"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 132,
+              "landing": "class",
+              "host": 7899,
+              "node": 7899
+            },
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 152,
+              "landing": "class",
+              "host": 9108,
+              "node": 9108
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/JobVisual.astro",
+            "path": "pill.mint"
+          }
+        },
+        {
+          "path": "pill.blue",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 28,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "bg-[#ecf3fe] text-brand-deep"
+              ]
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "bg-[#ecf3fe] text-brand-deep"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/JobVisual.astro",
+              "line": 171,
+              "landing": "class",
+              "host": 10394,
+              "node": 10394
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/JobVisual.astro",
+            "path": "pill.blue"
+          }
         }
       ],
       "identity": "components/home/JobVisual"
@@ -15125,6 +15754,477 @@
             "file": "src/config/pages/home.ts",
             "path": "platform.cards.safety.description"
           }
+        },
+        {
+          "path": "badge",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 158,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "flex shrink-0 items-center justify-center bg-[radial-gradient(circle,#fff_35%,#dfebfd)] shadow-[0_1px_2px_0_rgb(50_25_4/0.05),0_10px_28px_0_rgb(50_25_4/0.07)]"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 64,
+              "landing": "class",
+              "host": 3071,
+              "node": 3071
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 97,
+              "landing": "class",
+              "host": 5768,
+              "node": 5768
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 114,
+              "landing": "class",
+              "host": 6996,
+              "node": 6996
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 165,
+              "landing": "class",
+              "host": 10690,
+              "node": 10690
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 191,
+              "landing": "class",
+              "host": 12148,
+              "node": 12148
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Platform.astro",
+            "path": "badge"
+          }
+        },
+        {
+          "path": "mark.ring",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "svg-geometry"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 68,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "M26.385 14A12.385 12.385 0 1 1 1.615 14a12.385 12.385 0 0 1 24.77 0Z"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 65,
+              "landing": "svg-geometry",
+              "host": 3288,
+              "node": 3288
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 98,
+              "landing": "svg-geometry",
+              "host": 5961,
+              "node": 5961
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 115,
+              "landing": "svg-geometry",
+              "host": 7179,
+              "node": 7179
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 166,
+              "landing": "svg-geometry",
+              "host": 10906,
+              "node": 10906
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 192,
+              "landing": "svg-geometry",
+              "host": 12328,
+              "node": 12328
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Platform.astro",
+            "path": "mark.ring"
+          },
+          "icon": {
+            "code": "ICON_SLOTS_DIFFER",
+            "decoration": "DECORATIVE_REPEAT"
+          }
+        },
+        {
+          "path": "mark.h",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "svg-geometry"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 54,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "M8.615 7.538v12.924M19.385 7.538v12.924M8.615 14h10.77"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 65,
+              "landing": "svg-geometry",
+              "host": 3310,
+              "node": 3310
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 98,
+              "landing": "svg-geometry",
+              "host": 5983,
+              "node": 5983
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 115,
+              "landing": "svg-geometry",
+              "host": 7201,
+              "node": 7201
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 166,
+              "landing": "svg-geometry",
+              "host": 10928,
+              "node": 10928
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 192,
+              "landing": "svg-geometry",
+              "host": 12350,
+              "node": 12350
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Platform.astro",
+            "path": "mark.h"
+          },
+          "icon": {
+            "code": "ICON_SLOTS_DIFFER",
+            "decoration": "DECORATIVE_REPEAT"
+          }
+        },
+        {
+          "path": "chip",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 23,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "rounded-panel bg-canvas"
+              ]
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "rounded-panel bg-canvas"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 68,
+              "landing": "class",
+              "host": 3514,
+              "node": 3514
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 78,
+              "landing": "class",
+              "host": 4495,
+              "node": 4495
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 104,
+              "landing": "class",
+              "host": 6459,
+              "node": 6459
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 118,
+              "landing": "class",
+              "host": 7414,
+              "node": 7414
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 131,
+              "landing": "class",
+              "host": 8436,
+              "node": 8436
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 195,
+              "landing": "class",
+              "host": 12554,
+              "node": 12554
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 208,
+              "landing": "class",
+              "host": 13387,
+              "node": 13387
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 218,
+              "landing": "class",
+              "host": 14440,
+              "node": 14440
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Platform.astro",
+            "path": "chip"
+          }
+        },
+        {
+          "path": "name",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 48,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "block text-[15px] leading-5 font-medium text-ink"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 71,
+              "landing": "class",
+              "host": 3888,
+              "node": 3888
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 121,
+              "landing": "class",
+              "host": 7708,
+              "node": 7708
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 198,
+              "landing": "class",
+              "host": 12849,
+              "node": 12849
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 223,
+              "landing": "class",
+              "host": 14959,
+              "node": 14959
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Platform.astro",
+            "path": "name"
+          }
+        },
+        {
+          "path": "meta",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 50,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "mt-0.5 block text-[13px] leading-[17px] text-muted"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 72,
+              "landing": "class",
+              "host": 3962,
+              "node": 3962
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 122,
+              "landing": "class",
+              "host": 7782,
+              "node": 7782
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 199,
+              "landing": "class",
+              "host": 12919,
+              "node": 12919
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 224,
+              "landing": "class",
+              "host": 15030,
+              "node": 15030
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Platform.astro",
+            "path": "meta"
+          }
+        },
+        {
+          "path": "logBars",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "map",
+              "style"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "array"
+              ],
+              "instances": 1,
+              "maxLen": 0,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "items": {
+                "kinds": [
+                  "number"
+                ]
+              }
+            },
+            "usedBy": 1
+          },
+          "samples": [],
+          "reads": [
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 151,
+              "landing": "style",
+              "host": 9685,
+              "node": 9685
+            },
+            {
+              "file": "src/components/home/Platform.astro",
+              "line": 150,
+              "landing": "map",
+              "host": 9336,
+              "node": 9539
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Platform.astro",
+            "path": "logBars"
+          },
+          "rows": 14
         }
       ],
       "identity": "components/home/Platform"
@@ -15136,6 +16236,66 @@
       "noSource": false,
       "ownCopy": false,
       "fields": [
+        {
+          "path": "photo",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 51,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "absolute overflow-hidden rounded-panel shadow-float"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 40,
+              "landing": "class",
+              "host": 2208,
+              "node": 2208
+            },
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 68,
+              "landing": "class",
+              "host": 3919,
+              "node": 3919
+            },
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 71,
+              "landing": "class",
+              "host": 4160,
+              "node": 4160
+            },
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 114,
+              "landing": "class",
+              "host": 7040,
+              "node": 7040
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Resolved.astro",
+            "path": "photo"
+          }
+        },
         {
           "path": "r.photos.reader",
           "evidence": {
@@ -16226,6 +17386,222 @@
             "file": "src/config/pages/home.ts",
             "path": "resolved.description"
           }
+        },
+        {
+          "path": "card",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 33,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "absolute rounded-chip px-3.5 py-3"
+              ]
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "absolute rounded-chip px-3.5 py-3"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 43,
+              "landing": "class",
+              "host": 2449,
+              "node": 2449
+            },
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 74,
+              "landing": "class",
+              "host": 4403,
+              "node": 4403
+            },
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 91,
+              "landing": "class",
+              "host": 5657,
+              "node": 5657
+            },
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 107,
+              "landing": "class",
+              "host": 6543,
+              "node": 6543
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Resolved.astro",
+            "path": "card"
+          }
+        },
+        {
+          "path": "logo",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "svg-geometry"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 113,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.923 4.308v7.384M11.077 4.308v7.384M4.923 8h6.154"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 77,
+              "landing": "svg-geometry",
+              "host": 4784,
+              "node": 4784
+            },
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 93,
+              "landing": "svg-geometry",
+              "host": 5963,
+              "node": 5963
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Resolved.astro",
+            "path": "logo"
+          },
+          "icon": {
+            "slot": {
+              "form": "geometry",
+              "wrapper": {
+                "attrs": {
+                  "class": "size-4",
+                  "fill": "none",
+                  "stroke": "#071A31",
+                  "stroke-width": "1.477",
+                  "stroke-linecap": "round"
+                },
+                "viewBox": "0 0 16 16"
+              },
+              "owned": [
+                {
+                  "tag": "path",
+                  "attrs": {}
+                }
+              ],
+              "ink": {
+                "kind": "literal",
+                "value": "#071A31"
+              },
+              "strokeStyle": {
+                "width": "1.477",
+                "linecap": "round"
+              }
+            }
+          }
+        },
+        {
+          "path": "check",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "svg-geometry"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 36,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "M5.375 8.188 7.063 9.875l3.562-3.563"
+              ]
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "M5.375 8.188 7.063 9.875l3.562-3.563"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 109,
+              "landing": "svg-geometry",
+              "host": 6830,
+              "node": 6830
+            },
+            {
+              "file": "src/components/home/Resolved.astro",
+              "line": 59,
+              "landing": "svg-geometry",
+              "host": 3627,
+              "node": 3627
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Resolved.astro",
+            "path": "check"
+          },
+          "icon": {
+            "slot": {
+              "form": "geometry",
+              "wrapper": {
+                "attrs": {
+                  "class": "size-4",
+                  "fill": "none"
+                },
+                "viewBox": "0 0 16 16"
+              },
+              "owned": [
+                {
+                  "tag": "path",
+                  "attrs": {
+                    "stroke": "#FCFBF8",
+                    "stroke-width": "1.275"
+                  }
+                }
+              ],
+              "ink": {
+                "kind": "literal",
+                "value": "#FCFBF8"
+              },
+              "strokeStyle": {
+                "width": "1.275"
+              }
+            },
+            "decoration": "DECORATIVE_REPEAT"
+          }
         }
       ],
       "identity": "components/home/Resolved"
@@ -17039,6 +18415,68 @@
             "file": "src/config/pages/home.ts",
             "path": "results.stats[].value"
           }
+        },
+        {
+          "path": "corners",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class",
+              "map"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "array"
+              ],
+              "instances": 1,
+              "maxLen": 16,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "top-6 left-6",
+                "top-6 right-6",
+                "bottom-6 left-6",
+                "right-6 bottom-6"
+              ],
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "top-6 left-6",
+            "top-6 right-6",
+            "bottom-6 left-6",
+            "right-6 bottom-6"
+          ],
+          "reads": [
+            {
+              "file": "src/components/home/Results.astro",
+              "line": 25,
+              "landing": "class",
+              "host": 1243,
+              "node": 1243
+            },
+            {
+              "file": "src/components/home/Results.astro",
+              "line": 25,
+              "landing": "map",
+              "host": 1040,
+              "node": 1040
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Results.astro",
+            "path": "corners"
+          },
+          "rows": 4
         }
       ],
       "identity": "components/home/Results"
@@ -18274,6 +19712,65 @@
             "file": "src/config/pages/home.ts",
             "path": "security.stats[].value"
           }
+        },
+        {
+          "path": "fan",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "computed",
+              "map",
+              "style"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "array"
+              ],
+              "instances": 1,
+              "maxLen": 0,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "items": {
+                "kinds": [
+                  "array"
+                ]
+              }
+            },
+            "usedBy": 1
+          },
+          "samples": [],
+          "reads": [
+            {
+              "file": "src/components/home/Security.astro",
+              "line": 71,
+              "landing": "style",
+              "host": 3938,
+              "node": 3938
+            },
+            {
+              "file": "src/components/home/Security.astro",
+              "line": 71,
+              "landing": "computed",
+              "host": 3938,
+              "node": 3938
+            },
+            {
+              "file": "src/components/home/Security.astro",
+              "line": 71,
+              "landing": "map",
+              "host": 3818,
+              "node": 3818
+            }
+          ],
+          "origin": {
+            "file": "src/components/home/Security.astro",
+            "path": "fan"
+          },
+          "rows": 15
         }
       ],
       "identity": "components/home/Security"
@@ -18912,6 +20409,89 @@
             "file": "src/config/site.ts",
             "path": "siteConfig.socials[].label"
           }
+        },
+        {
+          "path": "linkClass",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 116,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 11
+          },
+          "samples": [
+            "flex w-fit min-h-11 items-center text-[17px] leading-[22px] text-ink-2 transition-colors hover:text-brand md:min-h-0"
+          ],
+          "reads": [
+            {
+              "file": "src/components/layout/Footer.astro",
+              "line": 21,
+              "landing": "class",
+              "host": 927,
+              "node": 927
+            }
+          ],
+          "origin": {
+            "file": "src/components/layout/Footer.astro",
+            "path": "linkClass"
+          }
+        }
+      ],
+      "copy": [
+        {
+          "kind": "label",
+          "value": "Footer",
+          "tag": "nav",
+          "words": [
+            "grid",
+            "grid",
+            "cols",
+            "gap",
+            "x",
+            "gap",
+            "y",
+            "sm",
+            "grid",
+            "cols",
+            "lg",
+            "grid",
+            "cols",
+            "mx",
+            "auto",
+            "max",
+            "w",
+            "90rem",
+            "px",
+            "pt",
+            "sm",
+            "px",
+            "lg",
+            "px",
+            "lg",
+            "pt",
+            "104px",
+            "xl",
+            "px",
+            "relative",
+            "overflow",
+            "hidden",
+            "bg",
+            "surface"
+          ],
+          "at": 551
         }
       ],
       "identity": "components/layout/Footer"
@@ -18923,6 +20503,52 @@
       "noSource": false,
       "ownCopy": true,
       "fields": [
+        {
+          "path": "link",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 124,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 11
+          },
+          "samples": [
+            "flex min-h-11 items-center rounded-xl px-3 text-nav text-ink transition-colors hover:bg-ink/5 aria-[current=page]:text-brand"
+          ],
+          "reads": [
+            {
+              "file": "src/components/layout/Header.astro",
+              "line": 24,
+              "landing": "class",
+              "host": 977,
+              "node": 977
+            },
+            {
+              "file": "src/components/layout/Header.astro",
+              "line": 60,
+              "landing": "class",
+              "host": 2481,
+              "node": 2481
+            }
+          ],
+          "origin": {
+            "file": "src/components/layout/Header.astro",
+            "path": "link"
+          }
+        },
         {
           "path": "siteConfig.cta.href",
           "evidence": {
@@ -19393,6 +21019,56 @@
           }
         }
       ],
+      "copy": [
+        {
+          "kind": "label",
+          "value": "Main",
+          "tag": "nav",
+          "words": [
+            "absolute",
+            "left",
+            "hidden",
+            "translate",
+            "x",
+            "lg",
+            "block",
+            "relative",
+            "mx",
+            "auto",
+            "flex",
+            "h",
+            "max",
+            "w",
+            "90rem",
+            "items",
+            "center",
+            "justify",
+            "between",
+            "px",
+            "sm",
+            "px",
+            "lg",
+            "h",
+            "84px",
+            "lg",
+            "px",
+            "sticky",
+            "top",
+            "z",
+            "bg",
+            "canvas",
+            "backdrop",
+            "blur",
+            "md",
+            "supports",
+            "backdrop",
+            "filter",
+            "bg",
+            "canvas"
+          ],
+          "at": 802
+        }
+      ],
       "identity": "components/layout/Header"
     },
     {
@@ -19402,6 +21078,52 @@
       "noSource": false,
       "ownCopy": true,
       "fields": [
+        {
+          "path": "bar",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 106,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 11
+          },
+          "samples": [
+            "absolute left-1/2 h-[1.5px] w-5 -translate-x-1/2 rounded-full bg-current transition-transform duration-300"
+          ],
+          "reads": [
+            {
+              "file": "src/components/layout/MobileMenu.astro",
+              "line": 25,
+              "landing": "class",
+              "host": 997,
+              "node": 997
+            },
+            {
+              "file": "src/components/layout/MobileMenu.astro",
+              "line": 26,
+              "landing": "class",
+              "host": 1104,
+              "node": 1104
+            }
+          ],
+          "origin": {
+            "file": "src/components/layout/MobileMenu.astro",
+            "path": "bar"
+          }
+        },
         {
           "path": "siteConfig.cta.href",
           "evidence": {
@@ -19514,6 +21236,141 @@
           "origin": {
             "file": "src/config/site.ts",
             "path": "siteConfig.cta.label"
+          }
+        },
+        {
+          "path": "siteConfig.nav.main",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [],
+            "source": "data",
+            "value": {
+              "kinds": [
+                "array"
+              ],
+              "instances": 1,
+              "maxLen": 0,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "items": {
+                "kinds": [
+                  "object"
+                ]
+              }
+            },
+            "usedBy": 11
+          },
+          "samples": [],
+          "reads": [],
+          "origin": {
+            "file": "src/config/site.ts",
+            "path": "siteConfig.nav.main"
+          },
+          "rows": 5
+        },
+        {
+          "path": "siteConfig.nav.main.href",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "attr:href"
+            ],
+            "source": "data",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 5,
+              "maxLen": 9,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "pattern": "url",
+              "distinct": [
+                "/platform",
+                "/security",
+                "/pricing",
+                "/about",
+                "/blog"
+              ]
+            },
+            "usedBy": 11
+          },
+          "samples": [
+            "/platform",
+            "/security",
+            "/pricing",
+            "/about",
+            "/blog"
+          ],
+          "reads": [
+            {
+              "file": "src/components/layout/MobileMenu.astro",
+              "line": 36,
+              "landing": "attr:href",
+              "host": 1539,
+              "node": 1539
+            }
+          ],
+          "origin": {
+            "file": "src/config/site.ts",
+            "path": "siteConfig.nav.main[].href"
+          }
+        },
+        {
+          "path": "siteConfig.nav.main.label",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "text:label"
+            ],
+            "source": "data",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 5,
+              "maxLen": 8,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "Platform",
+                "Security",
+                "Pricing",
+                "About",
+                "Blog"
+              ]
+            },
+            "usedBy": 11
+          },
+          "samples": [
+            "Platform",
+            "Security",
+            "Pricing",
+            "About",
+            "Blog"
+          ],
+          "reads": [
+            {
+              "file": "src/components/layout/MobileMenu.astro",
+              "line": 40,
+              "landing": "text:label",
+              "host": 1539,
+              "node": 1539,
+              "breaks": "collapsed"
+            }
+          ],
+          "origin": {
+            "file": "src/config/site.ts",
+            "path": "siteConfig.nav.main[].label"
           }
         },
         {
@@ -19714,6 +21571,168 @@
             "file": "src/config/site.ts",
             "path": "siteConfig.nav.pages[].label"
           }
+        },
+        {
+          "path": "links",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "object"
+              ],
+              "instances": 1,
+              "maxLen": 0,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 11
+          },
+          "samples": [],
+          "reads": []
+        },
+        {
+          "path": "links.href",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "attr:href"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 1,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "pattern": "url",
+              "distinct": [
+                "/"
+              ]
+            },
+            "usedBy": 11
+          },
+          "samples": [
+            "/"
+          ],
+          "reads": [
+            {
+              "file": "src/components/layout/MobileMenu.astro",
+              "line": 36,
+              "landing": "attr:href",
+              "host": 1539,
+              "node": 1539
+            }
+          ]
+        },
+        {
+          "path": "links.label",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "text:label"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 4,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "Home"
+              ]
+            },
+            "usedBy": 11
+          },
+          "samples": [
+            "Home"
+          ],
+          "reads": [
+            {
+              "file": "src/components/layout/MobileMenu.astro",
+              "line": 40,
+              "landing": "text:label",
+              "host": 1539,
+              "node": 1539,
+              "breaks": "collapsed"
+            }
+          ]
+        }
+      ],
+      "copy": [
+        {
+          "kind": "label",
+          "value": "Open menu",
+          "tag": "button",
+          "words": [
+            "group",
+            "relative",
+            "mr",
+            "flex",
+            "size",
+            "items",
+            "center",
+            "justify",
+            "center",
+            "rounded",
+            "xl",
+            "text",
+            "ink",
+            "hover",
+            "bg",
+            "ink",
+            "lg",
+            "hidden"
+          ],
+          "at": 853
+        },
+        {
+          "kind": "label",
+          "value": "Mobile",
+          "tag": "nav",
+          "words": [
+            "flex",
+            "min",
+            "h",
+            "full",
+            "flex",
+            "col",
+            "px",
+            "pt",
+            "pb",
+            "sm",
+            "px",
+            "mobile",
+            "menu",
+            "fixed",
+            "inset",
+            "x",
+            "bottom",
+            "z",
+            "overflow",
+            "y",
+            "auto",
+            "bg",
+            "canvas",
+            "lg",
+            "hidden"
+          ],
+          "at": 1366
         }
       ],
       "identity": "components/layout/MobileMenu"
@@ -20493,8 +22512,8 @@
               "kind": "number"
             },
             "lands": [
-              "attr:other",
-              "attr:size"
+              "attr:size",
+              "style"
             ],
             "source": "literal",
             "value": {
@@ -20532,7 +22551,7 @@
             {
               "file": "src/components/platform/Avatar.astro",
               "line": 28,
-              "landing": "attr:other",
+              "landing": "style",
               "host": 535,
               "node": 535
             }
@@ -20545,7 +22564,7 @@
               "kind": "string"
             },
             "lands": [
-              "attr:other"
+              "class"
             ],
             "source": "literal",
             "value": {
@@ -20570,7 +22589,7 @@
             {
               "file": "src/components/platform/Avatar.astro",
               "line": 27,
-              "landing": "attr:other",
+              "landing": "class",
               "host": 535,
               "node": 535
             }
@@ -21239,6 +23258,12 @@
                   "attr": "stroke"
                 }
               ]
+            },
+            "keys": {
+              "phone": "M17.75 15h4l2 5-2.5 1.5c1.2 2.5 3.1 4.5 5.5 5.7l1.5-2.4 5 1.7v4c0 1.3-1.1 2.5-2.5 2.5-8.8-.6-15.4-7.2-16-16 0-1.1 1.4-2 3-2Z",
+              "text": "M15 18c0-1.7 1.3-3 3-3h12c1.7 0 3 1.3 3 3v8c0 1.7-1.3 3-3 3h-8l-4 4v-4c-1.7 0-3-1.3-3-3v-8Z",
+              "web": "M24 15c5 0 9 4 9 9m-9-9c-5 0-9 4-9 9m9-9c-3 3-3 15 0 18m0-18c3 3 3 15 0 18m9-9c0 5-4 9-9 9m9-9H15m9 9c-5 0-9-4-9-9",
+              "fax": "M19 21v-6h10v6m-10 8h-3c-.6 0-1-.4-1-1v-6c0-.6.4-1 1-1h16c.6 0 1 .4 1 1v6c0 .6-.4 1-1 1h-3m-10-3h10v7H19v-7Z"
             }
           }
         },
@@ -21417,6 +23442,97 @@
               "node": 927
             }
           ]
+        },
+        {
+          "path": "surface",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 9,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "bg-canvas"
+              ]
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "bg-canvas"
+          ],
+          "reads": [
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 30,
+              "landing": "class",
+              "host": 1078,
+              "node": 1078
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 53,
+              "landing": "class",
+              "host": 2631,
+              "node": 2631
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 95,
+              "landing": "class",
+              "host": 5034,
+              "node": 5034
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 124,
+              "landing": "class",
+              "host": 6872,
+              "node": 6872
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 141,
+              "landing": "class",
+              "host": 7729,
+              "node": 7729
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 179,
+              "landing": "class",
+              "host": 9551,
+              "node": 9551
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 217,
+              "landing": "class",
+              "host": 11425,
+              "node": 11425
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 236,
+              "landing": "class",
+              "host": 12690,
+              "node": 12690
+            }
+          ],
+          "origin": {
+            "file": "src/components/platform/FeatureArt.astro",
+            "path": "surface"
+          }
         },
         {
           "path": "features.art.records.record",
@@ -22805,6 +24921,269 @@
             "file": "src/components/platform/mock.ts",
             "path": "mockShadow"
           }
+        },
+        {
+          "path": "person",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 58,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "flex h-16 items-center gap-3 rounded-[16px] bg-canvas px-3"
+          ],
+          "reads": [
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 41,
+              "landing": "class",
+              "host": 1824,
+              "node": 1824
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 110,
+              "landing": "class",
+              "host": 5875,
+              "node": 5875
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 196,
+              "landing": "class",
+              "host": 10595,
+              "node": 10595
+            }
+          ],
+          "origin": {
+            "file": "src/components/platform/FeatureArt.astro",
+            "path": "person"
+          }
+        },
+        {
+          "path": "check",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "svg-geometry"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 27,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "M4.6 12 8.75 16.15 17.5 7.4"
+              ]
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "M4.6 12 8.75 16.15 17.5 7.4"
+          ],
+          "reads": [
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 49,
+              "landing": "svg-geometry",
+              "host": 2515,
+              "node": 2515
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 120,
+              "landing": "svg-geometry",
+              "host": 6670,
+              "node": 6670
+            }
+          ],
+          "origin": {
+            "file": "src/components/platform/FeatureArt.astro",
+            "path": "check"
+          },
+          "icon": {
+            "code": "ICON_SLOTS_DIFFER",
+            "decoration": "DECORATIVE_REPEAT"
+          }
+        },
+        {
+          "path": "dash",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 24,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "border-dashed opacity-30"
+              ]
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "border-dashed opacity-30"
+          ],
+          "reads": [
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 78,
+              "landing": "class",
+              "host": 3836,
+              "node": 3836
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 86,
+              "landing": "class",
+              "host": 4522,
+              "node": 4522
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 94,
+              "landing": "class",
+              "host": 4923,
+              "node": 4923
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 109,
+              "landing": "class",
+              "host": 5762,
+              "node": 5762
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 117,
+              "landing": "class",
+              "host": 6316,
+              "node": 6316
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 123,
+              "landing": "class",
+              "host": 6767,
+              "node": 6767
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 191,
+              "landing": "class",
+              "host": 10205,
+              "node": 10205
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 195,
+              "landing": "class",
+              "host": 10508,
+              "node": 10508
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 221,
+              "landing": "class",
+              "host": 11766,
+              "node": 11766
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 235,
+              "landing": "class",
+              "host": 12580,
+              "node": 12580
+            }
+          ],
+          "origin": {
+            "file": "src/components/platform/FeatureArt.astro",
+            "path": "dash"
+          }
+        },
+        {
+          "path": "bars",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "map",
+              "style"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "array"
+              ],
+              "instances": 1,
+              "maxLen": 0,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "items": {
+                "kinds": [
+                  "number"
+                ],
+                "repeats": true
+              }
+            },
+            "usedBy": 1
+          },
+          "samples": [],
+          "reads": [
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 146,
+              "landing": "style",
+              "host": 8153,
+              "node": 8153
+            },
+            {
+              "file": "src/components/platform/FeatureArt.astro",
+              "line": 145,
+              "landing": "map",
+              "host": 7819,
+              "node": 8040
+            }
+          ],
+          "origin": {
+            "file": "src/components/platform/FeatureArt.astro",
+            "path": "bars"
+          },
+          "rows": 14
         }
       ],
       "identity": "components/platform/FeatureArt"
@@ -24388,6 +26767,77 @@
             "file": "src/config/pages/platform.ts",
             "path": "howItWorks.status"
           }
+        },
+        {
+          "path": "washes",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "class",
+              "map"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "array"
+              ],
+              "instances": 1,
+              "maxLen": 73,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "items": {
+                "kinds": [
+                  "string"
+                ]
+              }
+            },
+            "usedBy": 1
+          },
+          "samples": [
+            "-left-[200px] -top-[200px] h-[420px] w-[520px] bg-[rgb(156_225_222/0.95)]",
+            "-left-[220px] top-[220px] h-[560px] w-[560px] bg-[rgb(123_175_249/0.95)]",
+            "left-[250px] top-[420px] h-[300px] w-[520px] bg-[rgb(127_211_203/0.9)]",
+            "left-[528px] -top-[80px] h-[520px] w-[560px] bg-[rgb(224_238_160/0.95)]",
+            "left-[180px] top-[80px] h-[320px] w-[460px] bg-[rgb(255_255_255/0.7)]"
+          ],
+          "reads": [
+            {
+              "file": "src/components/platform/HowItWorks.astro",
+              "line": 63,
+              "landing": "class",
+              "host": 2850,
+              "node": 2850
+            },
+            {
+              "file": "src/components/platform/HowItWorks.astro",
+              "line": 63,
+              "landing": "map",
+              "host": 2742,
+              "node": 2742
+            },
+            {
+              "file": "src/components/platform/HowItWorks.astro",
+              "line": 80,
+              "landing": "class",
+              "host": 3603,
+              "node": 3603
+            },
+            {
+              "file": "src/components/platform/HowItWorks.astro",
+              "line": 79,
+              "landing": "map",
+              "host": 3425,
+              "node": 3425
+            }
+          ],
+          "origin": {
+            "file": "src/components/platform/HowItWorks.astro",
+            "path": "washes"
+          },
+          "rows": 5
         }
       ],
       "identity": "components/platform/HowItWorks"
@@ -25694,6 +28144,57 @@
             "file": "src/config/pages/platform.ts",
             "path": "howItWorks.answer.conversations[].status"
           }
+        },
+        {
+          "path": "bars",
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "map",
+              "style"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "array"
+              ],
+              "instances": 1,
+              "maxLen": 0,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "items": {
+                "kinds": [
+                  "number"
+                ]
+              }
+            },
+            "usedBy": 0
+          },
+          "samples": [],
+          "reads": [
+            {
+              "file": "src/components/platform/JobAnswer.astro",
+              "line": 66,
+              "landing": "style",
+              "host": 3263,
+              "node": 3263
+            },
+            {
+              "file": "src/components/platform/JobAnswer.astro",
+              "line": 66,
+              "landing": "map",
+              "host": 3010,
+              "node": 3192
+            }
+          ],
+          "origin": {
+            "file": "src/components/platform/JobAnswer.astro",
+            "path": "bars"
+          },
+          "rows": 7
         }
       ],
       "identity": "components/platform/JobAnswer"
@@ -29806,8 +32307,8 @@
               "kind": "string"
             },
             "lands": [
-              "map",
-              "text:block"
+              "text:block",
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -29840,9 +32341,10 @@
             {
               "file": "src/components/security/SectionIntro.astro",
               "line": 36,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 1342,
               "node": 1342,
+              "breaks": "rendered",
               "via": [
                 "src/components/security/SectionIntro.astro"
               ]
@@ -30569,7 +33071,7 @@
               "kind": "string"
             },
             "lands": [
-              "map"
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -30594,9 +33096,10 @@
             {
               "file": "src/components/security/SectionIntro.astro",
               "line": 36,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 1342,
               "node": 1342,
+              "breaks": "rendered",
               "via": [
                 "src/components/security/SectionIntro.astro"
               ]
@@ -31209,7 +33712,7 @@
               "kind": "string"
             },
             "lands": [
-              "map"
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -31234,9 +33737,10 @@
             {
               "file": "src/components/security/SectionIntro.astro",
               "line": 36,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 1342,
               "node": 1342,
+              "breaks": "rendered",
               "via": [
                 "src/components/security/SectionIntro.astro"
               ]
@@ -31255,7 +33759,7 @@
             },
             "lands": [
               "condition",
-              "map"
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -31290,9 +33794,10 @@
             {
               "file": "src/components/security/SectionIntro.astro",
               "line": 37,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 1342,
               "node": 1545,
+              "breaks": "rendered",
               "via": [
                 "src/components/security/SectionIntro.astro"
               ]
@@ -33571,7 +36076,7 @@
               "kind": "string"
             },
             "lands": [
-              "map"
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -33596,9 +36101,10 @@
             {
               "file": "src/components/security/SectionIntro.astro",
               "line": 36,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 1342,
               "node": 1342,
+              "breaks": "rendered",
               "via": [
                 "src/components/security/SectionIntro.astro"
               ]
@@ -33617,7 +36123,7 @@
             },
             "lands": [
               "condition",
-              "map"
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -33652,9 +36158,10 @@
             {
               "file": "src/components/security/SectionIntro.astro",
               "line": 37,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 1342,
               "node": 1545,
+              "breaks": "rendered",
               "via": [
                 "src/components/security/SectionIntro.astro"
               ]
@@ -34389,7 +36896,7 @@
               "kind": "string"
             },
             "lands": [
-              "map"
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -34414,9 +36921,10 @@
             {
               "file": "src/components/security/SectionIntro.astro",
               "line": 36,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 1342,
               "node": 1342,
+              "breaks": "rendered",
               "via": [
                 "src/components/security/SectionIntro.astro"
               ]
@@ -34639,7 +37147,7 @@
               "kind": "unknown"
             },
             "lands": [
-              "map"
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -34670,9 +37178,10 @@
             {
               "file": "src/components/security/Privacy.astro",
               "line": 63,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 2860,
-              "node": 2860
+              "node": 2860,
+              "breaks": "rendered"
             }
           ],
           "origin": {
@@ -35597,7 +38106,7 @@
               "kind": "string"
             },
             "lands": [
-              "map"
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -35632,9 +38141,10 @@
             {
               "file": "src/components/security/SectionIntro.astro",
               "line": 36,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 1342,
-              "node": 1342
+              "node": 1342,
+              "breaks": "rendered"
             }
           ]
         },
@@ -35646,7 +38156,7 @@
             },
             "lands": [
               "condition",
-              "map"
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -35682,9 +38192,10 @@
             {
               "file": "src/components/security/SectionIntro.astro",
               "line": 37,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 1342,
-              "node": 1545
+              "node": 1545,
+              "breaks": "rendered"
             }
           ]
         },
@@ -36298,7 +38809,7 @@
               "kind": "string"
             },
             "lands": [
-              "map"
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -36323,9 +38834,10 @@
             {
               "file": "src/components/security/SectionIntro.astro",
               "line": 36,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 1342,
               "node": 1342,
+              "breaks": "rendered",
               "via": [
                 "src/components/security/SectionIntro.astro"
               ]
@@ -36344,7 +38856,7 @@
             },
             "lands": [
               "condition",
-              "map"
+              "text:heading"
             ],
             "source": "data",
             "value": {
@@ -36379,9 +38891,10 @@
             {
               "file": "src/components/security/SectionIntro.astro",
               "line": 37,
-              "landing": "map",
+              "landing": "text:heading",
               "host": 1342,
               "node": 1545,
+              "breaks": "rendered",
               "via": [
                 "src/components/security/SectionIntro.astro"
               ]
@@ -37229,6 +39742,15 @@
             "file": "src/config/site.ts",
             "path": "siteConfig.name"
           }
+        }
+      ],
+      "copy": [
+        {
+          "kind": "href",
+          "value": "/",
+          "tag": "a",
+          "words": [],
+          "at": 309
         }
       ],
       "identity": "components/ui/Logo"
@@ -38658,6 +41180,58 @@
             "file": "src/lib/seo.ts",
             "path": "defaultOgImage.height"
           }
+        }
+      ],
+      "copy": [
+        {
+          "kind": "text",
+          "value": "Skip to content",
+          "tag": "a",
+          "words": [
+            "sr",
+            "only",
+            "focus",
+            "not",
+            "sr",
+            "only",
+            "focus",
+            "fixed",
+            "focus",
+            "top",
+            "focus",
+            "left",
+            "focus",
+            "z",
+            "focus",
+            "rounded",
+            "xl",
+            "focus",
+            "bg",
+            "ink",
+            "focus",
+            "px",
+            "focus",
+            "py",
+            "focus",
+            "text",
+            "sm",
+            "focus",
+            "font",
+            "semibold",
+            "focus",
+            "text",
+            "white",
+            "flex",
+            "min",
+            "h",
+            "dvh",
+            "flex",
+            "col",
+            "bg",
+            "canvas",
+            "antialiased"
+          ],
+          "at": 3786
         }
       ],
       "identity": "layouts/BaseLayout"
@@ -43881,6 +46455,634 @@
       "repeated": false
     },
     {
+      "file": "src/components/home/JobVisual.astro",
+      "line": 60,
+      "node": 3492,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-[38px]",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "2.338",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 38 38"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "2.338",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/JobVisual.astro#H"
+      ],
+      "repeated": true
+    },
+    {
+      "file": "src/components/home/Platform.astro",
+      "line": 65,
+      "node": 3288,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-7",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "2.36",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 28 28"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "2.36",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Platform.astro#mark.ring"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class> takes badge, which is not a field beside the icon"
+        }
+      ]
+    },
+    {
+      "file": "src/components/home/Platform.astro",
+      "line": 65,
+      "node": 3310,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-7",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "2.36",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 28 28"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "2.36",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Platform.astro#mark.h"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class> takes badge, which is not a field beside the icon"
+        }
+      ]
+    },
+    {
+      "file": "src/components/home/Platform.astro",
+      "line": 98,
+      "node": 5961,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-[54px]",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "2.36",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 28 28"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "2.36",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Platform.astro#mark.ring"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class> takes badge, which is not a field beside the icon"
+        }
+      ]
+    },
+    {
+      "file": "src/components/home/Platform.astro",
+      "line": 98,
+      "node": 5983,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-[54px]",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "2.36",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 28 28"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "2.36",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Platform.astro#mark.h"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class> takes badge, which is not a field beside the icon"
+        }
+      ]
+    },
+    {
+      "file": "src/components/home/Platform.astro",
+      "line": 115,
+      "node": 7179,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-8",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "2.36",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 28 28"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "2.36",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Platform.astro#mark.ring"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class> takes badge, which is not a field beside the icon"
+        }
+      ]
+    },
+    {
+      "file": "src/components/home/Platform.astro",
+      "line": 115,
+      "node": 7201,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-8",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "2.36",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 28 28"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "2.36",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Platform.astro#mark.h"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class> takes badge, which is not a field beside the icon"
+        }
+      ]
+    },
+    {
+      "file": "src/components/home/Platform.astro",
+      "line": 166,
+      "node": 10906,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-7",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "2.36",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 28 28"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "2.36",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Platform.astro#mark.ring"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class> takes badge, which is not a field beside the icon"
+        }
+      ]
+    },
+    {
+      "file": "src/components/home/Platform.astro",
+      "line": 166,
+      "node": 10928,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-7",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "2.36",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 28 28"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "2.36",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Platform.astro#mark.h"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class> takes badge, which is not a field beside the icon"
+        }
+      ]
+    },
+    {
+      "file": "src/components/home/Platform.astro",
+      "line": 192,
+      "node": 12328,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-6",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "2.36",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 28 28"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "2.36",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Platform.astro#mark.ring"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class> takes badge, which is not a field beside the icon"
+        }
+      ]
+    },
+    {
+      "file": "src/components/home/Platform.astro",
+      "line": 192,
+      "node": 12350,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-6",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "2.36",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 28 28"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "2.36",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Platform.astro#mark.h"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class> takes badge, which is not a field beside the icon"
+        }
+      ]
+    },
+    {
+      "file": "src/components/home/Resolved.astro",
+      "line": 59,
+      "node": 3627,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-4",
+            "fill": "none"
+          },
+          "viewBox": "0 0 16 16"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {
+              "stroke": "#FCFBF8",
+              "stroke-width": "1.275"
+            }
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#FCFBF8"
+        },
+        "strokeStyle": {
+          "width": "1.275"
+        }
+      },
+      "fields": [
+        "src/components/home/Resolved.astro#check"
+      ],
+      "repeated": true
+    },
+    {
+      "file": "src/components/home/Resolved.astro",
+      "line": 77,
+      "node": 4784,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-4",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "1.477",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 16 16"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "1.477",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Resolved.astro#logo"
+      ],
+      "repeated": false
+    },
+    {
+      "file": "src/components/home/Resolved.astro",
+      "line": 93,
+      "node": 5963,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-4",
+            "fill": "none",
+            "stroke": "#071A31",
+            "stroke-width": "1.477",
+            "stroke-linecap": "round"
+          },
+          "viewBox": "0 0 16 16"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {}
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#071A31"
+        },
+        "strokeStyle": {
+          "width": "1.477",
+          "linecap": "round"
+        }
+      },
+      "fields": [
+        "src/components/home/Resolved.astro#logo"
+      ],
+      "repeated": false
+    },
+    {
+      "file": "src/components/home/Resolved.astro",
+      "line": 109,
+      "node": 6830,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-4",
+            "fill": "none"
+          },
+          "viewBox": "0 0 16 16"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {
+              "stroke": "#FCFBF8",
+              "stroke-width": "1.275"
+            }
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#FCFBF8"
+        },
+        "strokeStyle": {
+          "width": "1.275"
+        }
+      },
+      "fields": [
+        "src/components/home/Resolved.astro#check"
+      ],
+      "repeated": false
+    },
+    {
       "file": "src/components/platform/Channels.astro",
       "line": 25,
       "node": 1022,
@@ -43926,6 +47128,92 @@
         "src/components/platform/Channels.astro#channels.items.icon"
       ],
       "repeated": false
+    },
+    {
+      "file": "src/components/platform/FeatureArt.astro",
+      "line": 49,
+      "node": 2515,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-3",
+            "fill": "none"
+          },
+          "viewBox": "0 0 22 22"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {
+              "stroke": "#fcfbf8",
+              "stroke-width": "1.85"
+            }
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#fcfbf8"
+        },
+        "strokeStyle": {
+          "width": "1.85"
+        }
+      },
+      "fields": [
+        "src/components/platform/FeatureArt.astro#check"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class:list> takes mockShadow through an expression the collector cannot evaluate"
+        }
+      ]
+    },
+    {
+      "file": "src/components/platform/FeatureArt.astro",
+      "line": 120,
+      "node": 6670,
+      "landing": "svg-geometry",
+      "form": "geometry",
+      "slot": {
+        "form": "geometry",
+        "wrapper": {
+          "attrs": {
+            "class": "size-[22px]",
+            "fill": "none"
+          },
+          "viewBox": "0 0 22 22"
+        },
+        "owned": [
+          {
+            "tag": "path",
+            "attrs": {
+              "stroke": "#fcfbf8",
+              "stroke-width": "1.85"
+            }
+          }
+        ],
+        "ink": {
+          "kind": "literal",
+          "value": "#fcfbf8"
+        },
+        "strokeStyle": {
+          "width": "1.85"
+        }
+      },
+      "fields": [
+        "src/components/platform/FeatureArt.astro#check"
+      ],
+      "repeated": true,
+      "notes": [
+        {
+          "code": "ICON_OTHER_LEFT_OUT",
+          "detail": "<span class:list> takes mockShadow through an expression the collector cannot evaluate"
+        }
+      ]
     },
     {
       "file": "src/components/platform/Mark.astro",
@@ -44387,47 +47675,47 @@
   "pages": [
     {
       "file": "src/pages/404.astro",
-      "fields": 69
+      "fields": 78
     },
     {
       "file": "src/pages/about.astro",
-      "fields": 167
+      "fields": 176
     },
     {
       "file": "src/pages/blog/[slug].astro",
-      "fields": 161
+      "fields": 171
     },
     {
       "file": "src/pages/blog/index.astro",
-      "fields": 125
+      "fields": 134
     },
     {
       "file": "src/pages/book-a-demo.astro",
-      "fields": 98
+      "fields": 110
     },
     {
       "file": "src/pages/index.astro",
-      "fields": 316
+      "fields": 345
     },
     {
       "file": "src/pages/platform.astro",
-      "fields": 248
+      "fields": 263
     },
     {
       "file": "src/pages/pricing.astro",
-      "fields": 202
+      "fields": 211
     },
     {
       "file": "src/pages/privacy-policy.astro",
-      "fields": 71
+      "fields": 80
     },
     {
       "file": "src/pages/security.astro",
-      "fields": 196
+      "fields": 205
     },
     {
       "file": "src/pages/terms-of-service.astro",
-      "fields": 71
+      "fields": 80
     }
   ],
   "embeds": [
@@ -44617,6 +47905,42 @@
         "ink": "#AADF6F",
         "hex": "#aadf6f",
         "token": "--lime",
+        "created": false
+      },
+      {
+        "file": "src/components/home/Resolved.astro",
+        "line": 77,
+        "node": 4784,
+        "fields": [
+          "src/components/home/Resolved.astro#logo"
+        ],
+        "ink": "#071A31",
+        "hex": "#071a31",
+        "token": "--ink",
+        "created": false
+      },
+      {
+        "file": "src/components/home/Resolved.astro",
+        "line": 93,
+        "node": 5963,
+        "fields": [
+          "src/components/home/Resolved.astro#logo"
+        ],
+        "ink": "#071A31",
+        "hex": "#071a31",
+        "token": "--ink",
+        "created": false
+      },
+      {
+        "file": "src/components/home/Resolved.astro",
+        "line": 109,
+        "node": 6830,
+        "fields": [
+          "src/components/home/Resolved.astro#check"
+        ],
+        "ink": "#FCFBF8",
+        "hex": "#fcfbf8",
+        "token": "--canvas",
         "created": false
       },
       {
@@ -44818,6 +48142,26 @@
       "fileName": "icon-69afbfab9e6a7b831d8184581342b2265131d559.svg",
       "alt": ""
     },
+    "aa184cea904c5d3a48d7c9326e39fb5a8e9980d5": {
+      "src": "https://cdn.bettercms.ai/media/9e53a271-1457-4104-aeef-8b38dda2000d/icon-aa184cea904c5d3a48d7c9326e39fb5a8e9980d5.svg?v=1",
+      "fileName": "icon-aa184cea904c5d3a48d7c9326e39fb5a8e9980d5.svg",
+      "alt": ""
+    },
+    "365463a55ddbc640208cc52f78b46be3523824d0": {
+      "src": "https://cdn.bettercms.ai/media/5f97700c-3eee-4b03-92ef-82e22d3fab23/icon-365463a55ddbc640208cc52f78b46be3523824d0.svg?v=1",
+      "fileName": "icon-365463a55ddbc640208cc52f78b46be3523824d0.svg",
+      "alt": ""
+    },
+    "d81f236d7b458f6470614493f103569acb642b7d": {
+      "src": "https://cdn.bettercms.ai/media/53647832-7fa1-43b1-8d3a-bd01941e372b/icon-d81f236d7b458f6470614493f103569acb642b7d.svg?v=1",
+      "fileName": "icon-d81f236d7b458f6470614493f103569acb642b7d.svg",
+      "alt": ""
+    },
+    "a7a2a04e2684df82ec12c2e853238d79240e7035": {
+      "src": "https://cdn.bettercms.ai/media/91abba7e-424c-4e82-8a78-74037677e8b9/icon-a7a2a04e2684df82ec12c2e853238d79240e7035.svg?v=1",
+      "fileName": "icon-a7a2a04e2684df82ec12c2e853238d79240e7035.svg",
+      "alt": ""
+    },
     "69c82356259f60f1117861d0f59979d0a88a5d67": {
       "src": "https://cdn.bettercms.ai/media/fd61cff6-798e-4171-af50-d6952528b208/icon-69c82356259f60f1117861d0f59979d0a88a5d67.svg?v=1",
       "fileName": "icon-69c82356259f60f1117861d0f59979d0a88a5d67.svg",
@@ -44831,6 +48175,51 @@
     "bb7d1f2339dc864e099213720a81260d6241f651": {
       "src": "https://cdn.bettercms.ai/media/4477b22a-6e32-45da-b9a2-3a0e3a10df1b/icon-bb7d1f2339dc864e099213720a81260d6241f651.svg?v=1",
       "fileName": "icon-bb7d1f2339dc864e099213720a81260d6241f651.svg",
+      "alt": ""
+    },
+    "d0238787b57b46ec76261074d85754cf6daa2484": {
+      "src": "https://cdn.bettercms.ai/media/9288cb77-3bf7-4482-ad08-02a69233b512/icon-d0238787b57b46ec76261074d85754cf6daa2484.svg?v=1",
+      "fileName": "icon-d0238787b57b46ec76261074d85754cf6daa2484.svg",
+      "alt": ""
+    },
+    "7e16602a8bf480a9891818b750cfdf190aa42a3f": {
+      "src": "https://cdn.bettercms.ai/media/c7fb3078-4010-4e26-8224-dd073b834b14/icon-7e16602a8bf480a9891818b750cfdf190aa42a3f.svg?v=1",
+      "fileName": "icon-7e16602a8bf480a9891818b750cfdf190aa42a3f.svg",
+      "alt": ""
+    },
+    "f25833b288ced577af08171b53dd29c3446f2038": {
+      "src": "https://cdn.bettercms.ai/media/570c6ad0-03c0-4247-a472-35f7607ec0dd/icon-f25833b288ced577af08171b53dd29c3446f2038.svg?v=1",
+      "fileName": "icon-f25833b288ced577af08171b53dd29c3446f2038.svg",
+      "alt": ""
+    },
+    "ea799fb62558b3a60c8d5c8d72d9184257d3ddac": {
+      "src": "https://cdn.bettercms.ai/media/1342d2ba-3759-49d9-961b-14fc664383e6/icon-ea799fb62558b3a60c8d5c8d72d9184257d3ddac.svg?v=1",
+      "fileName": "icon-ea799fb62558b3a60c8d5c8d72d9184257d3ddac.svg",
+      "alt": ""
+    },
+    "b034de786e2700c3501f3ecd8f022524e2c9104d": {
+      "src": "https://cdn.bettercms.ai/media/632bff14-0f60-4c43-a113-7e0ea8d442c5/icon-b034de786e2700c3501f3ecd8f022524e2c9104d.svg?v=1",
+      "fileName": "icon-b034de786e2700c3501f3ecd8f022524e2c9104d.svg",
+      "alt": ""
+    },
+    "73195036883fb1ef3dbf27e8cb56922935abaaef": {
+      "src": "https://cdn.bettercms.ai/media/574321a6-4e5d-45c5-841d-00b3827ff0ba/icon-73195036883fb1ef3dbf27e8cb56922935abaaef.svg?v=1",
+      "fileName": "icon-73195036883fb1ef3dbf27e8cb56922935abaaef.svg",
+      "alt": ""
+    },
+    "4294db250be604ff273f47509f1c66cd684e6a6c": {
+      "src": "https://cdn.bettercms.ai/media/d6286e45-fd86-4535-9714-f1030794729f/icon-4294db250be604ff273f47509f1c66cd684e6a6c.svg?v=1",
+      "fileName": "icon-4294db250be604ff273f47509f1c66cd684e6a6c.svg",
+      "alt": ""
+    },
+    "e2fa60279681a10f7789f960cc0bbba55012386e": {
+      "src": "https://cdn.bettercms.ai/media/c86600a7-5477-46b1-a4e0-7bcda311ae4e/icon-e2fa60279681a10f7789f960cc0bbba55012386e.svg?v=1",
+      "fileName": "icon-e2fa60279681a10f7789f960cc0bbba55012386e.svg",
+      "alt": ""
+    },
+    "d7963b4dd08939aa103b7c16a6f933c76fbb9ccb": {
+      "src": "https://cdn.bettercms.ai/media/9dc10f7b-9463-4d94-9006-b19aed00eaad/icon-d7963b4dd08939aa103b7c16a6f933c76fbb9ccb.svg?v=1",
+      "fileName": "icon-d7963b4dd08939aa103b7c16a6f933c76fbb9ccb.svg",
       "alt": ""
     },
     "4e7393774c2636192628a3e9315da3da99387e3f": {

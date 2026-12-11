@@ -1,4 +1,26 @@
 ---
+import { get as bcmsGet, bcmsEntries as bcmsLoadEntries } from "@bettercms-ai/astro/blueprint";
+const bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {
+  const raw = e.slug ?? e.id ?? String(e.file ?? "").replace(/\/index\.[^/.]+$/, "").replace(/^.*\//, "").replace(/\.[^/.]+$/, "");
+  const path = raw.replace(/\/index$/i, "");
+  const base = path.replace(/^.*\//, "");
+  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const undated = (s: string) => s.replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];
+};
+const bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, "blog", { limit: 500 });
+const bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));
+for (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {
+  for (const e of (await bcmsLoadEntries(Astro, "blog", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);
+}
+const bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {
+  for (const slug of bcmsSlugsOf(e)) {
+    const reader = bcmsEntries_blog.get(slug);
+    if (reader) return reader;
+  }
+  return undefined;
+};
+const bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import BlogHero from "@/components/blog/BlogHero.astro";
 import BlogPosts from "@/components/blog/BlogPosts.astro";
@@ -7,9 +29,9 @@ import TextEffects from "@/components/ui/TextEffects.astro";
 import { blogPage } from "@/config/pages/blog";
 import { getPosts } from "@/lib/content";
 
-const posts = await getPosts();
+const posts = (await getPosts()).filter(bcmsHas_blog);
 // The two newest featured posts go in the hero (falls back to the two newest posts).
-const featured = posts.filter((p) => p.data.featured).slice(0, 2);
+const featured = posts.filter((p) => (bcmsEntryOf_blog(p) ? (bcmsGet(bcmsEntryOf_blog(p)!, "content.featured") as boolean) : p.data.featured)).slice(0, 2);
 const heroPosts = featured.length === 2 ? featured : posts.slice(0, 2);
 ---
 

@@ -1,11 +1,21 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet, tocItems as bcmsTocItems, BODY as bcmsBODY, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+import BcmsBody from "@bettercms-ai/astro/components/blueprint/BcmsBody.astro";
+import Heading from "./Heading.astro";
+import Paragraph from "./Paragraph.astro";
+import List from "./List.astro";
+import ListItem from "./ListItem.astro";
+import Link from "./Link.astro";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_legalPage = bcmsBlueprint.section("legalPage");
+const legalPage = bcmsData(bcms_legalPage, "content.legalPage");
 import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Container from "@/components/ui/Container.astro";
 import TocSpy from "@/components/mdx/TocSpy.astro";
 import TextEffects from "@/components/ui/TextEffects.astro";
 import { meshBackground } from "@/components/demo/mesh";
-import { legalPage } from "@/config/pages/legal";
+import { legalPage as bcmsSource_legalPage } from "@/config/pages/legal";
 import { formatDate } from "@/lib/content";
 import { legalMdx } from "./index";
 
@@ -19,15 +29,16 @@ interface Props {
  */
 const { entry } = Astro.props;
 const { title, description, updated } = entry.data;
-const { Content, headings } = await render(entry);
+const { Content } = await render(entry);
+const headings = bcmsTocItems(bcmsGet(bcms_legalPage, "content.entry") as Parameters<typeof bcmsTocItems>[0], { depth: 2 }).map((h) => ({ depth: h.level, slug: h.id, text: h.text }));
 const sections = headings.filter((h) => h.depth === 2);
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="flex flex-col items-center gap-4 px-4 py-14 text-center sm:py-[90px]" style={`background: ${meshBackground}`}>
-    <h1 class="text-display leading-[1.05] font-medium tracking-[-0.035em] text-ink-2" data-split="chars">{title}</h1>
+  <div data-bcms-block="legalPage" style="display: contents"><section class="flex flex-col items-center gap-4 px-4 py-14 text-center sm:py-[90px]" style={`background: ${meshBackground}`}>
+    <h1 class="text-display leading-[1.05] font-medium tracking-[-0.035em] text-ink-2" data-split="chars">{((bcmsGet(bcms_legalPage, "content.title") as string | undefined) ?? title)}</h1>
     <p class="text-[15px] leading-5 font-medium text-body">
-      {legalPage.updatedPrefix} <time datetime={updated}>{formatDate(updated, "long")}</time>
+      {legalPage.updatedPrefix} <time datetime={((bcmsGet(bcms_legalPage, "content.updated") as string | undefined) ?? updated)}>{formatDate(((bcmsGet(bcms_legalPage, "content.updated") as string | undefined) ?? updated), "long")}</time>
     </p>
   </section>
 
@@ -55,11 +66,15 @@ const sections = headings.filter((h) => h.depth === 2);
           </nav>
         )
       }
-      <article class="min-w-0 lg:w-[760px]">
-        <Content components={legalMdx} />
-      </article>
+      <BcmsBody value={bcmsGet(bcms_legalPage, "content.entry")} as="article" class="min-w-0 lg:w-[760px]">
+        <Heading slot="h2" id={bcmsBODY.id}>{bcmsBODY.children}</Heading>
+        <Paragraph slot="p">{bcmsBODY.children}</Paragraph>
+        <List slot="ul">{bcmsBODY.children}</List>
+        <ListItem slot="li">{bcmsBODY.children}</ListItem>
+        <Link slot="a" href={bcmsBODY.href}>{bcmsBODY.children}</Link>
+      </BcmsBody>
     </Container>
   </section>
   <TocSpy />
-  <TextEffects />
+  <TextEffects /></div>
 </BaseLayout>

@@ -36,7 +36,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
     "tailwindcss": "^4.3.5",
-    "@bettercms-ai/astro": "^0.52.0"
+    "@bettercms-ai/astro": "^0.57.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

@@ -1,4 +1,5 @@
 ---
+import { bcmsIcon as bcmsIconDraw } from "@bettercms-ai/astro/blueprint";
 import { cn } from "@/lib/utils";
 
 export type EyebrowTone = "mint" | "lime" | "sky" | "violet" | "white";
@@ -30,7 +31,7 @@ const tiles: Record<EyebrowTone, string> = {
     icon && (
       <svg class="size-7 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
         <rect width="28" height="28" rx="8" fill={tiles[tone]} />
-        <path d={icon} stroke="#0c1a2f" stroke-width="1.476" stroke-linecap="round" stroke-linejoin="round" />
+        {bcmsIconDraw({ ...Astro.props, "icon": icon } as never, "icon", {"form":"geometry","wrapper":{"attrs":{"class":"size-7 shrink-0","fill":"none","aria-hidden":"true"},"viewBox":"0 0 28 28"},"owned":[{"tag":"path","attrs":{"stroke":"#0c1a2f","stroke-width":"1.476","stroke-linecap":"round","stroke-linejoin":"round"}}],"ink":{"kind":"token","value":"--ink-2","colourField":"iconColor"},"strokeStyle":{"width":"1.476","linecap":"round","linejoin":"round"},"others":[{"field":"tone","attr":"fill","map":{"mint":"#c5eeec","lime":"#daeb8c","sky":"#c3dffe","violet":"#d1c3fb","white":"#ffffff"}}]}).then((bcmsIc) => bcmsIc.native ? <path d={bcmsIc.parts[0]?.["d"] ?? (icon)} stroke="#0c1a2f" stroke-width="1.476" stroke-linecap="round" stroke-linejoin="round" /> : bcmsIc.markup ? <Fragment set:html={bcmsIc.markup} /> : <path d={icon} stroke="#0c1a2f" stroke-width="1.476" stroke-linecap="round" stroke-linejoin="round" />)}
       </svg>
     )
   }

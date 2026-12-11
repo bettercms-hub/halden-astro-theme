@@ -1,5 +1,35 @@
 ---
-import { postPage } from "@/config/pages/blog";
+import { text as bcmsText, get as bcmsGet, bcmsEntries as bcmsLoadEntries, bcmsImageAsset } from "@bettercms-ai/astro/blueprint";
+const bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {
+  const raw = e.slug ?? e.id ?? String(e.file ?? "").replace(/\/index\.[^/.]+$/, "").replace(/^.*\//, "").replace(/\.[^/.]+$/, "");
+  const path = raw.replace(/\/index$/i, "");
+  const base = path.replace(/^.*\//, "");
+  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const undated = (s: string) => s.replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];
+};
+const bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, "blog", { limit: 500 });
+const bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));
+for (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {
+  for (const e of (await bcmsLoadEntries(Astro, "blog", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);
+}
+const bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {
+  for (const slug of bcmsSlugsOf(e)) {
+    const reader = bcmsEntries_blog.get(slug);
+    if (reader) return reader;
+  }
+  return undefined;
+};
+const bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_postPage = bcmsBlueprint.section("postPage");
+const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
+const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
+const postPage = bcmsData(bcms_postPage, "content.postPage") ?? {};
+bcmsKeepSource(postPage, bcmsSource_postPage, [["publisher"]]);
+bcmsKeepIcons(postPage, [[["related","eyebrow","icon"],{"69afbfab9e6a7b831d8184581342b2265131d559":"M8.875 8.875h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Zm-6.15 6.15h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Z"}]]);
+import { postPage as bcmsSource_postPage } from "@/config/pages/blog";
 import { formatDate, type Post } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import AuthorAvatar from "./AuthorAvatar.astro";
@@ -19,7 +49,7 @@ interface Props {
 const { post, url, headings } = Astro.props;
 const { data } = post;
 const p = postPage;
-const fill = (href: string) => href.replace("{url}", encodeURIComponent(url)).replace("{title}", encodeURIComponent(data.title));
+const fill = (href: string) => href.replace("{url}", encodeURIComponent(url)).replace("{title}", encodeURIComponent((bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.title") : data.title)));
 const label = "font-mono text-xs leading-4 font-medium tracking-[0.08em] text-body uppercase";
 ---
 
@@ -85,11 +115,11 @@ const label = "font-mono text-xs leading-4 font-medium tracking-[0.08em] text-bo
   <div class="mt-6 flex flex-col gap-3 border-t border-[#dfe0e0] pt-6 lg:mt-3.5">
     <p class={label}>{p.authorTitle}</p>
     <div class="flex items-center gap-4">
-      <AuthorAvatar author={data.author} size={40} class="bg-violet-tint" />
+      <AuthorAvatar author={{ ...data.author, name: (bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.author.name") : data.author.name), role: (bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.author.role") : data.author.role), bio: (bcmsEntryOf_blog(post) ? (bcmsGet(bcmsEntryOf_blog(post)!, "content.author.bio") as string | undefined) : data.author.bio), avatar: (bcmsEntryOf_blog(post) ? bcmsImageAsset(bcmsEntryOf_blog(post)!, "content.author.avatar", data.author.avatar) : data.author.avatar) }} size={40} class="bg-violet-tint" />
       <div class="flex flex-col gap-0.5">
-        <p class="text-base leading-[21px] font-medium text-ink-2">{data.author.name}</p>
+        <p class="text-base leading-[21px] font-medium text-ink-2">{(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.author.name") : data.author.name)}</p>
         <p class="text-sm leading-[18px] text-body">
-          <time datetime={data.date}>{formatDate(data.date)}</time> · {data.readingTime}
+          <time datetime={(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.date") : data.date)}>{formatDate((bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.date") : data.date))}</time> · {(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.readingTime") : data.readingTime)}
         </p>
       </div>
     </div>

@@ -1,6 +1,16 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_features = bcmsBlueprint.section("features");
+const bcmsRowValues = (value: any, paths: string[][], kind: "text" | "cell" | "list"): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (!o || !Array.isArray(o[k])) continue; o[k] = o[k].map((row: any) => kind === "list" ? (Array.isArray(row?.items) ? row.items : []) : kind === "text" ? (typeof row?.text === "string" ? row.text : "") : typeof row?.text === "string" && row.text.trim() !== "" ? row.text : row?.on === true); } };
+const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
+const bcmsKeepImages = (value: any, source: any, paths: string[][], modes: string[] = []): void => { const stem = (src: unknown) => { const file = String(src ?? "").split(/[?#]/)[0]!.split("/").pop() ?? ""; const dot = file.indexOf("."); return dot < 0 ? file : file.slice(0, dot); }; const at = (o: any, keys: string[]): unknown[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const keep = (o: any, s: any, keys: string[], own: unknown[], mode: string): void => { if (o == null) return; const [k, ...rest] = keys; if (k === "*") { if (Array.isArray(o)) o.forEach((x, i) => keep(x, Array.isArray(s) ? s[i] : undefined, rest, own, mode)); return; } if (rest.length) return keep(o[k!], s?.[k!], rest, own, mode); const v = o[k!]; if (!v || typeof v !== "object" || typeof v.src !== "string") return; const st = stem(v.src); const hit = own.find((x) => st !== "" && String(typeof x === "string" ? x : (x as any)?.src ?? "").includes("/" + st + ".")); if (hit !== undefined) o[k!] = hit; else if (mode === "draw") v.own = s?.[k!]; else if (mode === "own" && s?.[k!] !== undefined) o[k!] = s[k!]; else if (own.length && own.every((x) => typeof x === "string")) o[k!] = v.src; }; paths.forEach((p, i) => keep(value, source, p, at(source, p), modes[i] ?? "url")); };
+const features = bcmsData(bcms_features, "content.features");
+bcmsKeepImages(features, bcmsSource_features, [["art","records","person","avatar"],["art","handoff","person","avatar"],["art","calls","rows","*","avatar"],["art","rules","person","avatar"]]);
+bcmsKeepIcons(features, [[["heading","eyebrow","icon"],{"69afbfab9e6a7b831d8184581342b2265131d559":"M8.875 8.875h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Zm-6.15 6.15h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Z"}]]);
+bcmsRowValues(features, [["art","rules","slots"]], "text");
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { features } from "@/config/pages/platform";
+import { features as bcmsSource_features } from "@/config/pages/platform";
 import FeatureArt from "./FeatureArt.astro";
 
 /**
@@ -9,7 +19,7 @@ import FeatureArt from "./FeatureArt.astro";
  */
 ---
 
-<section class="bg-surface px-2 pt-20 pb-20 lg:pt-[120px] lg:pb-[130px]">
+<section data-bcms-block="features" class="bg-surface px-2 pt-20 pb-20 lg:pt-[120px] lg:pb-[130px]">
   <div class="mx-auto max-w-[1424px]">
     <div data-fx-auto class="px-2">
       <SectionHeading

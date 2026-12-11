@@ -1,4 +1,26 @@
 ---
+import { bcmsEntries as bcmsLoadEntries, image as bcmsImage, bcmsImageProps } from "@bettercms-ai/astro/blueprint";
+const bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {
+  const raw = e.slug ?? e.id ?? String(e.file ?? "").replace(/\/index\.[^/.]+$/, "").replace(/^.*\//, "").replace(/\.[^/.]+$/, "");
+  const path = raw.replace(/\/index$/i, "");
+  const base = path.replace(/^.*\//, "");
+  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const undated = (s: string) => s.replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];
+};
+const bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, "blog", { limit: 500 });
+const bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));
+for (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {
+  for (const e of (await bcmsLoadEntries(Astro, "blog", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);
+}
+const bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {
+  for (const slug of bcmsSlugsOf(e)) {
+    const reader = bcmsEntries_blog.get(slug);
+    if (reader) return reader;
+  }
+  return undefined;
+};
+const bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;
 import { Image } from "astro:assets";
 import Container from "@/components/ui/Container.astro";
 import type { Post } from "@/lib/content";
@@ -14,8 +36,8 @@ const { data } = Astro.props.post;
   <Container>
     <div class="aspect-[358/220] overflow-hidden rounded-[20px] bg-canvas-2 sm:aspect-[1248/680] lg:rounded-[28px]">
       <Image
-        src={data.image}
-        alt={data.imageAlt}
+        {...(bcmsEntryOf_blog(Astro.props.post) ? bcmsImageProps(bcmsEntryOf_blog(Astro.props.post)!, "content.image", data.image) : { src: data.image })}
+        alt={(bcmsEntryOf_blog(Astro.props.post) ? (bcmsImage(bcmsEntryOf_blog(Astro.props.post)!, "content.image")?.altOverride ?? bcmsImage(bcmsEntryOf_blog(Astro.props.post)!, "content.image")?.alt ?? data.imageAlt) : data.imageAlt)}
         widths={[640, 960, 1280]}
         sizes="(min-width: 1344px) 1248px, calc(100vw - 32px)"
         class="size-full object-cover"

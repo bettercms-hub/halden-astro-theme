@@ -1,6 +1,34 @@
 ---
+import { get as bcmsGet, bcmsEntries as bcmsLoadEntries } from "@bettercms-ai/astro/blueprint";
+const bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {
+  const raw = e.slug ?? e.id ?? String(e.file ?? "").replace(/\/index\.[^/.]+$/, "").replace(/^.*\//, "").replace(/\.[^/.]+$/, "");
+  const path = raw.replace(/\/index$/i, "");
+  const base = path.replace(/^.*\//, "");
+  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const undated = (s: string) => s.replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];
+};
+const bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, "blog", { limit: 500 });
+const bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));
+for (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {
+  for (const e of (await bcmsLoadEntries(Astro, "blog", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);
+}
+const bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {
+  for (const slug of bcmsSlugsOf(e)) {
+    const reader = bcmsEntries_blog.get(slug);
+    if (reader) return reader;
+  }
+  return undefined;
+};
+const bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_blogPosts = bcmsBlueprint.section("blogPosts");
+const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
+const blogPage = bcmsData(bcms_blogPosts, "content.blogPage") ?? {};
+bcmsKeepSource(blogPage, bcmsSource_blogPage, [["seo"],["hero"],["pageSize"]]);
 import Container from "@/components/ui/Container.astro";
-import { blogPage } from "@/config/pages/blog";
+import { blogPage as bcmsSource_blogPage } from "@/config/pages/blog";
 import { buttonClasses } from "@/lib/button";
 import type { Post } from "@/lib/content";
 import PostCard from "./PostCard.astro";
@@ -15,7 +43,7 @@ const b = blogPage;
 const [all, ...categories] = b.categories;
 ---
 
-<section class="bg-canvas pt-12 pb-20 lg:pt-16 lg:pb-[120px]" data-blog-posts data-page-size={b.pageSize}>
+<section data-bcms-block="blogPosts" class="bg-canvas pt-12 pb-20 lg:pt-16 lg:pb-[120px]" data-blog-posts data-page-size={b.pageSize}>
   <Container class="flex flex-col gap-12">
     <div class="flex flex-col gap-8">
       <div class="flex flex-wrap gap-2" role="group" aria-label={b.filterLabel}>
@@ -37,8 +65,8 @@ const [all, ...categories] = b.categories;
 
     <ul class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-14" data-posts-grid>
       {
-        posts.map((post) => (
-          <li data-category={post.data.category} data-featured={post.data.featured ? "" : undefined} hidden={post.data.featured}>
+        posts.filter(bcmsHas_blog).map((post) => (
+          <li data-category={(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.category") : post.data.category)} data-featured={(bcmsEntryOf_blog(post) ? (bcmsGet(bcmsEntryOf_blog(post)!, "content.featured") as boolean) : post.data.featured) ? "" : undefined} hidden={(bcmsEntryOf_blog(post) ? (bcmsGet(bcmsEntryOf_blog(post)!, "content.featured") as boolean) : post.data.featured)}>
             <PostCard post={post} splitTitle />
           </li>
         ))

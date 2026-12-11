@@ -677,6 +677,122 @@
             "file": "src/config/site.ts",
             "path": "siteConfig"
           }
+        },
+        {
+          "name": "label",
+          "title": "Menu name",
+          "type": "string",
+          "decision": {
+            "by": "measured",
+            "rule": "copy-length",
+            "fingerprint": "9344c1cb",
+            "titleBy": "agent"
+          },
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "attr:aria"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 4,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "Main"
+              ]
+            },
+            "usedBy": 1
+          }
+        },
+        {
+          "name": "links",
+          "title": "Page links",
+          "type": "group",
+          "fields": [
+            {
+              "name": "href",
+              "title": "Link",
+              "type": "url",
+              "decision": {
+                "by": "measured",
+                "rule": "landing",
+                "fingerprint": "f0023721",
+                "titleBy": "measured"
+              },
+              "evidence": {
+                "declared": {
+                  "kind": "unknown"
+                },
+                "lands": [
+                  "attr:href"
+                ],
+                "source": "literal",
+                "value": {
+                  "kinds": [
+                    "string"
+                  ],
+                  "instances": 1,
+                  "maxLen": 1,
+                  "sentence": false,
+                  "multiline": false,
+                  "markup": false,
+                  "pattern": "url",
+                  "distinct": [
+                    "/"
+                  ]
+                },
+                "usedBy": 11
+              }
+            },
+            {
+              "name": "label",
+              "title": "Link text",
+              "type": "string",
+              "decision": {
+                "by": "measured",
+                "rule": "copy-length",
+                "fingerprint": "7473ee9e",
+                "titleBy": "agent"
+              },
+              "evidence": {
+                "declared": {
+                  "kind": "unknown"
+                },
+                "lands": [
+                  "text:label"
+                ],
+                "source": "literal",
+                "value": {
+                  "kinds": [
+                    "string"
+                  ],
+                  "instances": 1,
+                  "maxLen": 4,
+                  "sentence": false,
+                  "multiline": false,
+                  "markup": false,
+                  "distinct": [
+                    "Home"
+                  ]
+                },
+                "usedBy": 11
+              }
+            }
+          ],
+          "decision": {
+            "by": "measured",
+            "rule": "row-shape",
+            "fingerprint": "",
+            "titleBy": "agent"
+          }
         }
       ],
       "layouts": [],
@@ -1269,6 +1385,40 @@
           "origin": {
             "file": "src/config/site.ts",
             "path": "siteConfig"
+          }
+        },
+        {
+          "name": "label",
+          "title": "Footer name",
+          "type": "string",
+          "decision": {
+            "by": "measured",
+            "rule": "copy-length",
+            "fingerprint": "9344c1cb",
+            "titleBy": "agent"
+          },
+          "evidence": {
+            "declared": {
+              "kind": "unknown"
+            },
+            "lands": [
+              "attr:aria"
+            ],
+            "source": "literal",
+            "value": {
+              "kinds": [
+                "string"
+              ],
+              "instances": 1,
+              "maxLen": 6,
+              "sentence": false,
+              "multiline": false,
+              "markup": false,
+              "distinct": [
+                "Footer"
+              ]
+            },
+            "usedBy": 1
           }
         }
       ],
@@ -2435,166 +2585,6 @@
           "origin": {
             "file": "src/config/pages/home.ts",
             "path": "hero"
-          }
-        },
-        {
-          "name": "playIcon",
-          "title": "Play button",
-          "type": "group",
-          "fields": [
-            {
-              "name": "circle",
-              "title": "Play ring",
-              "type": "icon",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "397c35f5",
-                "titleBy": "agent"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "unknown"
-                },
-                "lands": [
-                  "svg-geometry"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 59,
-                  "sentence": false,
-                  "multiline": false,
-                  "markup": false
-                },
-                "usedBy": 7
-              },
-              "origin": {
-                "file": "src/config/pages/shared.ts",
-                "path": "playIcon.circle"
-              },
-              "slot": {
-                "form": "geometry",
-                "wrapper": {
-                  "attrs": {
-                    "fill": "none",
-                    "aria-hidden": "true"
-                  },
-                  "viewBox": "0 0 18 18"
-                },
-                "owned": [
-                  {
-                    "tag": "path",
-                    "attrs": {
-                      "stroke": "currentColor",
-                      "stroke-width": "1.25"
-                    }
-                  }
-                ],
-                "ink": {
-                  "kind": "current",
-                  "colourField": "circleColor"
-                },
-                "strokeStyle": {
-                  "width": "1.25"
-                }
-              }
-            },
-            {
-              "name": "circleColor",
-              "title": "Ring colour",
-              "type": "color",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "",
-                "titleBy": "agent"
-              }
-            },
-            {
-              "name": "triangle",
-              "title": "Play arrow",
-              "type": "icon",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "b7286d24",
-                "titleBy": "agent"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "unknown"
-                },
-                "lands": [
-                  "svg-geometry"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 38,
-                  "sentence": false,
-                  "multiline": false,
-                  "markup": false,
-                  "distinct": [
-                    "M12.224 9 7.364 11.806V6.194L12.224 9Z"
-                  ]
-                },
-                "usedBy": 7
-              },
-              "origin": {
-                "file": "src/config/pages/shared.ts",
-                "path": "playIcon.triangle"
-              },
-              "slot": {
-                "form": "geometry",
-                "wrapper": {
-                  "attrs": {
-                    "fill": "none",
-                    "aria-hidden": "true"
-                  },
-                  "viewBox": "0 0 18 18"
-                },
-                "owned": [
-                  {
-                    "tag": "path",
-                    "attrs": {
-                      "fill": "currentColor"
-                    }
-                  }
-                ],
-                "ink": {
-                  "kind": "current",
-                  "colourField": "triangleColor"
-                }
-              }
-            },
-            {
-              "name": "triangleColor",
-              "title": "Arrow colour",
-              "type": "color",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "",
-                "titleBy": "agent"
-              }
-            }
-          ],
-          "decision": {
-            "by": "measured",
-            "rule": "row-shape",
-            "fingerprint": "",
-            "titleBy": "agent"
-          },
-          "origin": {
-            "file": "src/config/pages/shared.ts",
-            "path": "playIcon"
           }
         }
       ],
@@ -5011,25 +5001,57 @@
                             "string"
                           ],
                           "instances": 1,
-                          "maxLen": 43,
+                          "maxLen": 23,
                           "sentence": false,
                           "multiline": false,
-                          "markup": false
+                          "markup": false,
+                          "distinct": [
+                            "Conversations right now"
+                          ]
                         },
                         "usedBy": 1
                       },
-                      "markers": {
-                        "accent": {
-                          "tag": "span"
-                        }
+                      "origin": {
+                        "file": "src/config/pages/home.ts",
+                        "path": "jobs.answer.header.title"
+                      }
+                    },
+                    {
+                      "name": "meta",
+                      "title": "Activity note",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 20,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "3 active · 0 on hold"
+                          ]
+                        },
+                        "usedBy": 1
                       },
                       "origin": {
                         "file": "src/config/pages/home.ts",
-                        "path": "jobs.answer.header.title",
-                        "parts": [
-                          "title",
-                          "meta"
-                        ]
+                        "path": "jobs.answer.header.meta"
                       }
                     }
                   ],
@@ -7173,25 +7195,57 @@
                                 "string"
                               ],
                               "instances": 1,
-                              "maxLen": 21,
+                              "maxLen": 9,
                               "sentence": false,
                               "multiline": false,
-                              "markup": false
+                              "markup": false,
+                              "distinct": [
+                                "Dr. Patel"
+                              ]
                             },
                             "usedBy": 1
                           },
-                          "markers": {
-                            "accent": {
-                              "tag": "span"
-                            }
+                          "origin": {
+                            "file": "src/config/pages/home.ts",
+                            "path": "platform.cards.records.doctor.name"
+                          }
+                        },
+                        {
+                          "name": "time",
+                          "title": "Visit time",
+                          "type": "string",
+                          "decision": {
+                            "by": "measured",
+                            "rule": "copy-length",
+                            "fingerprint": "d6c00e18",
+                            "titleBy": "agent"
+                          },
+                          "evidence": {
+                            "declared": {
+                              "kind": "unknown"
+                            },
+                            "lands": [
+                              "text:block"
+                            ],
+                            "source": "data",
+                            "value": {
+                              "kinds": [
+                                "string"
+                              ],
+                              "instances": 1,
+                              "maxLen": 12,
+                              "sentence": false,
+                              "multiline": false,
+                              "markup": false,
+                              "distinct": [
+                                "Tue 10:40 AM"
+                              ]
+                            },
+                            "usedBy": 1
                           },
                           "origin": {
                             "file": "src/config/pages/home.ts",
-                            "path": "platform.cards.records.doctor.name",
-                            "parts": [
-                              "name",
-                              "time"
-                            ]
+                            "path": "platform.cards.records.doctor.time"
                           }
                         }
                       ],
@@ -7605,25 +7659,57 @@
                                 "string"
                               ],
                               "instances": 1,
-                              "maxLen": 33,
+                              "maxLen": 17,
                               "sentence": false,
                               "multiline": false,
-                              "markup": false
+                              "markup": false,
+                              "distinct": [
+                                "Jess · Front desk"
+                              ]
                             },
                             "usedBy": 1
                           },
-                          "markers": {
-                            "accent": {
-                              "tag": "span"
-                            }
+                          "origin": {
+                            "file": "src/config/pages/home.ts",
+                            "path": "platform.cards.handoff.person.name"
+                          }
+                        },
+                        {
+                          "name": "topic",
+                          "title": "Call topic",
+                          "type": "string",
+                          "decision": {
+                            "by": "measured",
+                            "rule": "copy-length",
+                            "fingerprint": "d6c00e18",
+                            "titleBy": "agent"
+                          },
+                          "evidence": {
+                            "declared": {
+                              "kind": "unknown"
+                            },
+                            "lands": [
+                              "text:block"
+                            ],
+                            "source": "data",
+                            "value": {
+                              "kinds": [
+                                "string"
+                              ],
+                              "instances": 1,
+                              "maxLen": 16,
+                              "sentence": false,
+                              "multiline": false,
+                              "markup": false,
+                              "distinct": [
+                                "Billing question"
+                              ]
+                            },
+                            "usedBy": 1
                           },
                           "origin": {
                             "file": "src/config/pages/home.ts",
-                            "path": "platform.cards.handoff.person.name",
-                            "parts": [
-                              "name",
-                              "topic"
-                            ]
+                            "path": "platform.cards.handoff.person.topic"
                           }
                         }
                       ],
@@ -8241,25 +8327,57 @@
                                 "string"
                               ],
                               "instances": 1,
-                              "maxLen": 18,
+                              "maxLen": 7,
                               "sentence": false,
                               "multiline": false,
-                              "markup": false
+                              "markup": false,
+                              "distinct": [
+                                "Dr. Kim"
+                              ]
                             },
                             "usedBy": 1
                           },
-                          "markers": {
-                            "accent": {
-                              "tag": "span"
-                            }
+                          "origin": {
+                            "file": "src/config/pages/home.ts",
+                            "path": "platform.cards.rules.doctor.name"
+                          }
+                        },
+                        {
+                          "name": "time",
+                          "title": "Visit time",
+                          "type": "string",
+                          "decision": {
+                            "by": "measured",
+                            "rule": "copy-length",
+                            "fingerprint": "d6c00e18",
+                            "titleBy": "agent"
+                          },
+                          "evidence": {
+                            "declared": {
+                              "kind": "unknown"
+                            },
+                            "lands": [
+                              "text:block"
+                            ],
+                            "source": "data",
+                            "value": {
+                              "kinds": [
+                                "string"
+                              ],
+                              "instances": 1,
+                              "maxLen": 11,
+                              "sentence": false,
+                              "multiline": false,
+                              "markup": false,
+                              "distinct": [
+                                "Fri 8:50 AM"
+                              ]
+                            },
+                            "usedBy": 1
                           },
                           "origin": {
                             "file": "src/config/pages/home.ts",
-                            "path": "platform.cards.rules.doctor.name",
-                            "parts": [
-                              "name",
-                              "time"
-                            ]
+                            "path": "platform.cards.rules.doctor.time"
                           }
                         }
                       ],
@@ -8468,25 +8586,57 @@
                                 "string"
                               ],
                               "instances": 1,
-                              "maxLen": 23,
+                              "maxLen": 10,
                               "sentence": false,
                               "multiline": false,
-                              "markup": false
+                              "markup": false,
+                              "distinct": [
+                                "Nurse line"
+                              ]
                             },
                             "usedBy": 1
                           },
-                          "markers": {
-                            "accent": {
-                              "tag": "span"
-                            }
+                          "origin": {
+                            "file": "src/config/pages/home.ts",
+                            "path": "platform.cards.safety.line.name"
+                          }
+                        },
+                        {
+                          "name": "status",
+                          "title": "Line state",
+                          "type": "string",
+                          "decision": {
+                            "by": "measured",
+                            "rule": "copy-length",
+                            "fingerprint": "d6c00e18",
+                            "titleBy": "agent"
+                          },
+                          "evidence": {
+                            "declared": {
+                              "kind": "unknown"
+                            },
+                            "lands": [
+                              "text:block"
+                            ],
+                            "source": "data",
+                            "value": {
+                              "kinds": [
+                                "string"
+                              ],
+                              "instances": 1,
+                              "maxLen": 13,
+                              "sentence": false,
+                              "multiline": false,
+                              "markup": false,
+                              "distinct": [
+                                "Connected now"
+                              ]
+                            },
+                            "usedBy": 1
                           },
                           "origin": {
                             "file": "src/config/pages/home.ts",
-                            "path": "platform.cards.safety.line.name",
-                            "parts": [
-                              "name",
-                              "status"
-                            ]
+                            "path": "platform.cards.safety.line.status"
                           }
                         }
                       ],
@@ -9689,38 +9839,6 @@
             "file": "src/config/pages/home.ts",
             "path": "security"
           }
-        },
-        {
-          "name": "secFan",
-          "title": "Fan style",
-          "type": "string",
-          "decision": {
-            "by": "measured",
-            "rule": "copy-length",
-            "fingerprint": "045298cb",
-            "titleBy": "agent"
-          },
-          "evidence": {
-            "declared": {
-              "kind": "unknown"
-            },
-            "lands": [],
-            "source": "literal",
-            "value": {
-              "kinds": [
-                "string"
-              ],
-              "instances": 1,
-              "maxLen": 2,
-              "sentence": false,
-              "multiline": false,
-              "markup": false,
-              "distinct": [
-                ")}"
-              ]
-            },
-            "usedBy": 1
-          }
         }
       ],
       "layouts": [],
@@ -9960,7 +10078,7 @@
                   "decision": {
                     "by": "measured",
                     "rule": "copy-length",
-                    "fingerprint": "13268d53",
+                    "fingerprint": "0719c472",
                     "titleBy": "agent"
                   },
                   "evidence": {
@@ -9968,7 +10086,6 @@
                       "kind": "unknown"
                     },
                     "lands": [
-                      "condition",
                       "text:heading"
                     ],
                     "source": "data",
@@ -9977,18 +10094,18 @@
                         "string"
                       ],
                       "instances": 4,
-                      "maxLen": 26,
+                      "maxLen": 17,
                       "sentence": false,
                       "multiline": true,
-                      "markup": false
+                      "markup": false,
+                      "distinct": [
+                        "Frequently asked\n",
+                        "Platform\n",
+                        "Pricing\nquestions",
+                        "Security\n"
+                      ]
                     },
                     "usedBy": 4
-                  },
-                  "markers": {
-                    "accent": {
-                      "tag": "span"
-                    },
-                    "break": true
                   }
                 },
                 {
@@ -10019,6 +10136,41 @@
                       "sentence": true,
                       "multiline": false,
                       "markup": false
+                    },
+                    "usedBy": 4
+                  }
+                },
+                {
+                  "name": "titleMuted",
+                  "title": "Muted part",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "5bd05b28",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "condition",
+                      "text:heading"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 3,
+                      "maxLen": 9,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "questions"
+                      ]
                     },
                     "usedBy": 4
                   }
@@ -10243,40 +10395,6 @@
               "sentence": false,
               "multiline": false,
               "markup": false
-            },
-            "usedBy": 4
-          }
-        },
-        {
-          "name": "class",
-          "title": "Backdrop style",
-          "type": "string",
-          "decision": {
-            "by": "measured",
-            "rule": "copy-length",
-            "fingerprint": "459218de",
-            "titleBy": "agent"
-          },
-          "evidence": {
-            "declared": {
-              "kind": "string"
-            },
-            "lands": [
-              "class"
-            ],
-            "source": "literal",
-            "value": {
-              "kinds": [
-                "string"
-              ],
-              "instances": 1,
-              "maxLen": 9,
-              "sentence": false,
-              "multiline": false,
-              "markup": false,
-              "distinct": [
-                "bg-canvas"
-              ]
             },
             "usedBy": 4
           }
@@ -10833,166 +10951,6 @@
           "origin": {
             "file": "src/config/pages/shared.ts",
             "path": "ctaBand"
-          }
-        },
-        {
-          "name": "playIcon",
-          "title": "Play button",
-          "type": "group",
-          "fields": [
-            {
-              "name": "circle",
-              "title": "Play ring",
-              "type": "icon",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "397c35f5",
-                "titleBy": "agent"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "unknown"
-                },
-                "lands": [
-                  "svg-geometry"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 59,
-                  "sentence": false,
-                  "multiline": false,
-                  "markup": false
-                },
-                "usedBy": 7
-              },
-              "origin": {
-                "file": "src/config/pages/shared.ts",
-                "path": "playIcon.circle"
-              },
-              "slot": {
-                "form": "geometry",
-                "wrapper": {
-                  "attrs": {
-                    "fill": "none",
-                    "aria-hidden": "true"
-                  },
-                  "viewBox": "0 0 18 18"
-                },
-                "owned": [
-                  {
-                    "tag": "path",
-                    "attrs": {
-                      "stroke": "currentColor",
-                      "stroke-width": "1.25"
-                    }
-                  }
-                ],
-                "ink": {
-                  "kind": "current",
-                  "colourField": "circleColor"
-                },
-                "strokeStyle": {
-                  "width": "1.25"
-                }
-              }
-            },
-            {
-              "name": "circleColor",
-              "title": "Ring colour",
-              "type": "color",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "",
-                "titleBy": "agent"
-              }
-            },
-            {
-              "name": "triangle",
-              "title": "Play arrow",
-              "type": "icon",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "b7286d24",
-                "titleBy": "agent"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "unknown"
-                },
-                "lands": [
-                  "svg-geometry"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 38,
-                  "sentence": false,
-                  "multiline": false,
-                  "markup": false,
-                  "distinct": [
-                    "M12.224 9 7.364 11.806V6.194L12.224 9Z"
-                  ]
-                },
-                "usedBy": 7
-              },
-              "origin": {
-                "file": "src/config/pages/shared.ts",
-                "path": "playIcon.triangle"
-              },
-              "slot": {
-                "form": "geometry",
-                "wrapper": {
-                  "attrs": {
-                    "fill": "none",
-                    "aria-hidden": "true"
-                  },
-                  "viewBox": "0 0 18 18"
-                },
-                "owned": [
-                  {
-                    "tag": "path",
-                    "attrs": {
-                      "fill": "currentColor"
-                    }
-                  }
-                ],
-                "ink": {
-                  "kind": "current",
-                  "colourField": "triangleColor"
-                }
-              }
-            },
-            {
-              "name": "triangleColor",
-              "title": "Arrow colour",
-              "type": "color",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "",
-                "titleBy": "agent"
-              }
-            }
-          ],
-          "decision": {
-            "by": "measured",
-            "rule": "row-shape",
-            "fingerprint": "",
-            "titleBy": "agent"
-          },
-          "origin": {
-            "file": "src/config/pages/shared.ts",
-            "path": "playIcon"
           }
         }
       ],
@@ -11650,166 +11608,6 @@
           "origin": {
             "file": "src/config/pages/about.ts",
             "path": "hero"
-          }
-        },
-        {
-          "name": "playIcon",
-          "title": "Play button",
-          "type": "group",
-          "fields": [
-            {
-              "name": "circle",
-              "title": "Play ring",
-              "type": "icon",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "397c35f5",
-                "titleBy": "agent"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "unknown"
-                },
-                "lands": [
-                  "svg-geometry"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 59,
-                  "sentence": false,
-                  "multiline": false,
-                  "markup": false
-                },
-                "usedBy": 7
-              },
-              "origin": {
-                "file": "src/config/pages/shared.ts",
-                "path": "playIcon.circle"
-              },
-              "slot": {
-                "form": "geometry",
-                "wrapper": {
-                  "attrs": {
-                    "fill": "none",
-                    "aria-hidden": "true"
-                  },
-                  "viewBox": "0 0 18 18"
-                },
-                "owned": [
-                  {
-                    "tag": "path",
-                    "attrs": {
-                      "stroke": "currentColor",
-                      "stroke-width": "1.25"
-                    }
-                  }
-                ],
-                "ink": {
-                  "kind": "current",
-                  "colourField": "circleColor"
-                },
-                "strokeStyle": {
-                  "width": "1.25"
-                }
-              }
-            },
-            {
-              "name": "circleColor",
-              "title": "Ring colour",
-              "type": "color",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "",
-                "titleBy": "agent"
-              }
-            },
-            {
-              "name": "triangle",
-              "title": "Play arrow",
-              "type": "icon",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "b7286d24",
-                "titleBy": "agent"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "unknown"
-                },
-                "lands": [
-                  "svg-geometry"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 38,
-                  "sentence": false,
-                  "multiline": false,
-                  "markup": false,
-                  "distinct": [
-                    "M12.224 9 7.364 11.806V6.194L12.224 9Z"
-                  ]
-                },
-                "usedBy": 7
-              },
-              "origin": {
-                "file": "src/config/pages/shared.ts",
-                "path": "playIcon.triangle"
-              },
-              "slot": {
-                "form": "geometry",
-                "wrapper": {
-                  "attrs": {
-                    "fill": "none",
-                    "aria-hidden": "true"
-                  },
-                  "viewBox": "0 0 18 18"
-                },
-                "owned": [
-                  {
-                    "tag": "path",
-                    "attrs": {
-                      "fill": "currentColor"
-                    }
-                  }
-                ],
-                "ink": {
-                  "kind": "current",
-                  "colourField": "triangleColor"
-                }
-              }
-            },
-            {
-              "name": "triangleColor",
-              "title": "Arrow colour",
-              "type": "color",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "",
-                "titleBy": "agent"
-              }
-            }
-          ],
-          "decision": {
-            "by": "measured",
-            "rule": "row-shape",
-            "fingerprint": "",
-            "titleBy": "agent"
-          },
-          "origin": {
-            "file": "src/config/pages/shared.ts",
-            "path": "playIcon"
           }
         }
       ],
@@ -14478,48 +14276,6 @@
       "design": "none",
       "content": [
         {
-          "name": "posts",
-          "title": "Post list",
-          "type": "array",
-          "fields": [
-            {
-              "name": "text",
-              "title": "Body text",
-              "type": "text",
-              "decision": {
-                "by": "measured",
-                "rule": "declared",
-                "fingerprint": "",
-                "titleBy": "agent"
-              }
-            }
-          ],
-          "decision": {
-            "by": "measured",
-            "rule": "declared",
-            "fingerprint": "c5c4c127",
-            "titleBy": "agent"
-          },
-          "evidence": {
-            "declared": {
-              "kind": "array"
-            },
-            "lands": [
-              "map"
-            ],
-            "source": "computed",
-            "value": {
-              "kinds": [],
-              "instances": 0,
-              "maxLen": 0,
-              "sentence": false,
-              "multiline": false,
-              "markup": false
-            },
-            "usedBy": 1
-          }
-        },
-        {
           "name": "blogPage",
           "title": "Blog copy",
           "type": "group",
@@ -14639,8 +14395,8 @@
       "content": [
         {
           "name": "posts",
-          "title": "Post list",
           "type": "array",
+          "title": "Post list",
           "fields": [
             {
               "name": "data",
@@ -14653,46 +14409,46 @@
                 "fingerprint": "c461e221"
               },
               "evidence": {
-                "declared": {
-                  "kind": "unknown"
-                },
                 "lands": [],
-                "source": "collection",
                 "value": {
                   "kinds": [],
-                  "instances": 0,
+                  "markup": false,
                   "maxLen": 0,
                   "sentence": false,
-                  "multiline": false,
-                  "markup": false
+                  "instances": 0,
+                  "multiline": false
                 },
-                "usedBy": 1
+                "source": "collection",
+                "usedBy": 1,
+                "declared": {
+                  "kind": "unknown"
+                }
               }
             }
           ],
           "decision": {
             "by": "measured",
             "rule": "declared",
-            "fingerprint": "b92497ca",
-            "titleBy": "agent"
+            "titleBy": "agent",
+            "fingerprint": "b92497ca"
           },
           "evidence": {
-            "declared": {
-              "kind": "array"
-            },
             "lands": [
               "map"
             ],
-            "source": "collection",
             "value": {
               "kinds": [],
-              "instances": 0,
+              "markup": false,
               "maxLen": 0,
               "sentence": false,
-              "multiline": false,
-              "markup": false
+              "instances": 0,
+              "multiline": false
             },
-            "usedBy": 1
+            "source": "collection",
+            "usedBy": 1,
+            "declared": {
+              "kind": "array"
+            }
           }
         },
         {
@@ -14952,7 +14708,7 @@
                   "decision": {
                     "by": "measured",
                     "rule": "copy-length",
-                    "fingerprint": "b9145548",
+                    "fingerprint": "7de19e8c",
                     "titleBy": "agent"
                   },
                   "evidence": {
@@ -14960,7 +14716,7 @@
                       "kind": "unknown"
                     },
                     "lands": [
-                      "style"
+                      "attr:other"
                     ],
                     "source": "data",
                     "value": {
@@ -14987,7 +14743,7 @@
                   "decision": {
                     "by": "measured",
                     "rule": "copy-length",
-                    "fingerprint": "bae267f1",
+                    "fingerprint": "04565a85",
                     "titleBy": "agent"
                   },
                   "evidence": {
@@ -14995,7 +14751,7 @@
                       "kind": "unknown"
                     },
                     "lands": [
-                      "style"
+                      "attr:other"
                     ],
                     "source": "data",
                     "value": {
@@ -15501,524 +15257,6 @@
             },
             "usedBy": 1
           }
-        },
-        {
-          "name": "postPage",
-          "title": "Post labels",
-          "type": "group",
-          "fields": [
-            {
-              "name": "related",
-              "title": "Related posts",
-              "type": "group",
-              "fields": [
-                {
-                  "name": "maxPages",
-                  "title": "Page limit",
-                  "type": "number",
-                  "decision": {
-                    "by": "measured",
-                    "rule": "declared",
-                    "fingerprint": "f5d1f568",
-                    "titleBy": "agent"
-                  },
-                  "evidence": {
-                    "declared": {
-                      "kind": "number"
-                    },
-                    "lands": [
-                      "computed"
-                    ],
-                    "source": "data",
-                    "value": {
-                      "kinds": [
-                        "number"
-                      ],
-                      "instances": 1,
-                      "maxLen": 0,
-                      "sentence": false,
-                      "multiline": false,
-                      "markup": false
-                    },
-                    "usedBy": 1
-                  },
-                  "origin": {
-                    "file": "src/config/pages/blog.ts",
-                    "path": "postPage.related.maxPages"
-                  }
-                },
-                {
-                  "name": "count",
-                  "title": "Posts shown",
-                  "type": "number",
-                  "decision": {
-                    "by": "measured",
-                    "rule": "declared",
-                    "fingerprint": "f5d1f568",
-                    "titleBy": "agent"
-                  },
-                  "evidence": {
-                    "declared": {
-                      "kind": "number"
-                    },
-                    "lands": [
-                      "computed"
-                    ],
-                    "source": "data",
-                    "value": {
-                      "kinds": [
-                        "number"
-                      ],
-                      "instances": 1,
-                      "maxLen": 0,
-                      "sentence": false,
-                      "multiline": false,
-                      "markup": false
-                    },
-                    "usedBy": 1
-                  },
-                  "origin": {
-                    "file": "src/config/pages/blog.ts",
-                    "path": "postPage.related.count"
-                  }
-                },
-                {
-                  "name": "eyebrow",
-                  "title": "Kicker",
-                  "type": "group",
-                  "fields": [
-                    {
-                      "name": "label",
-                      "title": "Kicker text",
-                      "type": "string",
-                      "decision": {
-                        "by": "measured",
-                        "rule": "copy-length",
-                        "fingerprint": "30499c8f",
-                        "titleBy": "agent"
-                      },
-                      "evidence": {
-                        "declared": {
-                          "kind": "string"
-                        },
-                        "lands": [
-                          "text:block"
-                        ],
-                        "source": "data",
-                        "value": {
-                          "kinds": [
-                            "string"
-                          ],
-                          "instances": 1,
-                          "maxLen": 12,
-                          "sentence": false,
-                          "multiline": false,
-                          "markup": false,
-                          "distinct": [
-                            "News & press"
-                          ]
-                        },
-                        "usedBy": 1
-                      },
-                      "origin": {
-                        "file": "src/config/pages/blog.ts",
-                        "path": "postPage.related.eyebrow.label"
-                      }
-                    },
-                    {
-                      "name": "icon",
-                      "title": "Symbol",
-                      "type": "icon",
-                      "decision": {
-                        "by": "measured",
-                        "rule": "landing",
-                        "fingerprint": "e8ce4701",
-                        "titleBy": "agent"
-                      },
-                      "evidence": {
-                        "declared": {
-                          "kind": "string"
-                        },
-                        "lands": [
-                          "condition",
-                          "svg-geometry"
-                        ],
-                        "source": "data",
-                        "value": {
-                          "kinds": [
-                            "string"
-                          ],
-                          "instances": 1,
-                          "maxLen": 113,
-                          "sentence": false,
-                          "multiline": false,
-                          "markup": false
-                        },
-                        "usedBy": 1
-                      },
-                      "origin": {
-                        "file": "src/config/pages/blog.ts",
-                        "path": "postPage.related.eyebrow.icon"
-                      },
-                      "slot": {
-                        "form": "geometry",
-                        "wrapper": {
-                          "attrs": {
-                            "class": "size-7 shrink-0",
-                            "fill": "none",
-                            "aria-hidden": "true"
-                          },
-                          "viewBox": "0 0 28 28"
-                        },
-                        "owned": [
-                          {
-                            "tag": "path",
-                            "attrs": {
-                              "stroke": "#0c1a2f",
-                              "stroke-width": "1.476",
-                              "stroke-linecap": "round",
-                              "stroke-linejoin": "round"
-                            }
-                          }
-                        ],
-                        "ink": {
-                          "kind": "token",
-                          "value": "--ink-2",
-                          "colourField": "iconColor"
-                        },
-                        "strokeStyle": {
-                          "width": "1.476",
-                          "linecap": "round",
-                          "linejoin": "round"
-                        },
-                        "others": [
-                          {
-                            "field": "tone",
-                            "attr": "fill",
-                            "map": {
-                              "mint": "#c5eeec",
-                              "lime": "#daeb8c",
-                              "sky": "#c3dffe",
-                              "violet": "#d1c3fb",
-                              "white": "#ffffff"
-                            }
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "name": "iconColor",
-                      "title": "Symbol colour",
-                      "type": "color",
-                      "decision": {
-                        "by": "measured",
-                        "rule": "landing",
-                        "fingerprint": "",
-                        "titleBy": "agent"
-                      }
-                    },
-                    {
-                      "name": "tone",
-                      "title": "Colour tone",
-                      "type": "segmented",
-                      "options": [
-                        "mint",
-                        "lime",
-                        "sky",
-                        "violet",
-                        "white"
-                      ],
-                      "decision": {
-                        "by": "measured",
-                        "rule": "option-count",
-                        "fingerprint": "6e89d66e",
-                        "titleBy": "agent"
-                      },
-                      "evidence": {
-                        "declared": {
-                          "kind": "union",
-                          "members": [
-                            "mint",
-                            "lime",
-                            "sky",
-                            "violet",
-                            "white"
-                          ]
-                        },
-                        "lands": [
-                          "condition"
-                        ],
-                        "source": "data",
-                        "value": {
-                          "kinds": [
-                            "string"
-                          ],
-                          "instances": 1,
-                          "maxLen": 6,
-                          "sentence": false,
-                          "multiline": false,
-                          "markup": false,
-                          "distinct": [
-                            "violet"
-                          ]
-                        },
-                        "usedBy": 1,
-                        "compared": [
-                          "mint",
-                          "lime",
-                          "sky",
-                          "violet",
-                          "white"
-                        ]
-                      },
-                      "origin": {
-                        "file": "src/config/pages/blog.ts",
-                        "path": "postPage.related.eyebrow.tone"
-                      }
-                    }
-                  ],
-                  "decision": {
-                    "by": "measured",
-                    "rule": "row-shape",
-                    "fingerprint": "",
-                    "titleBy": "agent"
-                  },
-                  "origin": {
-                    "file": "src/config/pages/blog.ts",
-                    "path": "postPage.related.eyebrow"
-                  }
-                },
-                {
-                  "name": "viewAll",
-                  "title": "See-all link",
-                  "type": "group",
-                  "fields": [
-                    {
-                      "name": "href",
-                      "title": "Button link",
-                      "type": "url",
-                      "decision": {
-                        "by": "measured",
-                        "rule": "landing",
-                        "fingerprint": "b375e090",
-                        "titleBy": "agent"
-                      },
-                      "evidence": {
-                        "declared": {
-                          "kind": "unknown"
-                        },
-                        "lands": [
-                          "attr:href"
-                        ],
-                        "source": "data",
-                        "value": {
-                          "kinds": [
-                            "string"
-                          ],
-                          "instances": 1,
-                          "maxLen": 5,
-                          "sentence": false,
-                          "multiline": false,
-                          "markup": false,
-                          "pattern": "url",
-                          "distinct": [
-                            "/blog"
-                          ]
-                        },
-                        "usedBy": 1
-                      },
-                      "origin": {
-                        "file": "src/config/pages/blog.ts",
-                        "path": "postPage.related.viewAll.href"
-                      }
-                    },
-                    {
-                      "name": "label",
-                      "title": "Button text",
-                      "type": "string",
-                      "decision": {
-                        "by": "measured",
-                        "rule": "copy-length",
-                        "fingerprint": "9423bf43",
-                        "titleBy": "agent"
-                      },
-                      "evidence": {
-                        "declared": {
-                          "kind": "unknown"
-                        },
-                        "lands": [
-                          "text:label"
-                        ],
-                        "source": "data",
-                        "value": {
-                          "kinds": [
-                            "string"
-                          ],
-                          "instances": 1,
-                          "maxLen": 8,
-                          "sentence": false,
-                          "multiline": false,
-                          "markup": false,
-                          "distinct": [
-                            "View all"
-                          ]
-                        },
-                        "usedBy": 1
-                      },
-                      "origin": {
-                        "file": "src/config/pages/blog.ts",
-                        "path": "postPage.related.viewAll.label"
-                      }
-                    }
-                  ],
-                  "decision": {
-                    "by": "measured",
-                    "rule": "row-shape",
-                    "fingerprint": "",
-                    "titleBy": "agent"
-                  },
-                  "origin": {
-                    "file": "src/config/pages/blog.ts",
-                    "path": "postPage.related.viewAll"
-                  }
-                },
-                {
-                  "name": "title",
-                  "title": "Heading",
-                  "type": "string",
-                  "decision": {
-                    "by": "measured",
-                    "rule": "copy-length",
-                    "fingerprint": "4b90853b",
-                    "titleBy": "agent"
-                  },
-                  "evidence": {
-                    "declared": {
-                      "kind": "unknown"
-                    },
-                    "lands": [
-                      "text:heading"
-                    ],
-                    "source": "data",
-                    "value": {
-                      "kinds": [
-                        "string"
-                      ],
-                      "instances": 1,
-                      "maxLen": 13,
-                      "sentence": false,
-                      "multiline": false,
-                      "markup": false,
-                      "distinct": [
-                        "Related Blogs"
-                      ]
-                    },
-                    "usedBy": 1
-                  },
-                  "origin": {
-                    "file": "src/config/pages/blog.ts",
-                    "path": "postPage.related.title"
-                  }
-                },
-                {
-                  "name": "paginationLabel",
-                  "title": "Pager label",
-                  "type": "string",
-                  "decision": {
-                    "by": "measured",
-                    "rule": "copy-length",
-                    "fingerprint": "f6d5b638",
-                    "titleBy": "agent"
-                  },
-                  "evidence": {
-                    "declared": {
-                      "kind": "unknown"
-                    },
-                    "lands": [
-                      "attr:aria"
-                    ],
-                    "source": "data",
-                    "value": {
-                      "kinds": [
-                        "string"
-                      ],
-                      "instances": 1,
-                      "maxLen": 19,
-                      "sentence": false,
-                      "multiline": false,
-                      "markup": false,
-                      "distinct": [
-                        "Related posts pages"
-                      ]
-                    },
-                    "usedBy": 1
-                  },
-                  "origin": {
-                    "file": "src/config/pages/blog.ts",
-                    "path": "postPage.related.paginationLabel"
-                  }
-                },
-                {
-                  "name": "pageLabel",
-                  "title": "Page word",
-                  "type": "string",
-                  "decision": {
-                    "by": "measured",
-                    "rule": "copy-length",
-                    "fingerprint": "f6d5b638",
-                    "titleBy": "agent"
-                  },
-                  "evidence": {
-                    "declared": {
-                      "kind": "unknown"
-                    },
-                    "lands": [
-                      "attr:aria"
-                    ],
-                    "source": "data",
-                    "value": {
-                      "kinds": [
-                        "string"
-                      ],
-                      "instances": 1,
-                      "maxLen": 4,
-                      "sentence": false,
-                      "multiline": false,
-                      "markup": false,
-                      "distinct": [
-                        "Page"
-                      ]
-                    },
-                    "usedBy": 1
-                  },
-                  "origin": {
-                    "file": "src/config/pages/blog.ts",
-                    "path": "postPage.related.pageLabel"
-                  }
-                }
-              ],
-              "decision": {
-                "by": "measured",
-                "rule": "row-shape",
-                "fingerprint": "",
-                "titleBy": "agent"
-              },
-              "origin": {
-                "file": "src/config/pages/blog.ts",
-                "path": "postPage.related"
-              }
-            }
-          ],
-          "decision": {
-            "by": "measured",
-            "rule": "row-shape",
-            "fingerprint": "",
-            "titleBy": "agent"
-          },
-          "origin": {
-            "file": "src/config/pages/blog.ts",
-            "path": "postPage"
-          }
         }
       ],
       "layouts": [],
@@ -16046,22 +15284,22 @@
             "fingerprint": "5d662683"
           },
           "evidence": {
-            "declared": {
-              "kind": "unknown"
-            },
             "lands": [
               "style"
             ],
-            "source": "computed",
             "value": {
               "kinds": [],
-              "instances": 0,
+              "markup": false,
               "maxLen": 0,
               "sentence": false,
-              "multiline": false,
-              "markup": false
+              "instances": 0,
+              "multiline": false
             },
-            "usedBy": 1
+            "source": "computed",
+            "usedBy": 1,
+            "declared": {
+              "kind": "unknown"
+            }
           }
         },
         {
@@ -17204,7 +16442,7 @@
                   "decision": {
                     "by": "measured",
                     "rule": "copy-length",
-                    "fingerprint": "953d9af3",
+                    "fingerprint": "dc336e3f",
                     "titleBy": "agent"
                   },
                   "evidence": {
@@ -17212,7 +16450,7 @@
                       "kind": "unknown"
                     },
                     "lands": [
-                      "style"
+                      "attr:other"
                     ],
                     "source": "data",
                     "value": {
@@ -18133,52 +17371,6 @@
               "type": "array",
               "fields": [
                 {
-                  "name": "number",
-                  "title": "Step number",
-                  "type": "string",
-                  "decision": {
-                    "by": "measured",
-                    "rule": "copy-length",
-                    "fingerprint": "02822b61",
-                    "titleBy": "agent"
-                  },
-                  "evidence": {
-                    "declared": {
-                      "kind": "unknown"
-                    },
-                    "lands": [
-                      "text:block",
-                      "text:label"
-                    ],
-                    "source": "data",
-                    "value": {
-                      "kinds": [
-                        "string"
-                      ],
-                      "instances": 4,
-                      "maxLen": 11,
-                      "sentence": false,
-                      "multiline": false,
-                      "markup": false
-                    },
-                    "usedBy": 1
-                  },
-                  "markers": {
-                    "accent": {
-                      "tag": "span"
-                    }
-                  },
-                  "origin": {
-                    "file": "src/config/pages/platform.ts",
-                    "path": "howItWorks.jobs[].number",
-                    "parts": [
-                      "number",
-                      "label"
-                    ]
-                  },
-                  "required": true
-                },
-                {
                   "name": "title",
                   "title": "Heading",
                   "type": "string",
@@ -18255,6 +17447,49 @@
                     "path": "howItWorks.jobs[].description"
                   },
                   "required": true
+                },
+                {
+                  "name": "label",
+                  "title": "Tab name",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "02822b61",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block",
+                      "text:label"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 4,
+                      "maxLen": 9,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Answer",
+                        "Schedule",
+                        "Verify",
+                        "Follow up"
+                      ]
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.jobs[].label"
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -18329,6 +17564,1853 @@
               "origin": {
                 "file": "src/config/pages/platform.ts",
                 "path": "howItWorks.status"
+              }
+            },
+            {
+              "name": "answer",
+              "title": "Answer panel",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "channels",
+                  "title": "Channel list",
+                  "type": "array",
+                  "fields": [
+                    {
+                      "name": "text",
+                      "title": "Channel name",
+                      "type": "text",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "declared",
+                        "fingerprint": "",
+                        "titleBy": "agent"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "measured",
+                    "rule": "row-shape",
+                    "fingerprint": "6c4baed8",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "map",
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "array"
+                      ],
+                      "instances": 1,
+                      "maxLen": 8,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Call",
+                        "Text",
+                        "Web chat"
+                      ],
+                      "items": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.answer.channels"
+                  }
+                },
+                {
+                  "name": "live",
+                  "title": "Live badge",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 4,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Live"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.answer.live"
+                  }
+                },
+                {
+                  "name": "listTitle",
+                  "title": "List heading",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 23,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Conversations right now"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.answer.listTitle"
+                  }
+                },
+                {
+                  "name": "listCount",
+                  "title": "Activity note",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 20,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "3 active · 0 on hold"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.answer.listCount"
+                  }
+                },
+                {
+                  "name": "conversations",
+                  "title": "Chat threads",
+                  "type": "array",
+                  "fields": [
+                    {
+                      "name": "avatar",
+                      "title": "Portrait",
+                      "type": "image",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "landing",
+                        "fingerprint": "a3e6a448",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "string"
+                        },
+                        "lands": [
+                          "attr:src"
+                        ],
+                        "source": "computed",
+                        "value": {
+                          "kinds": [],
+                          "instances": 0,
+                          "maxLen": 0,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.answer.conversations[].avatar"
+                      }
+                    },
+                    {
+                      "name": "title",
+                      "title": "Thread name",
+                      "type": "text",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "5a15fde9",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 3,
+                          "maxLen": 17,
+                          "sentence": true,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Call · Maya R.",
+                            "Text · Daniel K.",
+                            "Web chat · Ana L."
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.answer.conversations[].title"
+                      },
+                      "required": true
+                    },
+                    {
+                      "name": "detail",
+                      "title": "Request summary",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 3,
+                          "maxLen": 20,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Wants to reschedule",
+                            "New patient question",
+                            "Saturday hours?"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.answer.conversations[].detail"
+                      },
+                      "required": true
+                    },
+                    {
+                      "name": "status",
+                      "title": "Status line",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 3,
+                          "maxLen": 9,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Answering",
+                            "Replied",
+                            "Answered"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.answer.conversations[].status"
+                      },
+                      "required": true
+                    }
+                  ],
+                  "decision": {
+                    "by": "measured",
+                    "rule": "row-shape",
+                    "fingerprint": "4a15b87a",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "map"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "array"
+                      ],
+                      "instances": 1,
+                      "maxLen": 0,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "items": {
+                        "kinds": [
+                          "object"
+                        ]
+                      }
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.answer.conversations"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "measured",
+                "rule": "row-shape",
+                "fingerprint": "",
+                "titleBy": "agent"
+              },
+              "origin": {
+                "file": "src/config/pages/platform.ts",
+                "path": "howItWorks.answer"
+              }
+            },
+            {
+              "name": "schedule",
+              "title": "Schedule panel",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "calendarAvatar",
+                  "title": "Doctor photo",
+                  "type": "image",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "landing",
+                    "fingerprint": "a3e6a448",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "string"
+                    },
+                    "lands": [
+                      "attr:src"
+                    ],
+                    "source": "computed",
+                    "value": {
+                      "kinds": [],
+                      "instances": 0,
+                      "maxLen": 0,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.schedule.calendarAvatar"
+                  }
+                },
+                {
+                  "name": "quoteAvatar",
+                  "title": "Patient photo",
+                  "type": "image",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "landing",
+                    "fingerprint": "a3e6a448",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "string"
+                    },
+                    "lands": [
+                      "attr:src"
+                    ],
+                    "source": "computed",
+                    "value": {
+                      "kinds": [],
+                      "instances": 0,
+                      "maxLen": 0,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.schedule.quoteAvatar"
+                  }
+                },
+                {
+                  "name": "booking",
+                  "title": "Booked visit",
+                  "type": "group",
+                  "fields": [
+                    {
+                      "name": "avatar",
+                      "title": "Portrait",
+                      "type": "image",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "landing",
+                        "fingerprint": "a3e6a448",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "string"
+                        },
+                        "lands": [
+                          "attr:src"
+                        ],
+                        "source": "computed",
+                        "value": {
+                          "kinds": [],
+                          "instances": 0,
+                          "maxLen": 0,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.schedule.booking.avatar"
+                      }
+                    },
+                    {
+                      "name": "title",
+                      "title": "Visit name",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 25,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Maya R. · Follow-up visit"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.schedule.booking.title"
+                      }
+                    },
+                    {
+                      "name": "detail",
+                      "title": "Visit details",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 34,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Thu, Nov 19 · 10:30 AM · Dr. Patel"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.schedule.booking.detail"
+                      }
+                    },
+                    {
+                      "name": "status",
+                      "title": "Status line",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 6,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Booked"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.schedule.booking.status"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "measured",
+                    "rule": "row-shape",
+                    "fingerprint": "",
+                    "titleBy": "agent"
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.schedule.booking"
+                  }
+                },
+                {
+                  "name": "calendarTitle",
+                  "title": "Calendar heading",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 26,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Dr. Patel · Week of Nov 16"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.schedule.calendarTitle"
+                  }
+                },
+                {
+                  "name": "synced",
+                  "title": "Sync tag",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 10,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "EHR synced"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.schedule.synced"
+                  }
+                },
+                {
+                  "name": "days",
+                  "title": "Weekdays",
+                  "type": "array",
+                  "fields": [
+                    {
+                      "name": "text",
+                      "title": "Day name",
+                      "type": "text",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "declared",
+                        "fingerprint": "",
+                        "titleBy": "agent"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "measured",
+                    "rule": "row-shape",
+                    "fingerprint": "6c4baed8",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "map",
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "array"
+                      ],
+                      "instances": 1,
+                      "maxLen": 3,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Mon",
+                        "Tue",
+                        "Wed",
+                        "Thu",
+                        "Fri"
+                      ],
+                      "items": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.schedule.days"
+                  }
+                },
+                {
+                  "name": "times",
+                  "title": "Time slots",
+                  "type": "array",
+                  "fields": [
+                    {
+                      "name": "text",
+                      "title": "Slot time",
+                      "type": "text",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "declared",
+                        "fingerprint": "",
+                        "titleBy": "agent"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "measured",
+                    "rule": "row-shape",
+                    "fingerprint": "1ef32243",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "map",
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "array"
+                      ],
+                      "instances": 1,
+                      "maxLen": 5,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "pattern": "icon-name",
+                      "distinct": [
+                        "9:00",
+                        "9:30",
+                        "10:00",
+                        "10:30",
+                        "11:00"
+                      ],
+                      "items": {
+                        "kinds": [
+                          "string"
+                        ]
+                      }
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.schedule.times"
+                  }
+                },
+                {
+                  "name": "quote",
+                  "title": "Patient reply",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 32,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "“Thursday morning works for me.”"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.schedule.quote"
+                  }
+                },
+                {
+                  "name": "confirmation",
+                  "title": "Text receipt",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 40,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Confirmation text sent to (415) ··· 0192"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.schedule.confirmation"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "measured",
+                "rule": "row-shape",
+                "fingerprint": "",
+                "titleBy": "agent"
+              },
+              "origin": {
+                "file": "src/config/pages/platform.ts",
+                "path": "howItWorks.schedule"
+              }
+            },
+            {
+              "name": "verify",
+              "title": "Verify panel",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "avatar",
+                  "title": "Portrait",
+                  "type": "image",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "landing",
+                    "fingerprint": "a3e6a448",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "string"
+                    },
+                    "lands": [
+                      "attr:src"
+                    ],
+                    "source": "computed",
+                    "value": {
+                      "kinds": [],
+                      "instances": 0,
+                      "maxLen": 0,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.verify.avatar"
+                  }
+                },
+                {
+                  "name": "patient",
+                  "title": "Patient name",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 23,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Daniel K. · New patient"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.verify.patient"
+                  }
+                },
+                {
+                  "name": "plan",
+                  "title": "Insurance plan",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 31,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Aetna PPO · Member ID ···· 4821"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.verify.plan"
+                  }
+                },
+                {
+                  "name": "status",
+                  "title": "Status line",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 8,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Verified"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.verify.status"
+                  }
+                },
+                {
+                  "name": "rows",
+                  "title": "Check list",
+                  "type": "array",
+                  "fields": [
+                    {
+                      "name": "label",
+                      "title": "Check name",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 5,
+                          "maxLen": 19,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Eligibility",
+                            "Specialist copay",
+                            "Deductible met",
+                            "Prior authorization",
+                            "Referral on file"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.verify.rows[].label"
+                      },
+                      "required": true
+                    },
+                    {
+                      "name": "value",
+                      "title": "Result",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 5,
+                          "maxLen": 17,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Active",
+                            "$35",
+                            "$1,240 / $1,500",
+                            "Not required",
+                            "Received via eFax"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.verify.rows[].value"
+                      },
+                      "required": true
+                    }
+                  ],
+                  "decision": {
+                    "by": "measured",
+                    "rule": "row-shape",
+                    "fingerprint": "4a15b87a",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "map"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "array"
+                      ],
+                      "instances": 1,
+                      "maxLen": 0,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "items": {
+                        "kinds": [
+                          "object"
+                        ]
+                      }
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.verify.rows"
+                  }
+                },
+                {
+                  "name": "timer",
+                  "title": "Timer text",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 20,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Checked in 8 seconds"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.verify.timer"
+                  }
+                },
+                {
+                  "name": "api",
+                  "title": "Payer check",
+                  "type": "group",
+                  "fields": [
+                    {
+                      "name": "label",
+                      "title": "Source name",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 9,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Payer API"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.verify.api.label"
+                      }
+                    },
+                    {
+                      "name": "status",
+                      "title": "Response code",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 6,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "200 OK"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.verify.api.status"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "measured",
+                    "rule": "row-shape",
+                    "fingerprint": "",
+                    "titleBy": "agent"
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.verify.api"
+                  }
+                },
+                {
+                  "name": "note",
+                  "title": "Footnote",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "d6c00e18",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:block"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 33,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Copay shared with patient by text"
+                      ]
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.verify.note"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "measured",
+                "rule": "row-shape",
+                "fingerprint": "",
+                "titleBy": "agent"
+              },
+              "origin": {
+                "file": "src/config/pages/platform.ts",
+                "path": "howItWorks.verify"
+              }
+            },
+            {
+              "name": "followUp",
+              "title": "Follow-up panel",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "events",
+                  "title": "Event list",
+                  "type": "array",
+                  "fields": [
+                    {
+                      "name": "avatar",
+                      "title": "Portrait",
+                      "type": "image",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "landing",
+                        "fingerprint": "a3e6a448",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "string"
+                        },
+                        "lands": [
+                          "attr:src"
+                        ],
+                        "source": "computed",
+                        "value": {
+                          "kinds": [],
+                          "instances": 0,
+                          "maxLen": 0,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.followUp.events[].avatar"
+                      }
+                    },
+                    {
+                      "name": "when",
+                      "title": "Timing tag",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 4,
+                          "maxLen": 24,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "48h before",
+                            "Patient replied",
+                            "Cancellation · 9:00 slot",
+                            "After visit"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.followUp.events[].when"
+                      },
+                      "required": true
+                    },
+                    {
+                      "name": "title",
+                      "title": "Event name",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 4,
+                          "maxLen": 21,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Reminder sent",
+                            "Appointment confirmed",
+                            "Waitlist filled",
+                            "Feedback request"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.followUp.events[].title"
+                      },
+                      "required": true
+                    },
+                    {
+                      "name": "detail",
+                      "title": "Event details",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 4,
+                          "maxLen": 54,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.followUp.events[].detail"
+                      },
+                      "required": true
+                    },
+                    {
+                      "name": "tone",
+                      "title": "Colour tone",
+                      "type": "segmented",
+                      "options": [
+                        "blue",
+                        "green",
+                        "violet",
+                        "grey",
+                        "sky"
+                      ],
+                      "decision": {
+                        "by": "measured",
+                        "rule": "compared",
+                        "fingerprint": "eb9444f2",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "condition"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 4,
+                          "maxLen": 6,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "blue",
+                            "green",
+                            "violet",
+                            "grey"
+                          ]
+                        },
+                        "usedBy": 0,
+                        "compared": [
+                          "blue",
+                          "green",
+                          "violet",
+                          "grey",
+                          "sky"
+                        ]
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.followUp.events[].tone"
+                      },
+                      "required": true
+                    },
+                    {
+                      "name": "status",
+                      "title": "Status line",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 4,
+                          "maxLen": 9,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Sent",
+                            "Confirmed",
+                            "Filled",
+                            "Scheduled"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.followUp.events[].status"
+                      },
+                      "required": true
+                    }
+                  ],
+                  "decision": {
+                    "by": "measured",
+                    "rule": "row-shape",
+                    "fingerprint": "4a15b87a",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "map"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "array"
+                      ],
+                      "instances": 1,
+                      "maxLen": 0,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "items": {
+                        "kinds": [
+                          "object"
+                        ]
+                      }
+                    },
+                    "usedBy": 0
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.followUp.events"
+                  }
+                },
+                {
+                  "name": "phone",
+                  "title": "Phone mock",
+                  "type": "group",
+                  "fields": [
+                    {
+                      "name": "sender",
+                      "title": "Sender name",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 16,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "Brightwater Derm"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.followUp.phone.sender"
+                      }
+                    },
+                    {
+                      "name": "message",
+                      "title": "Incoming text",
+                      "type": "text",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "5a15fde9",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 41,
+                          "sentence": true,
+                          "multiline": false,
+                          "markup": false
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.followUp.phone.message"
+                      }
+                    },
+                    {
+                      "name": "reply",
+                      "title": "Reply text",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 1,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "C"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.followUp.phone.reply"
+                      }
+                    },
+                    {
+                      "name": "confirmation",
+                      "title": "Confirm text",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "d6c00e18",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 18,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "You’re confirmed ✓"
+                          ]
+                        },
+                        "usedBy": 0
+                      },
+                      "origin": {
+                        "file": "src/config/pages/platform.ts",
+                        "path": "howItWorks.followUp.phone.confirmation"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "measured",
+                    "rule": "row-shape",
+                    "fingerprint": "",
+                    "titleBy": "agent"
+                  },
+                  "origin": {
+                    "file": "src/config/pages/platform.ts",
+                    "path": "howItWorks.followUp.phone"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "measured",
+                "rule": "row-shape",
+                "fingerprint": "",
+                "titleBy": "agent"
+              },
+              "origin": {
+                "file": "src/config/pages/platform.ts",
+                "path": "howItWorks.followUp"
               }
             }
           ],
@@ -20192,233 +21274,6 @@
           "origin": {
             "file": "src/config/pages/platform.ts",
             "path": "features"
-          }
-        },
-        {
-          "name": "mockTile",
-          "title": "Frame tile",
-          "type": "string",
-          "decision": {
-            "by": "measured",
-            "rule": "copy-length",
-            "fingerprint": "f0a57042",
-            "titleBy": "agent"
-          },
-          "evidence": {
-            "declared": {
-              "kind": "unknown"
-            },
-            "lands": [
-              "class"
-            ],
-            "source": "data",
-            "value": {
-              "kinds": [
-                "string"
-              ],
-              "instances": 1,
-              "maxLen": 62,
-              "sentence": false,
-              "multiline": false,
-              "markup": false
-            },
-            "usedBy": 1
-          },
-          "origin": {
-            "file": "src/components/platform/mock.ts",
-            "path": "mockTile"
-          }
-        },
-        {
-          "name": "mockShadow",
-          "title": "Frame shadow",
-          "type": "string",
-          "decision": {
-            "by": "measured",
-            "rule": "copy-length",
-            "fingerprint": "f0a57042",
-            "titleBy": "agent"
-          },
-          "evidence": {
-            "declared": {
-              "kind": "unknown"
-            },
-            "lands": [
-              "class"
-            ],
-            "source": "data",
-            "value": {
-              "kinds": [
-                "string"
-              ],
-              "instances": 1,
-              "maxLen": 70,
-              "sentence": false,
-              "multiline": false,
-              "markup": false
-            },
-            "usedBy": 1
-          },
-          "origin": {
-            "file": "src/components/platform/mock.ts",
-            "path": "mockShadow"
-          }
-        },
-        {
-          "name": "markPaths",
-          "title": "Logo paths",
-          "type": "group",
-          "fields": [
-            {
-              "name": "circle",
-              "title": "Play ring",
-              "type": "icon",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "397c35f5",
-                "titleBy": "agent"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "unknown"
-                },
-                "lands": [
-                  "svg-geometry"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 112,
-                  "sentence": false,
-                  "multiline": false,
-                  "markup": false
-                },
-                "usedBy": 1
-              },
-              "origin": {
-                "file": "src/components/platform/mock.ts",
-                "path": "markPaths.circle"
-              },
-              "slot": {
-                "form": "geometry",
-                "wrapper": {
-                  "attrs": {
-                    "fill": "none",
-                    "aria-hidden": "true"
-                  },
-                  "viewBox": "0 0 24 24"
-                },
-                "owned": [
-                  {
-                    "tag": "path",
-                    "attrs": {
-                      "stroke": "currentColor"
-                    }
-                  }
-                ],
-                "ink": {
-                  "kind": "current",
-                  "colourField": "circleColor"
-                }
-              }
-            },
-            {
-              "name": "circleColor",
-              "title": "Ring colour",
-              "type": "color",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "",
-                "titleBy": "agent"
-              }
-            },
-            {
-              "name": "h",
-              "title": "Letter mark",
-              "type": "icon",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "397c35f5",
-                "titleBy": "agent"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "unknown"
-                },
-                "lands": [
-                  "svg-geometry"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 54,
-                  "sentence": false,
-                  "multiline": false,
-                  "markup": false
-                },
-                "usedBy": 1
-              },
-              "origin": {
-                "file": "src/components/platform/mock.ts",
-                "path": "markPaths.h"
-              },
-              "slot": {
-                "form": "geometry",
-                "wrapper": {
-                  "attrs": {
-                    "fill": "none",
-                    "aria-hidden": "true"
-                  },
-                  "viewBox": "0 0 24 24"
-                },
-                "owned": [
-                  {
-                    "tag": "path",
-                    "attrs": {
-                      "stroke": "currentColor",
-                      "stroke-linecap": "round"
-                    }
-                  }
-                ],
-                "ink": {
-                  "kind": "current",
-                  "colourField": "hColor"
-                },
-                "strokeStyle": {
-                  "linecap": "round"
-                }
-              }
-            },
-            {
-              "name": "hColor",
-              "title": "Letter colour",
-              "type": "color",
-              "decision": {
-                "by": "measured",
-                "rule": "landing",
-                "fingerprint": "",
-                "titleBy": "agent"
-              }
-            }
-          ],
-          "decision": {
-            "by": "measured",
-            "rule": "row-shape",
-            "fingerprint": "",
-            "titleBy": "agent"
-          },
-          "origin": {
-            "file": "src/components/platform/mock.ts",
-            "path": "markPaths"
           }
         }
       ],
@@ -22882,40 +23737,6 @@
             },
             "usedBy": 2
           }
-        },
-        {
-          "name": "descriptionClass",
-          "title": "Summary width",
-          "type": "string",
-          "decision": {
-            "by": "measured",
-            "rule": "copy-length",
-            "fingerprint": "f37ab220",
-            "titleBy": "agent"
-          },
-          "evidence": {
-            "declared": {
-              "kind": "string"
-            },
-            "lands": [
-              "class"
-            ],
-            "source": "literal",
-            "value": {
-              "kinds": [
-                "string"
-              ],
-              "instances": 1,
-              "maxLen": 13,
-              "sentence": false,
-              "multiline": false,
-              "markup": false,
-              "distinct": [
-                "max-w-[474px]"
-              ]
-            },
-            "usedBy": 2
-          }
         }
       ],
       "layouts": [],
@@ -23168,51 +23989,24 @@
               "title": "Heading",
               "origin": {
                 "file": "src/config/pages/pricing.ts",
-                "path": "plans.title"
+                "path": "plans.title",
+                "parts": [
+                  "title",
+                  "titleMuted"
+                ]
+              },
+              "markers": {
+                "break": true,
+                "accent": {
+                  "tag": "span",
+                  "class": "text-subtle"
+                }
               },
               "decision": {
                 "by": "agent",
                 "rule": "row-shape",
                 "titleBy": "agent",
-                "fingerprint": "940f17be"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "string"
-                },
-                "lands": [
-                  "map"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 19,
-                  "sentence": false,
-                  "multiline": true,
-                  "markup": false,
-                  "distinct": [
-                    "Pick the plan that\n"
-                  ]
-                },
-                "usedBy": 1
-              }
-            },
-            {
-              "name": "titleMuted",
-              "type": "string",
-              "title": "Muted part",
-              "origin": {
-                "file": "src/config/pages/pricing.ts",
-                "path": "plans.titleMuted"
-              },
-              "decision": {
-                "by": "agent",
-                "rule": "row-shape",
-                "titleBy": "agent",
-                "fingerprint": "d40d86cd"
+                "fingerprint": "d0c054b6"
               },
               "evidence": {
                 "declared": {
@@ -23220,7 +24014,7 @@
                 },
                 "lands": [
                   "condition",
-                  "map"
+                  "text:heading"
                 ],
                 "source": "data",
                 "value": {
@@ -23228,13 +24022,10 @@
                     "string"
                   ],
                   "instances": 1,
-                  "maxLen": 16,
+                  "maxLen": 35,
                   "sentence": false,
-                  "multiline": false,
-                  "markup": false,
-                  "distinct": [
-                    "fits your clinic"
-                  ]
+                  "multiline": true,
+                  "markup": false
                 },
                 "usedBy": 1
               }
@@ -24336,18 +25127,18 @@
                 "path": "compare.title"
               },
               "decision": {
-                "by": "agent",
-                "rule": "row-shape",
+                "by": "owner",
+                "rule": "answer",
                 "titleBy": "agent",
-                "fingerprint": "a6ff95f1"
+                "fingerprint": "febc6008"
               },
               "evidence": {
                 "declared": {
                   "kind": "string"
                 },
                 "lands": [
-                  "map",
-                  "text:block"
+                  "text:block",
+                  "text:heading"
                 ],
                 "source": "data",
                 "value": {
@@ -25074,17 +25865,17 @@
                 "path": "included.title"
               },
               "decision": {
-                "by": "agent",
-                "rule": "row-shape",
+                "by": "owner",
+                "rule": "answer",
                 "titleBy": "agent",
-                "fingerprint": "e5b43aa0"
+                "fingerprint": "cbfc51dc"
               },
               "evidence": {
                 "declared": {
                   "kind": "string"
                 },
                 "lands": [
-                  "map"
+                  "text:heading"
                 ],
                 "source": "data",
                 "value": {
@@ -25475,58 +26266,22 @@
             "fingerprint": "5d662683"
           },
           "evidence": {
-            "declared": {
-              "kind": "unknown"
-            },
             "lands": [
               "style"
             ],
-            "source": "computed",
             "value": {
               "kinds": [],
-              "instances": 0,
+              "markup": false,
               "maxLen": 0,
               "sentence": false,
-              "multiline": false,
-              "markup": false
+              "instances": 0,
+              "multiline": false
             },
-            "usedBy": 2
-          }
-        },
-        {
-          "name": "legalMdx",
-          "title": "Legal source",
-          "type": "group",
-          "fields": [],
-          "decision": {
-            "by": "measured",
-            "rule": "row-shape",
-            "fingerprint": "e97dddfa",
-            "titleBy": "agent"
-          },
-          "evidence": {
+            "source": "computed",
+            "usedBy": 2,
             "declared": {
               "kind": "unknown"
-            },
-            "lands": [
-              "child-prop"
-            ],
-            "source": "data",
-            "value": {
-              "kinds": [
-                "object"
-              ],
-              "instances": 1,
-              "maxLen": 0,
-              "sentence": false,
-              "multiline": false,
-              "markup": false
-            },
-            "usedBy": 2
-          },
-          "origin": {
-            "file": "src/components/legal/index.ts",
-            "path": "legalMdx"
+            }
           }
         },
         {
@@ -25620,6 +26375,67 @@
           "origin": {
             "file": "src/config/pages/legal.ts",
             "path": "legalPage"
+          }
+        },
+        {
+          "name": "title",
+          "title": "Page heading",
+          "type": "string",
+          "decision": {
+            "by": "measured",
+            "rule": "copy-length",
+            "fingerprint": "e29e5702",
+            "titleBy": "agent"
+          },
+          "evidence": {
+            "declared": {
+              "kind": "string"
+            },
+            "lands": [
+              "attr:other",
+              "text:block",
+              "text:heading"
+            ],
+            "source": "collection",
+            "value": {
+              "kinds": [],
+              "instances": 0,
+              "maxLen": 0,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 2
+          }
+        },
+        {
+          "name": "updated",
+          "title": "Last revised",
+          "type": "date",
+          "decision": {
+            "by": "measured",
+            "rule": "declared",
+            "fingerprint": "92c8954c",
+            "titleBy": "agent"
+          },
+          "evidence": {
+            "declared": {
+              "kind": "date"
+            },
+            "lands": [
+              "attr:datetime",
+              "computed"
+            ],
+            "source": "collection",
+            "value": {
+              "kinds": [],
+              "instances": 0,
+              "maxLen": 0,
+              "sentence": false,
+              "multiline": false,
+              "markup": false
+            },
+            "usedBy": 2
           }
         }
       ],
@@ -25873,51 +26689,24 @@
               "title": "Heading",
               "origin": {
                 "file": "src/config/pages/security.ts",
-                "path": "standards.title"
+                "path": "standards.title",
+                "parts": [
+                  "title",
+                  "titleMuted"
+                ]
+              },
+              "markers": {
+                "break": true,
+                "accent": {
+                  "tag": "span",
+                  "class": "text-subtle"
+                }
               },
               "decision": {
                 "by": "agent",
                 "rule": "row-shape",
                 "titleBy": "agent",
-                "fingerprint": "11578cb8"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "string"
-                },
-                "lands": [
-                  "map"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 24,
-                  "sentence": false,
-                  "multiline": true,
-                  "markup": false,
-                  "distinct": [
-                    "Built on standards your\n"
-                  ]
-                },
-                "usedBy": 1
-              }
-            },
-            {
-              "name": "titleMuted",
-              "type": "string",
-              "title": "Muted part",
-              "origin": {
-                "file": "src/config/pages/security.ts",
-                "path": "standards.titleMuted"
-              },
-              "decision": {
-                "by": "agent",
-                "rule": "row-shape",
-                "titleBy": "agent",
-                "fingerprint": "e1faceea"
+                "fingerprint": "d0c054b6"
               },
               "evidence": {
                 "declared": {
@@ -25925,7 +26714,7 @@
                 },
                 "lands": [
                   "condition",
-                  "map"
+                  "text:heading"
                 ],
                 "source": "data",
                 "value": {
@@ -25933,13 +26722,10 @@
                     "string"
                   ],
                   "instances": 1,
-                  "maxLen": 29,
+                  "maxLen": 53,
                   "sentence": false,
-                  "multiline": false,
-                  "markup": false,
-                  "distinct": [
-                    "compliance team already knows"
-                  ]
+                  "multiline": true,
+                  "markup": false
                 },
                 "usedBy": 1
               }
@@ -26335,47 +27121,24 @@
               "title": "Heading",
               "origin": {
                 "file": "src/config/pages/security.ts",
-                "path": "privacy.title"
+                "path": "privacy.title",
+                "parts": [
+                  "title",
+                  "titleAccent"
+                ]
+              },
+              "markers": {
+                "break": true,
+                "accent": {
+                  "tag": "span",
+                  "class": "text-[#d0ecdf]"
+                }
               },
               "decision": {
                 "by": "agent",
                 "rule": "row-shape",
                 "titleBy": "agent",
-                "fingerprint": "f0af9c33"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "string"
-                },
-                "lands": [
-                  "map"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 31,
-                  "sentence": true,
-                  "multiline": false,
-                  "markup": false,
-                  "distinct": [
-                    "Privacy built into every call. "
-                  ]
-                },
-                "usedBy": 1
-              }
-            },
-            {
-              "name": "titleAccent",
-              "title": "Accent part",
-              "type": "string",
-              "decision": {
-                "by": "measured",
-                "rule": "copy-length",
-                "fingerprint": "87144338",
-                "titleBy": "agent"
+                "fingerprint": "87144338"
               },
               "evidence": {
                 "declared": {
@@ -26391,19 +27154,12 @@
                     "string"
                   ],
                   "instances": 1,
-                  "maxLen": 29,
+                  "maxLen": 60,
                   "sentence": true,
                   "multiline": false,
-                  "markup": false,
-                  "distinct": [
-                    "Protected from ring to chart."
-                  ]
+                  "markup": false
                 },
                 "usedBy": 1
-              },
-              "origin": {
-                "file": "src/config/pages/security.ts",
-                "path": "privacy.titleAccent"
               }
             },
             {
@@ -26493,26 +27249,25 @@
                 },
                 {
                   "name": "title",
+                  "type": "string",
                   "title": "Heading",
-                  "type": "select",
-                  "options": [
-                    "Locked down from\nthe first ring",
-                    "Only the right people\nsee it",
-                    "Every action leaves a\ntrail",
-                    "Ready when\ncompliance asks"
-                  ],
-                  "decision": {
-                    "by": "measured",
-                    "rule": "option-count",
-                    "fingerprint": "e40bba96",
-                    "titleBy": "agent"
+                  "origin": {
+                    "file": "src/config/pages/security.ts",
+                    "path": "privacy.steps[].title"
                   },
+                  "decision": {
+                    "by": "owner",
+                    "rule": "answer",
+                    "titleBy": "agent",
+                    "fingerprint": "0719c472"
+                  },
+                  "required": true,
                   "evidence": {
                     "declared": {
                       "kind": "unknown"
                     },
                     "lands": [
-                      "map"
+                      "text:heading"
                     ],
                     "source": "data",
                     "value": {
@@ -26532,12 +27287,7 @@
                       ]
                     },
                     "usedBy": 1
-                  },
-                  "origin": {
-                    "file": "src/config/pages/security.ts",
-                    "path": "privacy.steps[].title"
-                  },
-                  "required": true
+                  }
                 },
                 {
                   "name": "text",
@@ -27185,38 +27935,6 @@
             "file": "src/config/pages/security.ts",
             "path": "privacy"
           }
-        },
-        {
-          "name": "privacyBlade",
-          "title": "Blade style",
-          "type": "string",
-          "decision": {
-            "by": "measured",
-            "rule": "copy-length",
-            "fingerprint": "045298cb",
-            "titleBy": "agent"
-          },
-          "evidence": {
-            "declared": {
-              "kind": "unknown"
-            },
-            "lands": [],
-            "source": "literal",
-            "value": {
-              "kinds": [
-                "string"
-              ],
-              "instances": 1,
-              "maxLen": 2,
-              "sentence": false,
-              "multiline": false,
-              "markup": false,
-              "distinct": [
-                ")}"
-              ]
-            },
-            "usedBy": 1
-          }
         }
       ],
       "layouts": [],
@@ -27469,51 +28187,24 @@
               "title": "Heading",
               "origin": {
                 "file": "src/config/pages/security.ts",
-                "path": "compliance.title"
+                "path": "compliance.title",
+                "parts": [
+                  "title",
+                  "titleMuted"
+                ]
+              },
+              "markers": {
+                "break": true,
+                "accent": {
+                  "tag": "span",
+                  "class": "text-subtle"
+                }
               },
               "decision": {
                 "by": "agent",
                 "rule": "row-shape",
                 "titleBy": "agent",
-                "fingerprint": "886231f7"
-              },
-              "evidence": {
-                "declared": {
-                  "kind": "string"
-                },
-                "lands": [
-                  "map"
-                ],
-                "source": "data",
-                "value": {
-                  "kinds": [
-                    "string"
-                  ],
-                  "instances": 1,
-                  "maxLen": 15,
-                  "sentence": false,
-                  "multiline": true,
-                  "markup": false,
-                  "distinct": [
-                    "Ready for your\n"
-                  ]
-                },
-                "usedBy": 1
-              }
-            },
-            {
-              "name": "titleMuted",
-              "type": "string",
-              "title": "Muted part",
-              "origin": {
-                "file": "src/config/pages/security.ts",
-                "path": "compliance.titleMuted"
-              },
-              "decision": {
-                "by": "agent",
-                "rule": "row-shape",
-                "titleBy": "agent",
-                "fingerprint": "1c724509"
+                "fingerprint": "d0c054b6"
               },
               "evidence": {
                 "declared": {
@@ -27521,7 +28212,7 @@
                 },
                 "lands": [
                   "condition",
-                  "map"
+                  "text:heading"
                 ],
                 "source": "data",
                 "value": {
@@ -27529,13 +28220,10 @@
                     "string"
                   ],
                   "instances": 1,
-                  "maxLen": 17,
+                  "maxLen": 32,
                   "sentence": false,
-                  "multiline": false,
-                  "markup": false,
-                  "distinct": [
-                    "compliance review"
-                  ]
+                  "multiline": true,
+                  "markup": false
                 },
                 "usedBy": 1
               }
@@ -27708,6 +28396,1107 @@
           "origin": {
             "file": "src/config/pages/security.ts",
             "path": "compliance"
+          }
+        }
+      ],
+      "layouts": [],
+      "preview": false,
+      "settings": "none"
+    },
+    {
+      "id": "postPage",
+      "scope": "global",
+      "title": "Post page",
+      "design": "none",
+      "content": [
+        {
+          "name": "postPage",
+          "title": "Post labels",
+          "type": "group",
+          "fields": [
+            {
+              "name": "breadcrumbLabel",
+              "title": "Trail caption",
+              "type": "string",
+              "decision": {
+                "by": "measured",
+                "rule": "copy-length",
+                "fingerprint": "f6d5b638",
+                "titleBy": "agent"
+              },
+              "evidence": {
+                "declared": {
+                  "kind": "unknown"
+                },
+                "lands": [
+                  "attr:aria"
+                ],
+                "source": "data",
+                "value": {
+                  "kinds": [
+                    "string"
+                  ],
+                  "instances": 1,
+                  "maxLen": 10,
+                  "sentence": false,
+                  "multiline": false,
+                  "markup": false,
+                  "distinct": [
+                    "Breadcrumb"
+                  ]
+                },
+                "usedBy": 1
+              },
+              "origin": {
+                "file": "src/config/pages/blog.ts",
+                "path": "postPage.breadcrumbLabel"
+              }
+            },
+            {
+              "name": "breadcrumb",
+              "title": "Back link",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "href",
+                  "title": "Link",
+                  "type": "url",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "landing",
+                    "fingerprint": "b375e090",
+                    "titleBy": "measured"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "attr:href"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 5,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "pattern": "url",
+                      "distinct": [
+                        "/blog"
+                      ]
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.breadcrumb.href"
+                  }
+                },
+                {
+                  "name": "label",
+                  "title": "Link text",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "9423bf43",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:label"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 4,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Blog"
+                      ]
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.breadcrumb.label"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "measured",
+                "rule": "row-shape",
+                "fingerprint": "",
+                "titleBy": "agent"
+              },
+              "origin": {
+                "file": "src/config/pages/blog.ts",
+                "path": "postPage.breadcrumb"
+              }
+            },
+            {
+              "name": "tagsLabel",
+              "title": "Topics caption",
+              "type": "string",
+              "decision": {
+                "by": "measured",
+                "rule": "copy-length",
+                "fingerprint": "f6d5b638",
+                "titleBy": "agent"
+              },
+              "evidence": {
+                "declared": {
+                  "kind": "unknown"
+                },
+                "lands": [
+                  "attr:aria"
+                ],
+                "source": "data",
+                "value": {
+                  "kinds": [
+                    "string"
+                  ],
+                  "instances": 1,
+                  "maxLen": 4,
+                  "sentence": false,
+                  "multiline": false,
+                  "markup": false,
+                  "distinct": [
+                    "Tags"
+                  ]
+                },
+                "usedBy": 1
+              },
+              "origin": {
+                "file": "src/config/pages/blog.ts",
+                "path": "postPage.tagsLabel"
+              }
+            },
+            {
+              "name": "related",
+              "title": "Related posts",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "maxPages",
+                  "title": "Page limit",
+                  "type": "number",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "declared",
+                    "fingerprint": "f5d1f568",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "number"
+                    },
+                    "lands": [
+                      "computed"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "number"
+                      ],
+                      "instances": 1,
+                      "maxLen": 0,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.related.maxPages"
+                  }
+                },
+                {
+                  "name": "count",
+                  "title": "Posts shown",
+                  "type": "number",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "declared",
+                    "fingerprint": "f5d1f568",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "number"
+                    },
+                    "lands": [
+                      "computed"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "number"
+                      ],
+                      "instances": 1,
+                      "maxLen": 0,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.related.count"
+                  }
+                },
+                {
+                  "name": "eyebrow",
+                  "title": "Kicker",
+                  "type": "group",
+                  "fields": [
+                    {
+                      "name": "label",
+                      "title": "Kicker text",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "30499c8f",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "string"
+                        },
+                        "lands": [
+                          "text:block"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 12,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "News & press"
+                          ]
+                        },
+                        "usedBy": 1
+                      },
+                      "origin": {
+                        "file": "src/config/pages/blog.ts",
+                        "path": "postPage.related.eyebrow.label"
+                      }
+                    },
+                    {
+                      "name": "icon",
+                      "title": "Symbol",
+                      "type": "icon",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "landing",
+                        "fingerprint": "e8ce4701",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "string"
+                        },
+                        "lands": [
+                          "condition",
+                          "svg-geometry"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 113,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false
+                        },
+                        "usedBy": 1
+                      },
+                      "origin": {
+                        "file": "src/config/pages/blog.ts",
+                        "path": "postPage.related.eyebrow.icon"
+                      },
+                      "slot": {
+                        "form": "geometry",
+                        "wrapper": {
+                          "attrs": {
+                            "class": "size-7 shrink-0",
+                            "fill": "none",
+                            "aria-hidden": "true"
+                          },
+                          "viewBox": "0 0 28 28"
+                        },
+                        "owned": [
+                          {
+                            "tag": "path",
+                            "attrs": {
+                              "stroke": "#0c1a2f",
+                              "stroke-width": "1.476",
+                              "stroke-linecap": "round",
+                              "stroke-linejoin": "round"
+                            }
+                          }
+                        ],
+                        "ink": {
+                          "kind": "token",
+                          "value": "--ink-2",
+                          "colourField": "iconColor"
+                        },
+                        "strokeStyle": {
+                          "width": "1.476",
+                          "linecap": "round",
+                          "linejoin": "round"
+                        },
+                        "others": [
+                          {
+                            "field": "tone",
+                            "attr": "fill",
+                            "map": {
+                              "mint": "#c5eeec",
+                              "lime": "#daeb8c",
+                              "sky": "#c3dffe",
+                              "violet": "#d1c3fb",
+                              "white": "#ffffff"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "name": "iconColor",
+                      "title": "Symbol colour",
+                      "type": "color",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "landing",
+                        "fingerprint": "",
+                        "titleBy": "agent"
+                      }
+                    },
+                    {
+                      "name": "tone",
+                      "title": "Colour tone",
+                      "type": "segmented",
+                      "options": [
+                        "mint",
+                        "lime",
+                        "sky",
+                        "violet",
+                        "white"
+                      ],
+                      "decision": {
+                        "by": "measured",
+                        "rule": "option-count",
+                        "fingerprint": "6e89d66e",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "union",
+                          "members": [
+                            "mint",
+                            "lime",
+                            "sky",
+                            "violet",
+                            "white"
+                          ]
+                        },
+                        "lands": [
+                          "condition"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 6,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "violet"
+                          ]
+                        },
+                        "usedBy": 1,
+                        "compared": [
+                          "mint",
+                          "lime",
+                          "sky",
+                          "violet",
+                          "white"
+                        ]
+                      },
+                      "origin": {
+                        "file": "src/config/pages/blog.ts",
+                        "path": "postPage.related.eyebrow.tone"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "measured",
+                    "rule": "row-shape",
+                    "fingerprint": "",
+                    "titleBy": "agent"
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.related.eyebrow"
+                  }
+                },
+                {
+                  "name": "viewAll",
+                  "title": "See-all link",
+                  "type": "group",
+                  "fields": [
+                    {
+                      "name": "href",
+                      "title": "Link",
+                      "type": "url",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "landing",
+                        "fingerprint": "b375e090",
+                        "titleBy": "measured"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "attr:href"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 5,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "pattern": "url",
+                          "distinct": [
+                            "/blog"
+                          ]
+                        },
+                        "usedBy": 1
+                      },
+                      "origin": {
+                        "file": "src/config/pages/blog.ts",
+                        "path": "postPage.related.viewAll.href"
+                      }
+                    },
+                    {
+                      "name": "label",
+                      "title": "Link text",
+                      "type": "string",
+                      "decision": {
+                        "by": "measured",
+                        "rule": "copy-length",
+                        "fingerprint": "9423bf43",
+                        "titleBy": "agent"
+                      },
+                      "evidence": {
+                        "declared": {
+                          "kind": "unknown"
+                        },
+                        "lands": [
+                          "text:label"
+                        ],
+                        "source": "data",
+                        "value": {
+                          "kinds": [
+                            "string"
+                          ],
+                          "instances": 1,
+                          "maxLen": 8,
+                          "sentence": false,
+                          "multiline": false,
+                          "markup": false,
+                          "distinct": [
+                            "View all"
+                          ]
+                        },
+                        "usedBy": 1
+                      },
+                      "origin": {
+                        "file": "src/config/pages/blog.ts",
+                        "path": "postPage.related.viewAll.label"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "measured",
+                    "rule": "row-shape",
+                    "fingerprint": "",
+                    "titleBy": "agent"
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.related.viewAll"
+                  }
+                },
+                {
+                  "name": "title",
+                  "title": "Heading",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "4b90853b",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:heading"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 13,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Related Blogs"
+                      ]
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.related.title"
+                  }
+                },
+                {
+                  "name": "paginationLabel",
+                  "title": "Pager label",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "f6d5b638",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "attr:aria"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 19,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Related posts pages"
+                      ]
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.related.paginationLabel"
+                  }
+                },
+                {
+                  "name": "pageLabel",
+                  "title": "Page word",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "f6d5b638",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "attr:aria"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 4,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Page"
+                      ]
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.related.pageLabel"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "measured",
+                "rule": "row-shape",
+                "fingerprint": "",
+                "titleBy": "agent"
+              },
+              "origin": {
+                "file": "src/config/pages/blog.ts",
+                "path": "postPage.related"
+              }
+            },
+            {
+              "name": "copyLink",
+              "title": "Copy button",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "name",
+                  "title": "Button text",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "f6d5b638",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "attr:aria"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 9,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Copy link"
+                      ]
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.copyLink.name"
+                  }
+                },
+                {
+                  "name": "copied",
+                  "title": "Done message",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "23659c1b",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "attr:other"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 1,
+                      "maxLen": 11,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Link copied"
+                      ]
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.copyLink.copied"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "measured",
+                "rule": "row-shape",
+                "fingerprint": "",
+                "titleBy": "agent"
+              },
+              "origin": {
+                "file": "src/config/pages/blog.ts",
+                "path": "postPage.copyLink"
+              }
+            },
+            {
+              "name": "tocTitle",
+              "title": "Contents heading",
+              "type": "string",
+              "decision": {
+                "by": "measured",
+                "rule": "copy-length",
+                "fingerprint": "d6c00e18",
+                "titleBy": "agent"
+              },
+              "evidence": {
+                "declared": {
+                  "kind": "unknown"
+                },
+                "lands": [
+                  "text:block"
+                ],
+                "source": "data",
+                "value": {
+                  "kinds": [
+                    "string"
+                  ],
+                  "instances": 1,
+                  "maxLen": 12,
+                  "sentence": false,
+                  "multiline": false,
+                  "markup": false,
+                  "distinct": [
+                    "On this page"
+                  ]
+                },
+                "usedBy": 1
+              },
+              "origin": {
+                "file": "src/config/pages/blog.ts",
+                "path": "postPage.tocTitle"
+              }
+            },
+            {
+              "name": "shareTitle",
+              "title": "Share heading",
+              "type": "string",
+              "decision": {
+                "by": "measured",
+                "rule": "copy-length",
+                "fingerprint": "d6c00e18",
+                "titleBy": "agent"
+              },
+              "evidence": {
+                "declared": {
+                  "kind": "unknown"
+                },
+                "lands": [
+                  "text:block"
+                ],
+                "source": "data",
+                "value": {
+                  "kinds": [
+                    "string"
+                  ],
+                  "instances": 1,
+                  "maxLen": 5,
+                  "sentence": false,
+                  "multiline": false,
+                  "markup": false,
+                  "distinct": [
+                    "Share"
+                  ]
+                },
+                "usedBy": 1
+              },
+              "origin": {
+                "file": "src/config/pages/blog.ts",
+                "path": "postPage.shareTitle"
+              }
+            },
+            {
+              "name": "share",
+              "title": "Share links",
+              "type": "array",
+              "fields": [
+                {
+                  "name": "name",
+                  "title": "Accessible name",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "f6d5b638",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "attr:aria"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 2,
+                      "maxLen": 17,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "Share on LinkedIn",
+                        "Share on X"
+                      ]
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.share[].name"
+                  },
+                  "required": true
+                },
+                {
+                  "name": "label",
+                  "title": "Short mark",
+                  "type": "string",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "copy-length",
+                    "fingerprint": "9423bf43",
+                    "titleBy": "agent"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [
+                      "text:label"
+                    ],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 2,
+                      "maxLen": 2,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "distinct": [
+                        "in",
+                        "X"
+                      ]
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.share[].label"
+                  },
+                  "required": true
+                },
+                {
+                  "name": "href",
+                  "title": "Link",
+                  "type": "url",
+                  "decision": {
+                    "by": "measured",
+                    "rule": "pattern",
+                    "fingerprint": "72f72051",
+                    "titleBy": "measured"
+                  },
+                  "evidence": {
+                    "declared": {
+                      "kind": "unknown"
+                    },
+                    "lands": [],
+                    "source": "data",
+                    "value": {
+                      "kinds": [
+                        "string"
+                      ],
+                      "instances": 2,
+                      "maxLen": 57,
+                      "sentence": false,
+                      "multiline": false,
+                      "markup": false,
+                      "pattern": "url"
+                    },
+                    "usedBy": 1
+                  },
+                  "origin": {
+                    "file": "src/config/pages/blog.ts",
+                    "path": "postPage.share[].href"
+                  },
+                  "required": true
+                }
+              ],
+              "decision": {
+                "by": "measured",
+                "rule": "row-shape",
+                "fingerprint": "4a15b87a",
+                "titleBy": "agent"
+              },
+              "evidence": {
+                "declared": {
+                  "kind": "unknown"
+                },
+                "lands": [
+                  "map"
+                ],
+                "source": "data",
+                "value": {
+                  "kinds": [
+                    "array"
+                  ],
+                  "instances": 1,
+                  "maxLen": 0,
+                  "sentence": false,
+                  "multiline": false,
+                  "markup": false,
+                  "items": {
+                    "kinds": [
+                      "object"
+                    ]
+                  }
+                },
+                "usedBy": 1
+              },
+              "origin": {
+                "file": "src/config/pages/blog.ts",
+                "path": "postPage.share"
+              }
+            },
+            {
+              "name": "authorTitle",
+              "title": "Author heading",
+              "type": "string",
+              "decision": {
+                "by": "measured",
+                "rule": "copy-length",
+                "fingerprint": "d6c00e18",
+                "titleBy": "agent"
+              },
+              "evidence": {
+                "declared": {
+                  "kind": "unknown"
+                },
+                "lands": [
+                  "text:block"
+                ],
+                "source": "data",
+                "value": {
+                  "kinds": [
+                    "string"
+                  ],
+                  "instances": 1,
+                  "maxLen": 6,
+                  "sentence": false,
+                  "multiline": false,
+                  "markup": false,
+                  "distinct": [
+                    "Author"
+                  ]
+                },
+                "usedBy": 1
+              },
+              "origin": {
+                "file": "src/config/pages/blog.ts",
+                "path": "postPage.authorTitle"
+              }
+            },
+            {
+              "name": "writtenBy",
+              "title": "Byline prefix",
+              "type": "string",
+              "decision": {
+                "by": "measured",
+                "rule": "copy-length",
+                "fingerprint": "d6c00e18",
+                "titleBy": "agent"
+              },
+              "evidence": {
+                "declared": {
+                  "kind": "unknown"
+                },
+                "lands": [
+                  "text:block"
+                ],
+                "source": "data",
+                "value": {
+                  "kinds": [
+                    "string"
+                  ],
+                  "instances": 1,
+                  "maxLen": 10,
+                  "sentence": false,
+                  "multiline": false,
+                  "markup": false,
+                  "distinct": [
+                    "Written by"
+                  ]
+                },
+                "usedBy": 1
+              },
+              "origin": {
+                "file": "src/config/pages/blog.ts",
+                "path": "postPage.writtenBy"
+              }
+            }
+          ],
+          "decision": {
+            "by": "measured",
+            "rule": "row-shape",
+            "fingerprint": "",
+            "titleBy": "agent"
+          },
+          "origin": {
+            "file": "src/config/pages/blog.ts",
+            "path": "postPage"
           }
         }
       ],

@@ -1,4 +1,26 @@
 ---
+import { text as bcmsText, bcmsEntries as bcmsLoadEntries, image as bcmsImage, bcmsImageProps } from "@bettercms-ai/astro/blueprint";
+const bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {
+  const raw = e.slug ?? e.id ?? String(e.file ?? "").replace(/\/index\.[^/.]+$/, "").replace(/^.*\//, "").replace(/\.[^/.]+$/, "");
+  const path = raw.replace(/\/index$/i, "");
+  const base = path.replace(/^.*\//, "");
+  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const undated = (s: string) => s.replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];
+};
+const bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, "blog", { limit: 500 });
+const bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));
+for (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {
+  for (const e of (await bcmsLoadEntries(Astro, "blog", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);
+}
+const bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {
+  for (const slug of bcmsSlugsOf(e)) {
+    const reader = bcmsEntries_blog.get(slug);
+    if (reader) return reader;
+  }
+  return undefined;
+};
+const bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;
 import { Image } from "astro:assets";
 import type { HTMLAttributes } from "astro/types";
 import type { Post } from "@/lib/content";
@@ -30,8 +52,8 @@ const image = {
 <article class={cn("group relative flex flex-col", className)} {...attrs}>
   <div class={cn("overflow-hidden bg-canvas-2", image)}>
     <Image
-      src={data.image}
-      alt={data.imageAlt}
+      {...(bcmsEntryOf_blog(post) ? bcmsImageProps(bcmsEntryOf_blog(post)!, "content.image", data.image) : { src: data.image })}
+      alt={(bcmsEntryOf_blog(post) ? (bcmsImage(bcmsEntryOf_blog(post)!, "content.image")?.altOverride ?? bcmsImage(bcmsEntryOf_blog(post)!, "content.image")?.alt ?? data.imageAlt) : data.imageAlt)}
       widths={[400, 600, 800]}
       sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
       class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -44,10 +66,10 @@ const image = {
     <div class="flex flex-col gap-[7px]">
       <Heading class="text-[22px] leading-[1.22] font-medium tracking-[-0.015em] text-pretty text-ink-2 sm:text-2xl">
         <a href={`/blog/${post.id}`} class="rounded-sm after:absolute after:inset-0 after:content-['']">
-          <span data-split={splitTitle ? "chars" : undefined}>{data.title}</span>
+          <span data-split={splitTitle ? "chars" : undefined}>{(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.title") : data.title)}</span>
         </a>
       </Heading>
-      <p class={cn("text-base leading-[26px] text-body", variant === "grid" && "max-w-[372px]")}>{data.excerpt}</p>
+      <p class={cn("text-base leading-[26px] text-body", variant === "grid" && "max-w-[372px]")}>{(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.excerpt") : data.excerpt)}</p>
     </div>
   </div>
 </article>
