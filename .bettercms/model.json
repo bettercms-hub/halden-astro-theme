@@ -15270,39 +15270,6 @@
       "design": "none",
       "content": [
         {
-          "name": "meshBackground",
-          "type": "text",
-          "title": "Mesh style",
-          "origin": {
-            "file": "src/components/demo/mesh.ts",
-            "path": "meshBackground"
-          },
-          "decision": {
-            "by": "agent",
-            "rule": "copy-length",
-            "titleBy": "agent",
-            "fingerprint": "5d662683"
-          },
-          "evidence": {
-            "lands": [
-              "style"
-            ],
-            "value": {
-              "kinds": [],
-              "markup": false,
-              "maxLen": 0,
-              "sentence": false,
-              "instances": 0,
-              "multiline": false
-            },
-            "source": "computed",
-            "usedBy": 1,
-            "declared": {
-              "kind": "unknown"
-            }
-          }
-        },
-        {
           "name": "bookDemo",
           "title": "Demo page",
           "type": "group",
@@ -26249,39 +26216,6 @@
               "markup": false
             },
             "usedBy": 2
-          }
-        },
-        {
-          "name": "meshBackground",
-          "type": "text",
-          "title": "Mesh style",
-          "origin": {
-            "file": "src/components/demo/mesh.ts",
-            "path": "meshBackground"
-          },
-          "decision": {
-            "by": "agent",
-            "rule": "copy-length",
-            "titleBy": "agent",
-            "fingerprint": "5d662683"
-          },
-          "evidence": {
-            "lands": [
-              "style"
-            ],
-            "value": {
-              "kinds": [],
-              "markup": false,
-              "maxLen": 0,
-              "sentence": false,
-              "instances": 0,
-              "multiline": false
-            },
-            "source": "computed",
-            "usedBy": 2,
-            "declared": {
-              "kind": "unknown"
-            }
           }
         },
         {
