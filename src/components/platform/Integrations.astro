@@ -2,8 +2,17 @@
 import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems } from "@bettercms-ai/astro/blueprint";
 const bcmsBlueprint = await bcmsLoadPage(Astro);
 const bcms_integrations = bcmsBlueprint.section("integrations");
+const bcmsRowValues = (value: any, paths: string[][], kind: "text" | "cell" | "list"): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (!o || !Array.isArray(o[k])) continue; o[k] = o[k].map((row: any) => kind === "list" ? (Array.isArray(row?.items) ? row.items : []) : kind === "text" ? (typeof row?.text === "string" ? row.text : "") : typeof row?.text === "string" && row.text.trim() !== "" ? row.text : row?.on === true); } };
+const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
+const bcmsSplitMarked = (value: any, paths: string[][], key: string, parts: string[], opts: { byLine?: boolean; trim?: boolean } = {}): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p)) { if (!o || typeof o !== "object" || typeof o[key] !== "string") continue; const segs: string[] = []; let last: boolean | undefined; if (opts.byLine) segs.push(...String(o[key]).split("\n")); else for (const part of bcmsMarked(o[key])) { const a = !!part.accent; if (!segs.length || a !== last) { segs.push(""); last = a; } segs[segs.length - 1] += part.text; } if (opts.byLine) while (segs.length > parts.length) segs[parts.length - 1] += "\n" + segs.splice(parts.length, 1)[0]; while (segs.length > parts.length) segs[parts.length - 1] += segs.splice(parts.length, 1)[0]; parts.forEach((k, i) => { let v = segs[i] ?? ""; if (opts.trim && i > 0) v = v.replace(/^ /, ""); if (opts.trim && i < parts.length - 1) v = v.replace(/ $/, ""); o[k] = v; }); } };
+const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
+const integrations = bcmsData(bcms_integrations, "content.integrations") ?? {};
+bcmsKeepSource(integrations, bcmsSource_integrations, [["id"],["speed"]]);
+bcmsSplitMarked(integrations, [["heading"]], "title", ["title","titleMuted"]);
+bcmsKeepIcons(integrations, [[["heading","eyebrow","icon"],{"69afbfab9e6a7b831d8184581342b2265131d559":"M8.875 8.875h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Zm-6.15 6.15h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Z"}]]);
+bcmsRowValues(integrations, [["rows"]], "list");
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { integrations } from "@/config/pages/platform";
+import { integrations as bcmsSource_integrations } from "@/config/pages/platform";
 
 /**
  * Integrations: heading + two endless rows of integration cards (first row scrolls left, second right),
@@ -11,6 +20,7 @@ import { integrations } from "@/config/pages/platform";
  * read by screen readers. Speed in px/s comes from the config. Stops with "reduce motion".
  */
 const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
+import { data as bcmsData, marked as bcmsMarked } from "@bettercms-ai/astro/blueprint";
 ---
 
 <section data-bcms-block="integrations" id={integrations.id} class="scroll-mt-24 bg-canvas py-20 lg:py-[120px]">
