@@ -1,5 +1,4 @@
 ---
-import { bcmsIcon as bcmsIconDraw } from "@bettercms-ai/astro/blueprint";
 import { markPaths } from "./mock";
 
 interface Props {
@@ -12,6 +11,6 @@ const { class: className = "size-6", stroke = 1.48 } = Astro.props;
 ---
 
 <svg class={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-  {bcmsIconDraw(markPaths as never, "circle", {"form":"geometry","wrapper":{"attrs":{"fill":"none","aria-hidden":"true"},"viewBox":"0 0 24 24"},"owned":[{"tag":"path","attrs":{"stroke":"currentColor"}}],"ink":{"kind":"current","colourField":"circleColor"}}).then((bcmsIc) => bcmsIc.native ? <path d={bcmsIc.parts[0]?.["d"] ?? (markPaths.circle)} stroke="currentColor" stroke-width={stroke}></path> : bcmsIc.markup ? <Fragment set:html={bcmsIc.markup} /> : <path d={markPaths.circle} stroke="currentColor" stroke-width={stroke}></path>)}
-  {bcmsIconDraw(markPaths as never, "h", {"form":"geometry","wrapper":{"attrs":{"fill":"none","aria-hidden":"true"},"viewBox":"0 0 24 24"},"owned":[{"tag":"path","attrs":{"stroke":"currentColor","stroke-linecap":"round"}}],"ink":{"kind":"current","colourField":"hColor"},"strokeStyle":{"linecap":"round"}}).then((bcmsIc) => bcmsIc.native ? <path d={bcmsIc.parts[0]?.["d"] ?? (markPaths.h)} stroke="currentColor" stroke-width={stroke} stroke-linecap="round"></path> : bcmsIc.markup ? <Fragment set:html={bcmsIc.markup} /> : <path d={markPaths.h} stroke="currentColor" stroke-width={stroke} stroke-linecap="round"></path>)}
+  <path d={markPaths.circle} stroke="currentColor" stroke-width={stroke}></path>
+  <path d={markPaths.h} stroke="currentColor" stroke-width={stroke} stroke-linecap="round"></path>
 </svg>

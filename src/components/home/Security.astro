@@ -1,15 +1,7 @@
 ---
-import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet } from "@bettercms-ai/astro/blueprint";
-const bcmsBlueprint = await bcmsLoadPage(Astro);
-const bcms_security = bcmsBlueprint.section("security");
-const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
-const bcmsSplitMarked = (value: any, paths: string[][], key: string, parts: string[], opts: { byLine?: boolean; trim?: boolean } = {}): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p)) { if (!o || typeof o !== "object" || typeof o[key] !== "string") continue; const segs: string[] = []; let last: boolean | undefined; if (opts.byLine) segs.push(...String(o[key]).split("\n")); else for (const part of bcmsMarked(o[key])) { const a = !!part.accent; if (!segs.length || a !== last) { segs.push(""); last = a; } segs[segs.length - 1] += part.text; } if (opts.byLine) while (segs.length > parts.length) segs[parts.length - 1] += "\n" + segs.splice(parts.length, 1)[0]; while (segs.length > parts.length) segs[parts.length - 1] += segs.splice(parts.length, 1)[0]; parts.forEach((k, i) => { let v = segs[i] ?? ""; if (opts.trim && i > 0) v = v.replace(/^ /, ""); if (opts.trim && i < parts.length - 1) v = v.replace(/ $/, ""); o[k] = v; }); } };
-const s = bcmsData(bcms_security, "content.security");
-bcmsSplitMarked(s, [[]], "title", ["title","titleAccent"]);
-bcmsKeepIcons(s, [[["eyebrow","icon"],{"d35744ae9f599b2908d5c562e301e917d9bec72e":"M11.78 13.95l1.64 1.64 2.95-3.11M13.99 8.05l5.33 2.05v3.69c0 3.12-2.29 5.25-5.33 6.15-3.03-.9-5.33-3.03-5.33-6.15V10.1l5.33-2.05Z"}]]);
 import Button from "@/components/ui/Button.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
-import { security as bcmsSource_s } from "@/config/pages/home";
+import { security as s } from "@/config/pages/home";
 
 /**
  * "Security" (Figma Section 660:10476, 1440×1182): violet→blue panel with four steps
@@ -25,25 +17,24 @@ const fan = [
   [-36, 374.7, 15.7], [-48, 426.3, 40.9], [-60, 471.6, 76.2], [-72, 508.6, 120.1], [-84, 535.6, 170.8],
 ];
 const pad = (n: number) => String(n + 1).padStart(2, "0");
-import { data as bcmsData, marked as bcmsMarked } from "@bettercms-ai/astro/blueprint";
 ---
 
-<section data-bcms-block="security" class="security rounded-[24px] lg:rounded-[32px]" aria-labelledby="security-title" data-security>
+<section class="security rounded-[24px] lg:rounded-[32px]" aria-labelledby="security-title" data-security>
   <div class="mx-auto max-w-[1200px] px-4 pt-16 pb-16 sm:px-6 lg:px-10 lg:pt-[120px] lg:pb-[112px]">
     <div class="border-l border-canvas/24">
       <div class="mx-auto flex max-w-[731px] flex-col items-center px-4 text-center">
-        <Eyebrow {...{ ...s.eyebrow, label: bcmsText(bcms_security, "content.security.eyebrow.label") }} theme="light" />
+        <Eyebrow {...s.eyebrow} theme="light" />
         <h2 id="security-title" class="mt-4 text-h1 font-medium text-balance text-white" data-split="chars">
-          {bcmsText(bcms_security, "content.security.title")}<span class="text-[#d0ecdf]">{s.titleAccent}</span>
+          {s.title}<span class="text-[#d0ecdf]">{s.titleAccent}</span>
         </h2>
       </div>
 
       <div class="sec-track mt-10 lg:mt-0 lg:pt-[88px]" data-steps-track>
         <div class="sec-stage grid gap-10 lg:grid-cols-[341px_minmax(0,745px)] lg:gap-[33px] lg:items-start" data-steps-stage>
           <div>
-            <div class="sec-tabs -ml-px hidden w-full max-w-[321px] flex-col gap-0.5" role="tablist" aria-label={bcmsText(bcms_security, "content.security.tabsLabel")} aria-orientation="vertical">
+            <div class="sec-tabs -ml-px hidden w-full max-w-[321px] flex-col gap-0.5" role="tablist" aria-label={s.tabsLabel} aria-orientation="vertical">
               {
-                bcmsItems(bcms_security, "content.security.steps").map((it) => ({ ...((s.steps)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), label: bcmsText(it, "label"), title: bcmsText(it, "title"), description: bcmsText(it, "description") })).map((step, i) => (
+                s.steps.map((step, i) => (
                   <button
                     type="button"
                     role="tab"
@@ -61,7 +52,7 @@ import { data as bcmsData, marked as bcmsMarked } from "@bettercms-ai/astro/blue
             </div>
             <div class="sec-panels mt-0 grid gap-10 pl-5 lg:mt-[75px]">
               {
-                bcmsItems(bcms_security, "content.security.steps").map((it) => ({ ...((s.steps)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), label: bcmsText(it, "label"), title: bcmsText(it, "title"), description: bcmsText(it, "description") })).map((step, i) => (
+                s.steps.map((step, i) => (
                   <div id={`sec-panel-${i}`} class="sec-panel" aria-labelledby={`sec-title-${i}`} data-step={i} data-step-panel data-active={i === 0 ? "" : undefined}>
                     <h3 id={`sec-title-${i}`} class="max-w-[321px] text-h3 font-medium whitespace-pre-line text-canvas">{step.title}</h3>
                     <p class="mt-[11px] max-w-[321px] text-base leading-[26px] text-canvas">{step.description}</p>
@@ -70,7 +61,7 @@ import { data as bcmsData, marked as bcmsMarked } from "@bettercms-ai/astro/blue
               }
             </div>
             <div class="mt-7 pl-5">
-              <Button href={bcmsText(bcms_security, "content.security.cta.href")} variant="light" class="bg-canvas">{bcmsText(bcms_security, "content.security.cta.label")}</Button>
+              <Button href={s.cta.href} variant="light" class="bg-canvas">{s.cta.label}</Button>
             </div>
           </div>
 
@@ -82,7 +73,7 @@ import { data as bcmsData, marked as bcmsMarked } from "@bettercms-ai/astro/blue
               <span class="absolute top-[104px] left-[279px] h-[270px] w-0.5 bg-linear-to-b from-white/6 to-[#c8defb]/28" />
               <div class="absolute top-0 left-[308px] grid w-[292px]">
                 {
-                  bcmsItems(bcms_security, "content.security.steps").map((it) => ({ ...((s.steps)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), label: bcmsText(it, "label"), title: bcmsText(it, "title"), description: bcmsText(it, "description") })).map((step, i) => (
+                  s.steps.map((step, i) => (
                     <div class="sec-card rounded-[24px] border border-canvas bg-canvas px-[18px] pt-[18px] pb-4 shadow-[0_1px_2px_0_rgb(50_25_4/0.05),0_18px_44px_0_rgb(50_25_4/0.12)]" data-step={i} data-active={i === 0 ? "" : undefined}>
                       <div class="flex items-center justify-between">
                         <p class="flex items-center gap-2.5 text-h4 leading-6 font-medium tracking-[-0.015em] text-ink">
@@ -111,10 +102,10 @@ import { data as bcmsData, marked as bcmsMarked } from "@bettercms-ai/astro/blue
         </div>
       </div>
 
-      <p class="pt-16 pl-5 text-sm leading-[18px] font-medium tracking-[0.02em] text-canvas uppercase lg:pt-24">{bcmsText(bcms_security, "content.security.statsLabel")}</p>
+      <p class="pt-16 pl-5 text-sm leading-[18px] font-medium tracking-[0.02em] text-canvas uppercase lg:pt-24">{s.statsLabel}</p>
       <dl class="mt-7 grid border-y border-canvas/24 md:grid-cols-3">
         {
-          bcmsItems(bcms_security, "content.security.stats").map((it) => ({ value: bcmsText(it, "value"), label: bcmsText(it, "label"), count: ((bcmsGet(it, "count") as boolean | undefined)) })).map((stat, i) => (
+          s.stats.map((stat, i) => (
             <div class:list={["flex items-center gap-[22px] px-5 py-[30px] md:px-8", i > 0 && "border-t border-canvas/24 md:border-t-0", i < 2 && "md:border-r md:border-canvas/24"]}>
               <dt class="text-[15px] leading-[21px] whitespace-pre-line text-canvas">{stat.label}</dt>
               <dd class="order-first text-[44px] leading-[1.1] font-medium tracking-[-0.03em] text-canvas" data-count={stat.count ? stat.value : undefined}>

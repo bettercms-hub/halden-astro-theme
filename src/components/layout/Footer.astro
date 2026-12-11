@@ -1,19 +1,13 @@
 ---
-import { bcmsGlobals as bcmsLoadGlobals, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
-const bcmsBlueprint = await bcmsLoadGlobals(Astro);
-const bcms_footer = bcmsBlueprint.section("footer");
-const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
-const siteConfig = bcmsData(bcms_footer, "content.siteConfig") ?? {};
-bcmsKeepSource(siteConfig, bcmsSource_siteConfig, [["legalName"],["url"],["title"],["description"],["locale"],["cta"],["nav"]]);
 import LogoMark from "@/components/ui/LogoMark.astro";
-import { siteConfig as bcmsSource_siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { isExternal } from "@/lib/utils";
 
 const { columns, copyright, credit } = siteConfig.footer;
 const linkClass = "flex w-fit min-h-11 items-center text-[17px] leading-[22px] text-ink-2 transition-colors hover:text-brand md:min-h-0";
 ---
 
-<footer data-bcms-block="footer" class="relative overflow-hidden bg-surface">
+<footer class="relative overflow-hidden bg-surface">
   <!-- Link columns: 5 × 224px, 32px gap at 1440 -->
   <div class="mx-auto max-w-[90rem] px-4 pt-16 sm:px-6 lg:px-12 lg:pt-[104px] xl:px-24">
     <nav aria-label="Footer" class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">

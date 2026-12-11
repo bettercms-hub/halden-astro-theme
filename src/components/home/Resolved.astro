@@ -1,12 +1,6 @@
 ---
-import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData, bcmsImageDraw } from "@bettercms-ai/astro/blueprint";
-const bcmsBlueprint = await bcmsLoadPage(Astro);
-const bcms_resolved = bcmsBlueprint.section("resolved");
-const bcmsKeepImages = (value: any, source: any, paths: string[][], modes: string[] = []): void => { const stem = (src: unknown) => { const file = String(src ?? "").split(/[?#]/)[0]!.split("/").pop() ?? ""; const dot = file.indexOf("."); return dot < 0 ? file : file.slice(0, dot); }; const at = (o: any, keys: string[]): unknown[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const keep = (o: any, s: any, keys: string[], own: unknown[], mode: string): void => { if (o == null) return; const [k, ...rest] = keys; if (k === "*") { if (Array.isArray(o)) o.forEach((x, i) => keep(x, Array.isArray(s) ? s[i] : undefined, rest, own, mode)); return; } if (rest.length) return keep(o[k!], s?.[k!], rest, own, mode); const v = o[k!]; if (!v || typeof v !== "object" || typeof v.src !== "string") return; const st = stem(v.src); const hit = own.find((x) => st !== "" && String(typeof x === "string" ? x : (x as any)?.src ?? "").includes("/" + st + ".")); if (hit !== undefined) o[k!] = hit; else if (mode === "draw") v.own = s?.[k!]; else if (mode === "own" && s?.[k!] !== undefined) o[k!] = s[k!]; else if (own.length && own.every((x) => typeof x === "string")) o[k!] = v.src; }; paths.forEach((p, i) => keep(value, source, p, at(source, p), modes[i] ?? "url")); };
-const r = bcmsData(bcms_resolved, "content.resolved");
-bcmsKeepImages(r, bcmsSource_r, [["photos","reader"],["photos","family"],["photos","corridor"],["photos","hands"]], ["draw","draw","draw","draw"]);
 import { Image } from "astro:assets";
-import { resolved as bcmsSource_r } from "@/config/pages/home";
+import { resolved as r } from "@/config/pages/home";
 import { getImage } from "@/lib/images";
 
 /**
@@ -39,12 +33,12 @@ const check = "M5.375 8.188 7.063 9.875l3.562-3.563";
 const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.923 4.308v7.384M11.077 4.308v7.384M4.923 8h6.154";
 ---
 
-<section data-bcms-block="resolved" class="res relative" data-resolved aria-labelledby="resolved-title">
+<section class="res relative" data-resolved aria-labelledby="resolved-title">
   <div class="res-stage relative overflow-hidden lg:sticky lg:top-[-80px]">
     <div class="res-comp relative mx-auto">
       <div class="res-items hidden lg:block" aria-hidden="true">
         <div class={photo} style="left:36px;top:290px;width:156px;height:190px" data-m={m("reader")}>
-          <Image {...bcmsImageDraw(r.photos.reader, (bcmsOwn: any) => getImage(bcmsOwn))} alt="" widths={[200, 400]} sizes="156px" class="size-full object-cover" />
+          <Image src={getImage(r.photos.reader)} alt="" widths={[200, 400]} sizes="156px" class="size-full object-cover" />
         </div>
         <div class={`${card} w-[230px] bg-[#eff5fe]`} style="left:158.4px;top:250px" data-m={m("callLog")}>
           <div class="flex items-center justify-between gap-4">
@@ -72,10 +66,10 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
           </ul>
         </div>
         <div class={photo} style="left:648px;top:40px;width:190px;height:132px" data-m={m("family")}>
-          <Image {...bcmsImageDraw(r.photos.family, (bcmsOwn: any) => getImage(bcmsOwn))} alt="" widths={[240, 480]} sizes="190px" class="size-full object-cover" />
+          <Image src={getImage(r.photos.family)} alt="" widths={[240, 480]} sizes="190px" class="size-full object-cover" />
         </div>
         <div class={photo} style="left:1197.6px;top:410px;width:156px;height:168px" data-m={m("hands")}>
-          <Image {...bcmsImageDraw(r.photos.hands, (bcmsOwn: any) => getImage(bcmsOwn))} alt="" widths={[200, 400]} sizes="156px" class="size-full object-cover" />
+          <Image src={getImage(r.photos.hands)} alt="" widths={[200, 400]} sizes="156px" class="size-full object-cover" />
         </div>
         <div class={`${card} w-[250px] bg-mint-tint`} style="left:1182.8px;top:360px" data-m={m("insurance")}>
           <div class="flex items-center justify-between gap-4">
@@ -118,7 +112,7 @@ const logo = "M15.077 8A7.077 7.077 0 1 1 .923 8a7.077 7.077 0 0 1 14.154 0ZM4.9
           <p class="mt-1 pl-6 text-xs leading-4 text-muted">{r.refill.meta}</p>
         </div>
         <div class={photo} style="left:1068.8px;top:120px;width:112px;height:132px" data-m={m("corridor")}>
-          <Image {...bcmsImageDraw(r.photos.corridor, (bcmsOwn: any) => getImage(bcmsOwn))} alt="" widths={[160, 320]} sizes="112px" class="size-full object-cover" />
+          <Image src={getImage(r.photos.corridor)} alt="" widths={[160, 320]} sizes="112px" class="size-full object-cover" />
         </div>
       </div>
 

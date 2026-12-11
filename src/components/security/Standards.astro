@@ -1,26 +1,18 @@
 ---
-import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
-const bcmsBlueprint = await bcmsLoadPage(Astro);
-const bcms_standards = bcmsBlueprint.section("standards");
-const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
-const bcmsKeepSource = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { if (o[k] == null) o[k] = {}; o = o[k]; s = s?.[k]; } if (s != null) o[p[p.length - 1]!] = s[p[p.length - 1]!]; } };
-const standards = bcmsData(bcms_standards, "content.standards") ?? {};
-bcmsKeepSource(standards, bcmsSource_standards, [["id"]]);
-bcmsKeepIcons(standards, [[["eyebrow","icon"],{"69c82356259f60f1117861d0f59979d0a88a5d67":"M11.786 13.959l1.64 1.64 2.952-3.116M14 8.055l5.33 2.05v3.69c0 3.116-2.296 5.248-5.33 6.15-3.034-.902-5.33-3.034-5.33-6.15v-3.69L14 8.055Z"}]]);
 import Container from "@/components/ui/Container.astro";
-import { standards as bcmsSource_standards } from "@/config/pages/security";
+import { standards } from "@/config/pages/security";
 import SectionIntro from "./SectionIntro.astro";
 
 /** Figma "Standards" (1440×571): heading + five badge cards with a shield mark. */
 const s = standards;
 ---
 
-<section data-bcms-block="standards" id={s.id} class="py-16 lg:py-24" aria-labelledby="standards-title">
+<section id={s.id} class="py-16 lg:py-24" aria-labelledby="standards-title">
   <Container>
     <SectionIntro id="standards-title" eyebrow={s.eyebrow} title={s.title} titleMuted={s.titleMuted} gap="sm" />
     <ul class="mt-10 grid gap-4 sm:grid-cols-6 lg:mt-12 lg:grid-cols-5">
       {
-        bcmsItems(bcms_standards, "content.standards.items").map((it) => ({ title: bcmsText(it, "title"), text: bcmsText(it, "text") })).map((item) => (
+        s.items.map((item) => (
           <li class="flex flex-col items-center gap-5 rounded-[20px] bg-canvas-2 px-6 py-7 text-center sm:col-span-2 sm:[&:nth-child(n+4)]:col-span-3 lg:col-span-1 lg:[&:nth-child(n+4)]:col-span-1">
             <svg class="size-[52px] shrink-0" viewBox="0 0 52 52" fill="none" aria-hidden="true">
               <rect width="52" height="52" rx="26" fill="var(--ink)" />

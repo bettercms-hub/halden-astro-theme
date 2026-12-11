@@ -1,15 +1,7 @@
 ---
-import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
-const bcmsBlueprint = await bcmsLoadPage(Astro);
-const bcms_compare = bcmsBlueprint.section("compare");
-const bcmsRowValues = (value: any, paths: string[][], kind: "text" | "cell" | "list"): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (!o || !Array.isArray(o[k])) continue; o[k] = o[k].map((row: any) => kind === "list" ? (Array.isArray(row?.items) ? row.items : []) : kind === "text" ? (typeof row?.text === "string" ? row.text : "") : typeof row?.text === "string" && row.text.trim() !== "" ? row.text : row?.on === true); } };
-const bcmsKeepIcons = (value: any, icons: [string[], Record<string, string>][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const file = (src: string) => { try { return decodeURIComponent(src.split(/[?#]/)[0]!.split("/").pop() ?? "").toLowerCase(); } catch { return ""; } }; for (const [keys, tokens] of icons) for (const o of at(value, keys.slice(0, -1))) { const k = keys[keys.length - 1]!; const v = o?.[k]; if (!v || typeof v !== "object" || typeof v.src !== "string") continue; const name = file(v.src); const hit = Object.entries(tokens).find(([h]) => name === h.toLowerCase() + ".svg" || name.endsWith("-" + h.toLowerCase() + ".svg")); o[k] = hit ? hit[1] : v.src; } };
-const compare = bcmsData(bcms_compare, "content.compare");
-bcmsKeepIcons(compare, [[["eyebrow","icon"],{"69afbfab9e6a7b831d8184581342b2265131d559":"M8.875 8.875h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Zm-6.15 6.15h4.1v4.1h-4.1v-4.1Zm6.15 0h4.1v4.1h-4.1v-4.1Z"}]]);
-bcmsRowValues(compare, [["groups","*","rows","*","values"]], "cell");
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
-import { compare as bcmsSource_compare } from "@/config/pages/pricing";
+import { compare } from "@/config/pages/pricing";
 import { cn } from "@/lib/utils";
 
 /**
@@ -21,7 +13,7 @@ const featured = c.plans.map((plan) => Boolean(plan.featured));
 const col = (i: number) => (featured[i] ? "bg-[rgb(200_222_251/0.28)]" : "");
 ---
 
-<section data-bcms-block="compare" class="bg-canvas-2 py-20 lg:py-[120px]" aria-labelledby="compare-title">
+<section class="bg-canvas-2 py-20 lg:py-[120px]" aria-labelledby="compare-title">
   <Container>
     <SectionIntro id="compare-title" eyebrow={c.eyebrow} title={c.title} />
 
@@ -30,7 +22,7 @@ const col = (i: number) => (featured[i] ? "bg-[rgb(200_222_251/0.28)]" : "");
         <caption class="sr-only">{c.title}</caption>
         <colgroup>
           <col class="w-[34%] md:w-[33.65%]" />
-          {bcmsItems(bcms_compare, "content.compare.plans").map((it) => ({ ...((c.plans)[["i1","i2","i3"].indexOf(it.id)] ?? {}), name: bcmsText(it, "name"), price: bcmsText(it, "price"), note: bcmsText(it, "note") })).map(() => <col class="w-[22.115%]" />)}
+          {c.plans.map(() => <col class="w-[22.115%]" />)}
         </colgroup>
         <thead>
           <tr>
@@ -39,7 +31,7 @@ const col = (i: number) => (featured[i] ? "bg-[rgb(200_222_251/0.28)]" : "");
               <p class="mt-1.5 text-base leading-6 text-muted" data-split="words">{c.intro.text}</p>
             </td>
             {
-              bcmsItems(bcms_compare, "content.compare.plans").map((it) => ({ ...((c.plans)[["i1","i2","i3"].indexOf(it.id)] ?? {}), name: bcmsText(it, "name"), price: bcmsText(it, "price"), note: bcmsText(it, "note") })).map((plan, i) => (
+              c.plans.map((plan, i) => (
                 <th scope="col" class={cn("px-2 pt-8 pb-7 align-bottom font-normal", col(i))}>
                   <div class="flex flex-col items-center gap-3.5 text-center">
                     <p class="flex items-center gap-2">
@@ -70,12 +62,12 @@ const col = (i: number) => (featured[i] ? "bg-[rgb(200_222_251/0.28)]" : "");
           </tr>
         </thead>
         {
-          bcmsItems(bcms_compare, "content.compare.groups").map((it) => ({ ...((c.groups)[["i1","i2","i3"].indexOf(it.id)] ?? {}), title: bcmsText(it, "title") })).map((group) => (
+          c.groups.map((group) => (
             <tbody>
               <tr>
                 <th
                   scope="colgroup"
-                  colspan={bcmsItems(bcms_compare, "content.compare.plans").map((it) => ({ ...((c.plans)[["i1","i2","i3"].indexOf(it.id)] ?? {}), name: bcmsText(it, "name"), price: bcmsText(it, "price"), note: bcmsText(it, "note") })).length + 1}
+                  colspan={c.plans.length + 1}
                   class="border-t border-line bg-canvas-2 px-4 py-3.5 font-mono text-xs leading-4 font-semibold tracking-[0.06em] text-ink-2 uppercase sm:px-8"
                 >
                   <span class="compare-sticky-text">{group.title}</span>

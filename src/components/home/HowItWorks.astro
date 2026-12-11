@@ -1,7 +1,4 @@
 ---
-import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems } from "@bettercms-ai/astro/blueprint";
-const bcmsBlueprint = await bcmsLoadPage(Astro);
-const bcms_howItWorks = bcmsBlueprint.section("howItWorks");
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { jobs as j } from "@/config/pages/home";
 import JobVisual from "./JobVisual.astro";
@@ -16,21 +13,21 @@ import JobVisual from "./JobVisual.astro";
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 ---
 
-<section data-bcms-block="howItWorks" class="bg-canvas py-20 lg:py-32" aria-labelledby="jobs-title" data-jobs>
+<section class="bg-canvas py-20 lg:py-32" aria-labelledby="jobs-title" data-jobs>
   <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
     <div class="flex flex-col items-center text-center">
-      <Eyebrow {...{ ...j.eyebrow, label: bcmsText(bcms_howItWorks, "content.jobs.eyebrow.label") }} />
+      <Eyebrow {...j.eyebrow} />
       <h2 id="jobs-title" class="mt-[19px] max-w-[960px] text-h1 font-medium whitespace-pre-line text-balance text-ink" data-split="chars">
-        {bcmsText(bcms_howItWorks, "content.jobs.title")}<span class="text-muted">{j.titleMuted}</span>
+        {j.title}<span class="text-muted">{j.titleMuted}</span>
       </h2>
-      <p class="mt-[19px] max-w-[620px] text-lead text-muted" data-split="words">{bcmsText(bcms_howItWorks, "content.jobs.description")}</p>
+      <p class="mt-[19px] max-w-[620px] text-lead text-muted" data-split="words">{j.description}</p>
     </div>
 
     <div class="jobs-track mt-12 lg:mt-8 lg:pt-20" data-jobs-track data-steps-track>
       <div class="jobs-stage relative" data-jobs-stage data-steps-stage>
-        <div class="jobs-tabs hidden flex-col gap-1" role="tablist" aria-label={bcmsText(bcms_howItWorks, "content.jobs.tabsLabel")} aria-orientation="vertical" data-jobs-tabs>
+        <div class="jobs-tabs hidden flex-col gap-1" role="tablist" aria-label={j.tabsLabel} aria-orientation="vertical" data-jobs-tabs>
           {
-            bcmsItems(bcms_howItWorks, "content.jobs.items").map((it) => ({ ...((j.items)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), label: bcmsText(it, "label"), title: bcmsText(it, "title"), description: bcmsText(it, "description") })).map((item, i) => (
+            j.items.map((item, i) => (
               <button
                 type="button"
                 role="tab"
@@ -49,7 +46,7 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
 
         <div class="jobs-list flex flex-col gap-16">
           {
-            bcmsItems(bcms_howItWorks, "content.jobs.items").map((it) => ({ ...((j.items)[["i1","i2","i3","i4"].indexOf(it.id)] ?? {}), label: bcmsText(it, "label"), title: bcmsText(it, "title"), description: bcmsText(it, "description") })).map((item, i) => (
+            j.items.map((item, i) => (
               <article id={`job-${item.id}`} class="job flex flex-col gap-6" aria-labelledby={`job-title-${item.id}`} data-job data-step={i} data-step-panel data-active={i === 0 ? "" : undefined}>
                 <div class="job-text max-w-[620px]">
                   <h3 id={`job-title-${item.id}`} class="text-h3 font-medium text-ink">{item.title}</h3>
@@ -63,7 +60,7 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
                     </p>
                     <p class="flex items-center gap-2 rounded-full bg-canvas px-3 py-1.5 text-[13px] leading-[17px] text-ink">
                       <span class="size-1.5 rounded-full bg-[#6bb1ff]" aria-hidden="true" />
-                      {bcmsText(bcms_howItWorks, "content.jobs.live")}
+                      {j.live}
                     </p>
                   </div>
                   <div class="job-visual relative mt-7 h-[calc(383px*var(--vs))]" aria-hidden="true" data-job-visual>

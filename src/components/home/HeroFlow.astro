@@ -1,5 +1,4 @@
 ---
-import { bcmsIcon as bcmsIconDraw } from "@bettercms-ai/astro/blueprint";
 import { hero } from "@/config/pages/home";
 
 /**
@@ -50,7 +49,7 @@ const outDelay = [0.98, 1.06, 1.14];
     {
       f.inputs.map((item, i) => (
         <div class="flow-in flow-node absolute left-0 h-9 w-[200px]" style={`top:${rows[i]}px;--d:${inDelay[i]}s;--from:translateX(-16px)`}>
-          <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke="#64A0F8" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">{bcmsIconDraw(item as never, "icon", {"form":"geometry","wrapper":{"attrs":{"class":"size-3.5 shrink-0","fill":"none","stroke":"#64A0F8","stroke-width":"1.05","stroke-linecap":"round","stroke-linejoin":"round"},"viewBox":"0 0 14 14"},"owned":[{"tag":"path","attrs":{}}],"ink":{"kind":"token","value":"--icon-64a0f8","colourField":"iconColor"},"strokeStyle":{"width":"1.05","linecap":"round","linejoin":"round"}}).then((bcmsIc) => bcmsIc.native ? <path d={bcmsIc.parts[0]?.["d"] ?? (item.icon)} /> : bcmsIc.markup ? <Fragment set:html={bcmsIc.markup} /> : <path d={item.icon} />)}</svg>
+          <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke="#64A0F8" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg>
           {item.label}
         </div>
       ))
@@ -60,7 +59,7 @@ const outDelay = [0.98, 1.06, 1.14];
       f.steps.map((item, i) => (
         <div class="flow-in absolute top-24 h-[38px] w-[220px]" style={`left:${stepX[i]}px;--d:${stepDelay[i]}s;--from:scale(0.92)`} data-kind="pop">
           <div class:list={["flow-node size-full", i === 0 && "flow-node--active"]}>
-            <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke={i === 0 ? "#6EDDC5" : "#A28CF8"} stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">{bcmsIconDraw(item as never, "icon", {"form":"geometry","wrapper":{"attrs":{"class":"size-3.5 shrink-0","fill":"none","stroke-width":"1.05","stroke-linecap":"round","stroke-linejoin":"round"},"viewBox":"0 0 14 14"},"owned":[{"tag":"path","attrs":{}}],"ink":{"kind":"expr","value":"i === 0 ? \"#6EDDC5\" : \"#A28CF8\"","colourField":"iconColor"},"strokeStyle":{"width":"1.05","linecap":"round","linejoin":"round"}}).then((bcmsIc) => bcmsIc.native ? <path d={bcmsIc.parts[0]?.["d"] ?? (item.icon)} /> : bcmsIc.markup ? <Fragment set:html={bcmsIc.markup} /> : <path d={item.icon} />)}</svg>
+            <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke={i === 0 ? "#6EDDC5" : "#A28CF8"} stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg>
             {item.label}
           </div>
         </div>
@@ -70,7 +69,7 @@ const outDelay = [0.98, 1.06, 1.14];
     {
       f.outputs.map((item, i) => (
         <div class="flow-in flow-node absolute left-[1068px] h-9 w-[180px]" style={`top:${rows[i]}px;--d:${outDelay[i]}s;--from:translateX(16px)`}>
-          <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke="#AADF6F" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round">{bcmsIconDraw(item as never, "icon", {"form":"geometry","wrapper":{"attrs":{"class":"size-3.5 shrink-0","fill":"none","stroke":"#AADF6F","stroke-width":"1.05","stroke-linecap":"round","stroke-linejoin":"round"},"viewBox":"0 0 14 14"},"owned":[{"tag":"path","attrs":{}}],"ink":{"kind":"token","value":"--lime","colourField":"iconColor"},"strokeStyle":{"width":"1.05","linecap":"round","linejoin":"round"}}).then((bcmsIc) => bcmsIc.native ? <path d={bcmsIc.parts[0]?.["d"] ?? (item.icon)} /> : bcmsIc.markup ? <Fragment set:html={bcmsIc.markup} /> : <path d={item.icon} />)}</svg>
+          <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" fill="none" stroke="#AADF6F" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d={item.icon} /></svg>
           {item.label}
         </div>
       ))

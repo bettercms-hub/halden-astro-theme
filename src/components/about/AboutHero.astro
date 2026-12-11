@@ -1,12 +1,8 @@
 ---
-import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
-const bcmsBlueprint = await bcmsLoadPage(Astro);
-const bcms_aboutHero = bcmsBlueprint.section("aboutHero");
-const hero = bcmsData(bcms_aboutHero, "content.hero");
 import Button from "@/components/ui/Button.astro";
 import PlayIcon from "@/components/ui/PlayIcon.astro";
 import SplitText from "./SplitText.astro";
-import { hero as bcmsSource_hero } from "@/config/pages/about";
+import { hero } from "@/config/pages/about";
 
 /**
  * About hero (Figma "Hero / Content", 1440×700): centred two-tone heading on a soft
@@ -14,7 +10,7 @@ import { hero as bcmsSource_hero } from "@/config/pages/about";
  */
 ---
 
-<section data-bcms-block="aboutHero" class="about-hero relative overflow-hidden">
+<section class="about-hero relative overflow-hidden">
   <div class="mx-auto flex max-w-[928px] flex-col items-center px-4 pt-14 pb-20 text-center sm:px-6 sm:pt-24 sm:pb-28 lg:px-6 lg:py-[176px]">
     <SplitText
       as="h1"

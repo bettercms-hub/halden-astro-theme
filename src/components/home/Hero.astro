@@ -1,7 +1,4 @@
 ---
-import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems } from "@bettercms-ai/astro/blueprint";
-const bcmsBlueprint = await bcmsLoadPage(Astro);
-const bcms_hero = bcmsBlueprint.section("hero");
 import { Image } from "astro:assets";
 import Container from "@/components/ui/Container.astro";
 import PlayIcon from "@/components/ui/PlayIcon.astro";
@@ -22,7 +19,7 @@ const bars: [number, string][] = [
 ];
 ---
 
-<section data-bcms-block="hero" class="pb-10 sm:pb-16 lg:pb-[165px]" aria-labelledby="hero-title">
+<section class="pb-10 sm:pb-16 lg:pb-[165px]" aria-labelledby="hero-title">
   <Container size="wide" class="px-3 sm:px-6">
     <div class="relative isolate overflow-hidden rounded-card bg-ink-2 px-5 pt-12 pb-8 sm:px-10 sm:pt-14 md:pb-[max(2rem,calc(72px*var(--flow-s)))] lg:px-16 lg:pt-16" data-hero-card="">
       <Image
@@ -38,22 +35,22 @@ const bars: [number, string][] = [
 
       <div class="max-w-[760px]">
         <h1 id="hero-title" class="text-display font-medium text-white" data-split="chars">
-          {bcmsText(bcms_hero, "content.hero.titleStart")}{" "}<span class="hero-wave" aria-hidden="true">{bars.map(([h, c], i) => <span style={`--h:${h}px;--c:${c};--i:${i}`} />)}</span>{" "}{bcmsText(bcms_hero, "content.hero.title")}<br />{hero.titleLine2}
+          {hero.titleStart}{" "}<span class="hero-wave" aria-hidden="true">{bars.map(([h, c], i) => <span style={`--h:${h}px;--c:${c};--i:${i}`} />)}</span>{" "}{hero.titleEnd}<br />{hero.titleLine2}
         </h1>
-        <p class="mt-5 max-w-[663px] text-lead text-white/82" data-split="words">{bcmsText(bcms_hero, "content.hero.description")}</p>
+        <p class="mt-5 max-w-[663px] text-lead text-white/82" data-split="words">{hero.description}</p>
         <div class="mt-8 flex flex-wrap gap-3 sm:mt-[35px]">
           <a
-            href={bcmsText(bcms_hero, "content.hero.primary.href")}
+            href={hero.primary.href}
             class="hero-btn min-h-[52px] flex-1 rounded-[18px] bg-[#3465e8] px-5 sm:px-6 text-base leading-[21px] shadow-[0_8px_28px_0_rgb(123_175_249/0.45)] hover:scale-[1.02] sm:flex-none"
           >
-            {bcmsText(bcms_hero, "content.hero.primary.label")}
+            {hero.primary.label}
           </a>
           <a
-            href={bcmsText(bcms_hero, "content.hero.secondary.href")}
+            href={hero.secondary.href}
             class="hero-btn min-h-[52px] px-5 sm:px-6 leading-6 flex-1 rounded-[18px] border border-white/17 bg-white/8 text-base text-canvas backdrop-blur-none hover:bg-white/14 sm:flex-none"
           >
             <PlayIcon />
-            {bcmsText(bcms_hero, "content.hero.secondary.label")}
+            {hero.secondary.label}
           </a>
         </div>
       </div>
