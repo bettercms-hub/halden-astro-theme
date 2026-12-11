@@ -149,6 +149,7 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
 
 <script>
   import { reduceMotion } from "@/scripts/motion";
+  import { onEditMotion } from "@bettercms-ai/sdk/motion";
 
   document.querySelectorAll<HTMLElement>("[data-history]").forEach((root) => {
     const cards = [...root.querySelectorAll<HTMLElement>("[data-card]")];
@@ -190,6 +191,22 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
     stage?.addEventListener("pointerleave", pause(false));
     root.addEventListener("focusin", pause(true));
     root.addEventListener("focusout", pause(false));
+
+    // Editor canvas: settle holds the carousel on its current card, replay starts the autoplay again.
+    onEditMotion("[data-history]", {
+      id: "history",
+      settle: (el) => {
+        if (el !== root) return;
+        stop();
+        go(index);
+        el.getAnimations({ subtree: true }).forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());
+      },
+      replay: (el) => {
+        if (el !== root) return;
+        go(index);
+        start();
+      },
+    });
 
     root.querySelector("[data-prev]")?.addEventListener("click", () => go(index - 1));
     root.querySelector("[data-next]")?.addEventListener("click", () => go(index + 1));

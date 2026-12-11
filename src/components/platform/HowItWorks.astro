@@ -291,6 +291,7 @@ import { data as bcmsData, marked as bcmsMarked } from "@bettercms-ai/astro/blue
 
 <script>
   import { reduceMotion } from "@/scripts/motion";
+  import { onEditMotion } from "@bettercms-ai/sdk/motion";
 
   const section = document.querySelector<HTMLElement>("[data-hiw]");
   if (section) {
@@ -385,6 +386,22 @@ import { data as bcmsData, marked as bcmsMarked } from "@bettercms-ai/astro/blue
         });
       }
     };
+
+    // Editor canvas: settle ends a job's mockup entrance, replay plays the shown job's mockup and text again.
+    onEditMotion("[data-hiw-job]", {
+      id: "hiw",
+      settle: (el) => {
+        el.getAnimations({ subtree: true }).forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());
+      },
+      replay: (root) => {
+        const job = root as HTMLElement;
+        if (!job.classList.contains("is-on")) return;
+        job.classList.remove("is-on");
+        void job.offsetWidth;
+        job.classList.add("is-on");
+        playText(job);
+      },
+    });
 
     if (reduceMotion()) jobs.forEach((job) => job.classList.add("is-on"));
     jobs.forEach((job) => io.observe(job));

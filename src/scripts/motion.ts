@@ -10,6 +10,7 @@
  * The start state lives in global.css (only when JS runs and motion is allowed),
  * so content is always visible without JavaScript or with "reduce motion".
  */
+import { onEditMotion } from "@bettercms-ai/sdk/motion";
 
 export const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -62,3 +63,22 @@ function init() {
 }
 
 init();
+
+// Editor canvas: settle shows each reveal and the real number, replay hides it and plays it again.
+onEditMotion("[data-reveal], [data-stagger], [data-count]", {
+  id: "reveal",
+  settle: (root) => {
+    const el = root as HTMLElement;
+    el.setAttribute("data-revealed", "");
+    if (el.dataset.count !== undefined) el.textContent = el.dataset.count;
+    el.getAnimations({ subtree: true }).forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());
+  },
+  replay: (root) => {
+    const el = root as HTMLElement;
+    if (el.dataset.count !== undefined) el.dataset.count = el.textContent || el.dataset.count;
+    el.removeAttribute("data-revealed");
+    void el.offsetWidth;
+    el.setAttribute("data-revealed", "");
+    if (el.dataset.count !== undefined) countUp(el);
+  },
+});

@@ -60,6 +60,33 @@
 
 <script>
   import { reduceMotion } from "@/scripts/motion";
+  import { onEditMotion } from "@bettercms-ai/sdk/motion";
+
+  // Editor canvas: settle puts the heading back to whole text nodes, replay splits it again and plays.
+  onEditMotion("[data-split]", {
+    id: "split",
+    settle: (root) => {
+      const el = root as HTMLElement;
+      const shown = el.querySelector<HTMLElement>(':scope > span[aria-hidden="true"]');
+      if (shown && el.querySelector(":scope > .sr-only")) {
+        shown.querySelectorAll(".split-word, .split-w").forEach((w) => w.replaceWith(w.textContent ?? ""));
+        if (getComputedStyle(el).whiteSpace.startsWith("pre")) shown.querySelectorAll("br:not([class]):not([id])").forEach((br) => br.replaceWith("\n"));
+        el.replaceChildren(...Array.from(shown.childNodes));
+        el.normalize();
+      }
+      el.setAttribute("data-split-ready", "");
+      el.setAttribute("data-split-play", "");
+    },
+    replay: (root) => {
+      const el = root as HTMLElement;
+      if (reduceMotion()) return;
+      if (!el.querySelector(":scope > .sr-only")) split(el);
+      el.setAttribute("data-split-ready", "");
+      el.removeAttribute("data-split-play");
+      void el.offsetWidth;
+      el.setAttribute("data-split-play", "");
+    },
+  });
 
   function split(el: HTMLElement) {
     const mode = el.dataset.split;

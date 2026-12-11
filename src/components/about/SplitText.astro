@@ -154,6 +154,8 @@ const rendered = parts.map((part) => ({
 </style>
 
 <script>
+  import { onEditMotion } from "@bettercms-ai/sdk/motion";
+
   const els = document.querySelectorAll<HTMLElement>("[data-about-split]:not([data-in])");
   const io =
     "IntersectionObserver" in window
@@ -171,5 +173,21 @@ const rendered = parts.map((part) => ({
   els.forEach((el) => {
     if (el.dataset.trigger === "load" || !io) el.setAttribute("data-in", "");
     else io.observe(el);
+  });
+
+  // Editor canvas: settle shows the text at its end, replay hides it and lets the observer reveal it again.
+  onEditMotion("[data-about-split]", {
+    id: "about-split",
+    settle: (el) => {
+      el.setAttribute("data-in", "");
+      el.getAnimations({ subtree: true }).forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());
+    },
+    replay: (root) => {
+      const el = root as HTMLElement;
+      el.removeAttribute("data-in");
+      void el.offsetWidth;
+      if (el.dataset.trigger === "load" || !io) el.setAttribute("data-in", "");
+      else io.observe(el);
+    },
   });
 </script>

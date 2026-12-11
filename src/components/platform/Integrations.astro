@@ -89,6 +89,8 @@ const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
 </style>
 
 <script>
+  import { onEditMotion } from "@bettercms-ai/sdk/motion";
+
   // Match the Framer speed: duration = width of one copy / speed.
   document.querySelectorAll<HTMLElement>("[data-marquee]").forEach((wrap) => {
     const speed = Number(wrap.dataset.speed) || 40;
@@ -99,5 +101,24 @@ const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
       });
     update();
     document.fonts?.ready.then(update);
+
+    // Editor canvas: settle holds the marquee at its start, replay measures the rows again and runs it.
+    onEditMotion("[data-marquee]", {
+      id: "marquee",
+      settle: (el) => {
+        if (el !== wrap) return;
+        el.querySelectorAll(".marquee-row").forEach((row) =>
+          row.getAnimations().forEach((a) => {
+            a.pause();
+            a.currentTime = 0;
+          }),
+        );
+      },
+      replay: (el) => {
+        if (el !== wrap) return;
+        update();
+        el.querySelectorAll(".marquee-row").forEach((row) => row.getAnimations().forEach((a) => a.play()));
+      },
+    });
   });
 </script>

@@ -95,6 +95,23 @@ import FeatureArt from "./FeatureArt.astro";
 </style>
 
 <script>
+  import { onEditMotion } from "@bettercms-ai/sdk/motion";
+
+  // Editor canvas: settle shows the card at its end, replay plays its entrance again.
+  onEditMotion("[data-feature]", {
+    id: "features",
+    settle: (el) => {
+      el.classList.add("is-on");
+      el.getAnimations({ subtree: true }).forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());
+    },
+    replay: (root) => {
+      const el = root as HTMLElement;
+      el.classList.remove("is-on");
+      void el.offsetWidth;
+      el.classList.add("is-on");
+    },
+  });
+
   const cards = document.querySelectorAll<HTMLElement>("[data-feature]");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(

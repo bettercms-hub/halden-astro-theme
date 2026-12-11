@@ -185,6 +185,23 @@ const outDelay = [0.98, 1.06, 1.14];
 </style>
 
 <script>
+  import { onEditMotion } from "@bettercms-ai/sdk/motion";
+
+  // Editor canvas: settle shows the diagram at its end, replay runs the appear sequence again.
+  onEditMotion("[data-hero-flow]", {
+    id: "hero-flow",
+    settle: (el) => {
+      el.setAttribute("data-play", "");
+      el.getAnimations({ subtree: true }).forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());
+    },
+    replay: (root) => {
+      const el = root as HTMLElement;
+      el.removeAttribute("data-play");
+      void el.offsetWidth;
+      el.setAttribute("data-play", "");
+    },
+  });
+
   // Start the appear sequence when 30% of the diagram is in view (Framer threshold 0.3).
   document.querySelectorAll<HTMLElement>("[data-hero-flow]").forEach((el) => {
     if (!("IntersectionObserver" in window)) return el.setAttribute("data-play", "");

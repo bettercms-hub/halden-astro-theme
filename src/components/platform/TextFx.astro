@@ -75,6 +75,32 @@
 
 <script>
   import { reduceMotion } from "@/scripts/motion";
+  import { onEditMotion } from "@bettercms-ai/sdk/motion";
+
+  // Editor canvas: settle puts the text back to whole text nodes, replay splits it again and plays.
+  onEditMotion("[data-fx]", {
+    id: "fx",
+    settle: (root) => {
+      const el = root as HTMLElement;
+      const shown = el.querySelector<HTMLElement>(':scope > span[aria-hidden="true"]');
+      if (shown && el.querySelector(":scope > .sr-only")) {
+        shown.querySelectorAll(".fx-word, .fx-w").forEach((w) => w.replaceWith(w.textContent ?? ""));
+        el.replaceChildren(...Array.from(shown.childNodes));
+        el.normalize();
+      }
+      el.setAttribute("data-fx-ready", "");
+      el.setAttribute("data-fx-play", "");
+    },
+    replay: (root) => {
+      const el = root as HTMLElement;
+      if (reduceMotion()) return;
+      if (!el.querySelector(":scope > .sr-only")) split(el);
+      el.setAttribute("data-fx-ready", "");
+      el.removeAttribute("data-fx-play");
+      void el.offsetWidth;
+      el.setAttribute("data-fx-play", "");
+    },
+  });
 
   function split(el: HTMLElement) {
     const chars = el.dataset.fx === "chars";

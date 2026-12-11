@@ -15,6 +15,7 @@
  *                (with `tabsOnMobile` the tabs are used on every width instead)
  */
 import { reduceMotion } from "@/scripts/motion";
+import { onEditMotion } from "@bettercms-ai/sdk/motion";
 
 export function initSteps(section: HTMLElement, step = 500, { tabsOnMobile = false } = {}) {
   const track = section.querySelector<HTMLElement>("[data-steps-track]");
@@ -104,4 +105,20 @@ export function initSteps(section: HTMLElement, step = 500, { tabsOnMobile = fal
   setMode();
   desktop.addEventListener("change", setMode);
   window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Editor canvas: settle ends a step's entrance, replay plays the current step's entrance again.
+  onEditMotion("[data-step]", {
+    id: "steps",
+    settle: (el) => {
+      if (!section.contains(el)) return;
+      el.getAnimations({ subtree: true }).forEach((a) => a.effect?.getTiming().iterations !== Infinity && a.finish());
+    },
+    replay: (el) => {
+      if (!section.contains(el) || !el.hasAttribute("data-active")) return;
+      el.removeAttribute("data-active");
+      void (el as HTMLElement).offsetWidth;
+      if (desktop.matches || tabsOnMobile) select(active);
+      else el.setAttribute("data-active", "");
+    },
+  });
 }
