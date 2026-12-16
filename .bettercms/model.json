@@ -970,28 +970,6 @@
                 "fingerprint": ""
               },
               "required": true
-            },
-            {
-              "name": "scriptText2",
-              "title": "Script text2",
-              "type": "text",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "fingerprint": "",
-                "titleBy": "measured"
-              }
-            },
-            {
-              "name": "scriptText3",
-              "title": "Script text3",
-              "type": "text",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "fingerprint": "",
-                "titleBy": "measured"
-              }
             }
           ],
           "decision": {

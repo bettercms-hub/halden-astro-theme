@@ -20,7 +20,7 @@
       "added": "content.mobileMenu.label",
       "rung": 1,
       "undo": {
-        "sha": "049f3aac95e3cb5f5f7c3a544c24195d9363e9e9",
+        "sha": "8356b26509f789b1ad51f6718e704865d961e7a2",
         "edits": [
           {
             "at": 2908,
@@ -54,7 +54,7 @@
       "added": "content.mobileMenu.label2",
       "rung": 1,
       "undo": {
-        "sha": "049f3aac95e3cb5f5f7c3a544c24195d9363e9e9",
+        "sha": "8356b26509f789b1ad51f6718e704865d961e7a2",
         "edits": [
           {
             "at": 2342,
@@ -598,64 +598,6 @@
             "at": 246,
             "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);\n",
             "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\n"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2b67ec568dc9ade818d1c7f46971612fb33aac17",
-      "block": "script-text",
-      "file": "src/components/layout/MobileMenu.astro",
-      "line": 104,
-      "start": 5309,
-      "end": 5376,
-      "section": "header",
-      "path": "content.mobileMenu.scriptText2",
-      "by": "script",
-      "fingerprint": "fdcc0ef0ef1ce9a3911d5554aafd038b973b1199",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T21:36:14.525Z",
-      "added": "content.mobileMenu.scriptText2",
-      "rung": 1,
-      "undo": {
-        "sha": "049f3aac95e3cb5f5f7c3a544c24195d9363e9e9",
-        "edits": [
-          {
-            "at": 5253,
-            "now": "bcmsInline(\"header\", \"content.mobileMenu.scriptText2\", \"Open menu\")",
-            "was": "\"Open menu\""
-          }
-        ]
-      }
-    },
-    {
-      "id": "533e1987d86f902225ef4e204db4939a3abb7a3b",
-      "block": "script-text",
-      "file": "src/components/layout/MobileMenu.astro",
-      "line": 104,
-      "start": 5182,
-      "end": 5250,
-      "section": "header",
-      "path": "content.mobileMenu.scriptText3",
-      "by": "script",
-      "fingerprint": "fdcc0ef0ef1ce9a3911d5554aafd038b973b1199",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T21:36:14.525Z",
-      "added": "content.mobileMenu.scriptText3",
-      "rung": 1,
-      "undo": {
-        "sha": "049f3aac95e3cb5f5f7c3a544c24195d9363e9e9",
-        "edits": [
-          {
-            "at": 5182,
-            "now": "bcmsInline(\"header\", \"content.mobileMenu.scriptText3\", \"Close menu\")",
-            "was": "\"Close menu\""
           }
         ]
       }
