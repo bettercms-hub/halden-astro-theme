@@ -1,8 +1,8 @@
 ---
-import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
-const bcmsBlueprint = await bcmsLoadGlobals(Astro);
-const bcms_site = bcmsBlueprint.section("site");
-const legalPage = bcmsData(bcms_site, "content.legalPage", bcmsSource_legalPage);
+import { bcmsPage as bcmsLoadPage, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_legalPage = bcmsBlueprint.section("legalPage");
+const legalPage = bcmsData(bcms_legalPage, "content.legalPage", bcmsSource_legalPage);
 import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Container from "@/components/ui/Container.astro";

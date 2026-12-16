@@ -2,476 +2,6 @@
   "version": 1,
   "blocks": [
     {
-      "id": "e94460774da72ceb7d99dfb52c0165c00dc1a295",
-      "block": "data",
-      "file": "src/components/about/AboutHero.astro",
-      "line": 5,
-      "start": 2064,
-      "end": 2130,
-      "section": "site",
-      "path": "content.hero",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.771Z",
-      "added": "content.hero",
-      "rung": 1,
-      "undo": {
-        "sha": "ed4320993d5a9638c466d996819010b281529d00",
-        "edits": [
-          {
-            "at": 2289,
-            "now": "hero as bcmsSource_hero",
-            "was": "hero"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_aboutHero = bcmsBlueprint.section(\"aboutHero\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst hero = bcmsData(bcms_site, \"content.hero\", bcmsSource_hero);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "ec6a0eacafa45cf38d05fa1de05ff3f60f2653e5",
-      "block": "data",
-      "file": "src/components/about/History.astro",
-      "line": 5,
-      "start": 2060,
-      "end": 2135,
-      "section": "site",
-      "path": "content.history",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.772Z",
-      "added": "content.history",
-      "rung": 1,
-      "undo": {
-        "sha": "875b77b6e438ba53bf949ee49a6b0118374d3cf4",
-        "edits": [
-          {
-            "at": 2241,
-            "now": "history as bcmsSource_history",
-            "was": "history"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_history = bcmsBlueprint.section(\"history\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst history = bcmsData(bcms_site, \"content.history\", bcmsSource_history);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "18e4950a00c226d1aade21b75cdbc9268facd6e7",
-      "block": "data",
-      "file": "src/components/about/Press.astro",
-      "line": 5,
-      "start": 3475,
-      "end": 3544,
-      "section": "site",
-      "path": "content.press",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.772Z",
-      "added": "content.press",
-      "rung": 1,
-      "undo": {
-        "sha": "4e7cb6cab46accd9a5a018af96af7bc299fe1caf",
-        "edits": [
-          {
-            "at": 3796,
-            "now": "press as bcmsSource_press",
-            "was": "press"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { text as bcmsText, bcmsEntries as bcmsLoadEntries, bcmsImageAsset, bcmsImageProps } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {\n  const raw = e.slug ?? e.id ?? String(e.file ?? \"\").replace(/\\/index\\.[^/.]+$/, \"\").replace(/^.*\\//, \"\").replace(/\\.[^/.]+$/, \"\");\n  const path = raw.replace(/\\/index$/i, \"\");\n  const base = path.replace(/^.*\\//, \"\");\n  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/(^-|-$)/g, \"\");\n  const undated = (s: string) => s.replace(/^\\d{4}-\\d{2}-\\d{2}-/, \"\");\n  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];\n};\nconst bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, \"blog\", { limit: 500 });\nconst bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));\nfor (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {\n  for (const e of (await bcmsLoadEntries(Astro, \"blog\", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);\n}\nconst bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {\n  for (const slug of bcmsSlugsOf(e)) {\n    const reader = bcmsEntries_blog.get(slug);\n    if (reader) return reader;\n  }\n  return undefined;\n};\nconst bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_press = bcmsBlueprint.section(\"press\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst press = bcmsData(bcms_site, \"content.press\", bcmsSource_press);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "443ea0bc66aeeedd2d890dc995fa65a3371e12e3",
-      "block": "data",
-      "file": "src/components/about/Story.astro",
-      "line": 5,
-      "start": 2056,
-      "end": 2125,
-      "section": "site",
-      "path": "content.story",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.773Z",
-      "added": "content.story",
-      "rung": 1,
-      "undo": {
-        "sha": "69c9849adc7c410324e4ed03ed38d6f40adcaadb",
-        "edits": [
-          {
-            "at": 2326,
-            "now": "story as bcmsSource_story",
-            "was": "story"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_story = bcmsBlueprint.section(\"story\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst story = bcmsData(bcms_site, \"content.story\", bcmsSource_story);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "519acb7f138d34df885e013eeaa2af6e2c59c21f",
-      "block": "data",
-      "file": "src/components/about/TrustedBy.astro",
-      "line": 5,
-      "start": 2064,
-      "end": 2145,
-      "section": "site",
-      "path": "content.trustedBy",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.773Z",
-      "added": "content.trustedBy",
-      "rung": 1,
-      "undo": {
-        "sha": "4c07fe56d7a66754cc0ec0643641508d9d1466eb",
-        "edits": [
-          {
-            "at": 2265,
-            "now": "trustedBy as bcmsSource_trustedBy",
-            "was": "trustedBy"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_trustedBy = bcmsBlueprint.section(\"trustedBy\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst trustedBy = bcmsData(bcms_site, \"content.trustedBy\", bcmsSource_trustedBy);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "0f2da87c6f654adc066021e0905067ab663b2111",
-      "block": "data",
-      "file": "src/components/about/Values.astro",
-      "line": 5,
-      "start": 2058,
-      "end": 2130,
-      "section": "site",
-      "path": "content.values",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.773Z",
-      "added": "content.values",
-      "rung": 1,
-      "undo": {
-        "sha": "1ad8648a76e50614bd3e6c3ac7a09b5914ebcb4b",
-        "edits": [
-          {
-            "at": 2264,
-            "now": "values as bcmsSource_values",
-            "was": "values"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_values = bcmsBlueprint.section(\"values\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst values = bcmsData(bcms_site, \"content.values\", bcmsSource_values);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2b5b6c9d04f438c52f0adb20c33e1b3829087df8",
-      "block": "data",
-      "file": "src/components/blog/AuthorBox.astro",
-      "line": 5,
-      "start": 1622,
-      "end": 1700,
-      "section": "site",
-      "path": "content.postPage",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.773Z",
-      "added": "content.postPage",
-      "rung": 1,
-      "undo": {
-        "sha": "3533a820efe0c99bbae122861fbf213e18f0aae2",
-        "edits": [
-          {
-            "at": 1710,
-            "now": "postPage as bcmsSource_postPage",
-            "was": "postPage"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { text as bcmsText, get as bcmsGet, bcmsEntries as bcmsLoadEntries, bcmsImageAsset } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {\n  const raw = e.slug ?? e.id ?? String(e.file ?? \"\").replace(/\\/index\\.[^/.]+$/, \"\").replace(/^.*\\//, \"\").replace(/\\.[^/.]+$/, \"\");\n  const path = raw.replace(/\\/index$/i, \"\");\n  const base = path.replace(/^.*\\//, \"\");\n  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/(^-|-$)/g, \"\");\n  const undated = (s: string) => s.replace(/^\\d{4}-\\d{2}-\\d{2}-/, \"\");\n  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];\n};\nconst bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, \"blog\", { limit: 500 });\nconst bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));\nfor (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {\n  for (const e of (await bcmsLoadEntries(Astro, \"blog\", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);\n}\nconst bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {\n  for (const slug of bcmsSlugsOf(e)) {\n    const reader = bcmsEntries_blog.get(slug);\n    if (reader) return reader;\n  }\n  return undefined;\n};\nconst bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "8718986e82a2690914a66f4b6bce6a00892e4818",
-      "block": "data",
-      "file": "src/components/blog/BlogHero.astro",
-      "line": 5,
-      "start": 2062,
-      "end": 2140,
-      "section": "site",
-      "path": "content.blogPage",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.773Z",
-      "added": "content.blogPage",
-      "rung": 1,
-      "undo": {
-        "sha": "3db110436e0f230723c0b580b3ff4a746de08ad8",
-        "edits": [
-          {
-            "at": 2207,
-            "now": "blogPage as bcmsSource_blogPage",
-            "was": "blogPage"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_blogHero = bcmsBlueprint.section(\"blogHero\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "c566f7837e97b2c47ae45ce661f4248475a3c213",
-      "block": "data",
-      "file": "src/components/blog/BlogPosts.astro",
-      "line": 5,
-      "start": 3475,
-      "end": 3553,
-      "section": "site",
-      "path": "content.blogPage",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.773Z",
-      "rung": 1,
-      "undo": {
-        "sha": "ac55efe1034fae409166d1e8471c3500395f390c",
-        "edits": [
-          {
-            "at": 3620,
-            "now": "blogPage as bcmsSource_blogPage",
-            "was": "blogPage"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { text as bcmsText, bcmsEntries as bcmsLoadEntries } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {\n  const raw = e.slug ?? e.id ?? String(e.file ?? \"\").replace(/\\/index\\.[^/.]+$/, \"\").replace(/^.*\\//, \"\").replace(/\\.[^/.]+$/, \"\");\n  const path = raw.replace(/\\/index$/i, \"\");\n  const base = path.replace(/^.*\\//, \"\");\n  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/(^-|-$)/g, \"\");\n  const undated = (s: string) => s.replace(/^\\d{4}-\\d{2}-\\d{2}-/, \"\");\n  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];\n};\nconst bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, \"blog\", { limit: 500 });\nconst bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));\nfor (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {\n  for (const e of (await bcmsLoadEntries(Astro, \"blog\", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);\n}\nconst bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {\n  for (const slug of bcmsSlugsOf(e)) {\n    const reader = bcmsEntries_blog.get(slug);\n    if (reader) return reader;\n  }\n  return undefined;\n};\nconst bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet, formRef as bcmsFormRef } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_blogPosts = bcmsBlueprint.section(\"blogPosts\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "88de5ebc3ef58116b61957f2b47df189af819bcd",
-      "block": "data",
-      "file": "src/components/blog/Newsletter.astro",
-      "line": 5,
-      "start": 203,
-      "end": 281,
-      "section": "site",
-      "path": "content.blogPage",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.774Z",
-      "rung": 1,
-      "undo": {
-        "sha": "5a3466c0df71e5741b1cdb72b2667a010334af00",
-        "edits": [
-          {
-            "at": 291,
-            "now": "blogPage as bcmsSource_blogPage",
-            "was": "blogPage"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "9572fe94e11b595414ce25ccbbe9f5a5316138e9",
-      "block": "data",
-      "file": "src/components/blog/PostAside.astro",
-      "line": 5,
-      "start": 1622,
-      "end": 1700,
-      "section": "site",
-      "path": "content.postPage",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.774Z",
-      "rung": 1,
-      "undo": {
-        "sha": "9c8ae2122a1f91d83edd4ac29ae798a374d3e0ad",
-        "edits": [
-          {
-            "at": 1710,
-            "now": "postPage as bcmsSource_postPage",
-            "was": "postPage"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { text as bcmsText, get as bcmsGet, bcmsEntries as bcmsLoadEntries, bcmsImageAsset } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {\n  const raw = e.slug ?? e.id ?? String(e.file ?? \"\").replace(/\\/index\\.[^/.]+$/, \"\").replace(/^.*\\//, \"\").replace(/\\.[^/.]+$/, \"\");\n  const path = raw.replace(/\\/index$/i, \"\");\n  const base = path.replace(/^.*\\//, \"\");\n  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/(^-|-$)/g, \"\");\n  const undated = (s: string) => s.replace(/^\\d{4}-\\d{2}-\\d{2}-/, \"\");\n  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];\n};\nconst bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, \"blog\", { limit: 500 });\nconst bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));\nfor (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {\n  for (const e of (await bcmsLoadEntries(Astro, \"blog\", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);\n}\nconst bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {\n  for (const slug of bcmsSlugsOf(e)) {\n    const reader = bcmsEntries_blog.get(slug);\n    if (reader) return reader;\n  }\n  return undefined;\n};\nconst bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "900aac2f5abe937e3a0471ee408b5a89bd8b7a5a",
-      "block": "data",
-      "file": "src/components/blog/PostBody.astro",
-      "line": 5,
-      "start": 3150,
-      "end": 3228,
-      "section": "site",
-      "path": "content.postPage",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.774Z",
-      "rung": 1,
-      "undo": {
-        "sha": "2c54bf319cb23c9679de6e2e3f14d2fed83982d5",
-        "edits": [
-          {
-            "at": 3238,
-            "now": "postPage as bcmsSource_postPage",
-            "was": "postPage"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsEntries as bcmsLoadEntries } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {\n  const raw = e.slug ?? e.id ?? String(e.file ?? \"\").replace(/\\/index\\.[^/.]+$/, \"\").replace(/^.*\\//, \"\").replace(/\\.[^/.]+$/, \"\");\n  const path = raw.replace(/\\/index$/i, \"\");\n  const base = path.replace(/^.*\\//, \"\");\n  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/(^-|-$)/g, \"\");\n  const undated = (s: string) => s.replace(/^\\d{4}-\\d{2}-\\d{2}-/, \"\");\n  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];\n};\nconst bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, \"blog\", { limit: 500 });\nconst bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));\nfor (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {\n  for (const e of (await bcmsLoadEntries(Astro, \"blog\", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);\n}\nconst bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {\n  for (const slug of bcmsSlugsOf(e)) {\n    const reader = bcmsEntries_blog.get(slug);\n    if (reader) return reader;\n  }\n  return undefined;\n};\nconst bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_postBody = bcmsBlueprint.section(\"postBody\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "bed4e19ea6931341191d64379234f2f0b4b62620",
-      "block": "data",
-      "file": "src/components/blog/PostHero.astro",
-      "line": 5,
-      "start": 3168,
-      "end": 3246,
-      "section": "site",
-      "path": "content.postPage",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.774Z",
-      "rung": 1,
-      "undo": {
-        "sha": "891773f09f2ff081283bf3d3ebff6a0d896f2d3f",
-        "edits": [
-          {
-            "at": 3313,
-            "now": "postPage as bcmsSource_postPage",
-            "was": "postPage"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { text as bcmsText, bcmsEntries as bcmsLoadEntries } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {\n  const raw = e.slug ?? e.id ?? String(e.file ?? \"\").replace(/\\/index\\.[^/.]+$/, \"\").replace(/^.*\\//, \"\").replace(/\\.[^/.]+$/, \"\");\n  const path = raw.replace(/\\/index$/i, \"\");\n  const base = path.replace(/^.*\\//, \"\");\n  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/(^-|-$)/g, \"\");\n  const undated = (s: string) => s.replace(/^\\d{4}-\\d{2}-\\d{2}-/, \"\");\n  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];\n};\nconst bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, \"blog\", { limit: 500 });\nconst bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));\nfor (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {\n  for (const e of (await bcmsLoadEntries(Astro, \"blog\", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);\n}\nconst bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {\n  for (const slug of bcmsSlugsOf(e)) {\n    const reader = bcmsEntries_blog.get(slug);\n    if (reader) return reader;\n  }\n  return undefined;\n};\nconst bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_postHero = bcmsBlueprint.section(\"postHero\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "34bdde79871be063f466ac8eb47243b59e90d303",
-      "block": "data",
-      "file": "src/components/blog/RelatedPosts.astro",
-      "line": 5,
-      "start": 2070,
-      "end": 2148,
-      "section": "site",
-      "path": "content.postPage",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.774Z",
-      "rung": 1,
-      "undo": {
-        "sha": "7aa81ce50065dd27944b8a256225caa1a269fd26",
-        "edits": [
-          {
-            "at": 2268,
-            "now": "postPage as bcmsSource_postPage",
-            "was": "postPage"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_relatedPosts = bcmsBlueprint.section(\"relatedPosts\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
       "id": "f6363ba3850edbc47ab9e2334fb6d99f05bcdeaa",
       "block": "text",
       "file": "src/components/layout/MobileMenu.astro",
@@ -490,7 +20,7 @@
       "added": "content.mobileMenu.label",
       "rung": 1,
       "undo": {
-        "sha": "8356b26509f789b1ad51f6718e704865d961e7a2",
+        "sha": "049f3aac95e3cb5f5f7c3a544c24195d9363e9e9",
         "edits": [
           {
             "at": 2908,
@@ -524,148 +54,12 @@
       "added": "content.mobileMenu.label2",
       "rung": 1,
       "undo": {
-        "sha": "8356b26509f789b1ad51f6718e704865d961e7a2",
+        "sha": "049f3aac95e3cb5f5f7c3a544c24195d9363e9e9",
         "edits": [
           {
             "at": 2342,
             "now": "aria-label={bcmsGet(bcms_header, \"content.mobileMenu.label2\", \"Open menu\")}",
             "was": "aria-label=\"Open menu\""
-          }
-        ]
-      }
-    },
-    {
-      "id": "d8b347735e901cadb09396c7c1c3834af016fdf6",
-      "block": "data",
-      "file": "src/components/legal/LegalPage.astro",
-      "line": 5,
-      "start": 203,
-      "end": 284,
-      "section": "site",
-      "path": "content.legalPage",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.775Z",
-      "added": "content.legalPage",
-      "rung": 1,
-      "undo": {
-        "sha": "8e5184ab75dd6ae98054ba9f572090749d9dffb3",
-        "edits": [
-          {
-            "at": 636,
-            "now": "legalPage as bcmsSource_legalPage",
-            "was": "legalPage"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst legalPage = bcmsData(bcms_site, \"content.legalPage\", bcmsSource_legalPage);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "12a7ed754cb2af0125ae2e7c83d6cf376a244329",
-      "block": "data",
-      "file": "src/components/pricing/Compare.astro",
-      "line": 5,
-      "start": 2060,
-      "end": 2135,
-      "section": "site",
-      "path": "content.compare",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.775Z",
-      "added": "content.compare",
-      "rung": 1,
-      "undo": {
-        "sha": "45673ea8b4112882f484a570d05e6e5db019cc64",
-        "edits": [
-          {
-            "at": 2271,
-            "now": "compare as bcmsSource_compare",
-            "was": "compare"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_compare = bcmsBlueprint.section(\"compare\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst compare = bcmsData(bcms_site, \"content.compare\", bcmsSource_compare);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "40b8c48a90eab2ef89e6fb05f5aa9371c29fc799",
-      "block": "data",
-      "file": "src/components/pricing/Included.astro",
-      "line": 5,
-      "start": 2062,
-      "end": 2140,
-      "section": "site",
-      "path": "content.included",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.775Z",
-      "added": "content.included",
-      "rung": 1,
-      "undo": {
-        "sha": "670583c85c271aa62341e9fb1223bb74fd814eca",
-        "edits": [
-          {
-            "at": 2276,
-            "now": "included as bcmsSource_included",
-            "was": "included"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_included = bcmsBlueprint.section(\"included\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst included = bcmsData(bcms_site, \"content.included\", bcmsSource_included);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
-          }
-        ]
-      }
-    },
-    {
-      "id": "6354d56a2702464e995f09395a9636621367e0f0",
-      "block": "data",
-      "file": "src/components/pricing/Plans.astro",
-      "line": 5,
-      "start": 2056,
-      "end": 2125,
-      "section": "site",
-      "path": "content.plans",
-      "by": "script",
-      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.775Z",
-      "added": "content.plans",
-      "rung": 1,
-      "undo": {
-        "sha": "d738735fe169434ed0e721c0ad2f56e52cae52a0",
-        "edits": [
-          {
-            "at": 2261,
-            "now": "plans as bcmsSource_plans",
-            "was": "plans"
-          },
-          {
-            "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nimport { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_plans = bcmsBlueprint.section(\"plans\");\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of [\"top\", \"bottom\"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== \"string\" || v === \"\" || v === \"L\" || v === own[side]) continue; const px = /^\\d+(?:\\.\\d+)?px$/.test(v) ? v : typeof steps[v] === \"number\" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if (\"background\" in own && \"design.theme.background\" in m) { const v = bcmsGet(r, \"design.theme.background\"); if (typeof v === \"string\" && v !== \"\" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join(\"; \") : undefined; };\nconst bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = [\"mobile\",\"tablet\",\"desktop\"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(\" \") : undefined; };\nconst bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => (\"settings.advanced.anchor\" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, \"settings.advanced.anchor\") ?? \"\") : \"\").trim().replace(/^#/, \"\") || own || undefined;\nconst bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = \"content._preview\" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, \"content._preview\") : undefined; return typeof v === \"string\" && v !== \"\" && v !== \"variant-default\" ? v : undefined; };\nconst plans = bcmsData(bcms_site, \"content.plans\", bcmsSource_plans);",
-            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
           }
         ]
       }
@@ -739,12 +133,216 @@
       }
     },
     {
-      "id": "bd50b588bd7fac489724f137d65485579e40164e",
+      "id": "41a76570a3d5cf20bf7e6755dc59f40e02560bef",
       "block": "data",
-      "file": "src/pages/blog/[slug].astro",
+      "file": "src/components/about/AboutHero.astro",
+      "line": 6,
+      "start": 306,
+      "end": 377,
+      "section": "aboutHero",
+      "path": "content.hero",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.522Z",
+      "added": "content.hero",
+      "rung": 1,
+      "undo": {
+        "sha": "b9a6fcbcce5deccf8c535b7100955801bc413a73",
+        "edits": [
+          {
+            "at": 2274,
+            "now": "hero as bcmsSource_hero",
+            "was": "hero"
+          },
+          {
+            "at": 240,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst hero = bcmsData(bcms_aboutHero, \"content.hero\", bcmsSource_hero);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bee202b8db8de2f1e1ad667587f04fa8c5c26871",
+      "block": "data",
+      "file": "src/components/about/History.astro",
+      "line": 6,
+      "start": 302,
+      "end": 380,
+      "section": "history",
+      "path": "content.history",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.522Z",
+      "added": "content.history",
+      "rung": 1,
+      "undo": {
+        "sha": "8742476d47b3bd84da860cd31f935cefaa2d6410",
+        "edits": [
+          {
+            "at": 2224,
+            "now": "history as bcmsSource_history",
+            "was": "history"
+          },
+          {
+            "at": 236,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst history = bcmsData(bcms_history, \"content.history\", bcmsSource_history);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9d3b0205842e312d7c8bb943ace18e59fe3aab48",
+      "block": "data",
+      "file": "src/components/about/Press.astro",
+      "line": 28,
+      "start": 1699,
+      "end": 1769,
+      "section": "press",
+      "path": "content.press",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.523Z",
+      "added": "content.press",
+      "rung": 1,
+      "undo": {
+        "sha": "5250f0ddd92f31394042169636edf7b99dc32e7f",
+        "edits": [
+          {
+            "at": 3759,
+            "now": "press as bcmsSource_press",
+            "was": "press"
+          },
+          {
+            "at": 1633,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst press = bcmsData(bcms_press, \"content.press\", bcmsSource_press);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4ef4c09c9273a4a50d097924996047a4dd26174a",
+      "block": "data",
+      "file": "src/components/about/Story.astro",
+      "line": 6,
+      "start": 298,
+      "end": 368,
+      "section": "story",
+      "path": "content.story",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.523Z",
+      "added": "content.story",
+      "rung": 1,
+      "undo": {
+        "sha": "08437f6d33ec52cf558bb8951c08f9a076cdb464",
+        "edits": [
+          {
+            "at": 2307,
+            "now": "story as bcmsSource_story",
+            "was": "story"
+          },
+          {
+            "at": 232,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst story = bcmsData(bcms_story, \"content.story\", bcmsSource_story);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "65df3b3930d4fa22c2b9a04962cb68137ac41fa2",
+      "block": "data",
+      "file": "src/components/about/TrustedBy.astro",
+      "line": 6,
+      "start": 306,
+      "end": 392,
+      "section": "trustedBy",
+      "path": "content.trustedBy",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.523Z",
+      "added": "content.trustedBy",
+      "rung": 1,
+      "undo": {
+        "sha": "e7c525d22828764d20435cf16dc25d09eba0874c",
+        "edits": [
+          {
+            "at": 2250,
+            "now": "trustedBy as bcmsSource_trustedBy",
+            "was": "trustedBy"
+          },
+          {
+            "at": 240,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst trustedBy = bcmsData(bcms_trustedBy, \"content.trustedBy\", bcmsSource_trustedBy);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f967f791c7c6e02938d8422b95fbdb9b88162194",
+      "block": "data",
+      "file": "src/components/about/Values.astro",
+      "line": 6,
+      "start": 300,
+      "end": 374,
+      "section": "values",
+      "path": "content.values",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.523Z",
+      "added": "content.values",
+      "rung": 1,
+      "undo": {
+        "sha": "cc8f6982edb11e974151834ae94194e9cc1ed03f",
+        "edits": [
+          {
+            "at": 2246,
+            "now": "values as bcmsSource_values",
+            "was": "values"
+          },
+          {
+            "at": 234,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst values = bcmsData(bcms_values, \"content.values\", bcmsSource_values);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2b5b6c9d04f438c52f0adb20c33e1b3829087df8",
+      "block": "data",
+      "file": "src/components/blog/AuthorBox.astro",
       "line": 5,
-      "start": 2837,
-      "end": 2915,
+      "start": 203,
+      "end": 281,
       "section": "site",
       "path": "content.postPage",
       "by": "script",
@@ -753,10 +351,470 @@
         "coverage": "pass",
         "render": "skipped"
       },
-      "at": "2026-12-16T18:55:37.776Z",
+      "at": "2026-12-16T21:36:14.523Z",
+      "added": "content.postPage",
       "rung": 1,
       "undo": {
-        "sha": "17654feca4fce542d8e539174e0e1e0160874f3c",
+        "sha": "7f70d54add260257bbb4e66b47b72dc264ac218f",
+        "edits": [
+          {
+            "at": 1710,
+            "now": "postPage as bcmsSource_postPage",
+            "was": "postPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5bacf71c058ca61b5538a43e466dc3a406783563",
+      "block": "data",
+      "file": "src/components/blog/BlogHero.astro",
+      "line": 7,
+      "start": 353,
+      "end": 431,
+      "section": "site",
+      "path": "content.blogPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.523Z",
+      "added": "content.blogPage",
+      "rung": 1,
+      "undo": {
+        "sha": "9d941ab707d76f16fc7904c0abea321698a2b6de",
+        "edits": [
+          {
+            "at": 2236,
+            "now": "blogPage as bcmsSource_blogPage",
+            "was": "blogPage"
+          },
+          {
+            "at": 238,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "73aa46bd9dae925703d1946912fd0d8275dd8f2d",
+      "block": "data",
+      "file": "src/components/blog/BlogPosts.astro",
+      "line": 29,
+      "start": 1748,
+      "end": 1826,
+      "section": "site",
+      "path": "content.blogPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.524Z",
+      "rung": 1,
+      "undo": {
+        "sha": "c273624488ccef87d1203920d1f36e9d4049741d",
+        "edits": [
+          {
+            "at": 3631,
+            "now": "blogPage as bcmsSource_blogPage",
+            "was": "blogPage"
+          },
+          {
+            "at": 1633,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "88de5ebc3ef58116b61957f2b47df189af819bcd",
+      "block": "data",
+      "file": "src/components/blog/Newsletter.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.blogPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.524Z",
+      "rung": 1,
+      "undo": {
+        "sha": "5a3466c0df71e5741b1cdb72b2667a010334af00",
+        "edits": [
+          {
+            "at": 291,
+            "now": "blogPage as bcmsSource_blogPage",
+            "was": "blogPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9572fe94e11b595414ce25ccbbe9f5a5316138e9",
+      "block": "data",
+      "file": "src/components/blog/PostAside.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.postPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.524Z",
+      "rung": 1,
+      "undo": {
+        "sha": "87c93197ee027676e05b4fdd1b05b37a9fe82946",
+        "edits": [
+          {
+            "at": 1710,
+            "now": "postPage as bcmsSource_postPage",
+            "was": "postPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "42ce7aece60e03c69c89f1c5d29e612a27a219ad",
+      "block": "data",
+      "file": "src/components/blog/PostBody.astro",
+      "line": 29,
+      "start": 1722,
+      "end": 1800,
+      "section": "site",
+      "path": "content.postPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.524Z",
+      "rung": 1,
+      "undo": {
+        "sha": "3c6ce8eb7907f33204be97dbf1f0141b2abb29b5",
+        "edits": [
+          {
+            "at": 3267,
+            "now": "postPage as bcmsSource_postPage",
+            "was": "postPage"
+          },
+          {
+            "at": 1607,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "279775b0f8c41c2f387822654296250c3ad61700",
+      "block": "data",
+      "file": "src/components/blog/PostHero.astro",
+      "line": 29,
+      "start": 1722,
+      "end": 1800,
+      "section": "site",
+      "path": "content.postPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.524Z",
+      "rung": 1,
+      "undo": {
+        "sha": "077f42a84b039494374c450a1ff6b29ee0001ade",
+        "edits": [
+          {
+            "at": 3324,
+            "now": "postPage as bcmsSource_postPage",
+            "was": "postPage"
+          },
+          {
+            "at": 1607,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4b9c0a6a3f452b016a3ca83b746c64ae0755533f",
+      "block": "data",
+      "file": "src/components/blog/RelatedPosts.astro",
+      "line": 7,
+      "start": 361,
+      "end": 439,
+      "section": "site",
+      "path": "content.postPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.524Z",
+      "rung": 1,
+      "undo": {
+        "sha": "b21fb8d33b1a1e0ec650600d7dcc2a06e5d65e88",
+        "edits": [
+          {
+            "at": 2297,
+            "now": "postPage as bcmsSource_postPage",
+            "was": "postPage"
+          },
+          {
+            "at": 246,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcms_site = bcmsBlueprint.section(\"site\");\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2b67ec568dc9ade818d1c7f46971612fb33aac17",
+      "block": "script-text",
+      "file": "src/components/layout/MobileMenu.astro",
+      "line": 104,
+      "start": 5309,
+      "end": 5376,
+      "section": "header",
+      "path": "content.mobileMenu.scriptText2",
+      "by": "script",
+      "fingerprint": "fdcc0ef0ef1ce9a3911d5554aafd038b973b1199",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.525Z",
+      "added": "content.mobileMenu.scriptText2",
+      "rung": 1,
+      "undo": {
+        "sha": "049f3aac95e3cb5f5f7c3a544c24195d9363e9e9",
+        "edits": [
+          {
+            "at": 5253,
+            "now": "bcmsInline(\"header\", \"content.mobileMenu.scriptText2\", \"Open menu\")",
+            "was": "\"Open menu\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "533e1987d86f902225ef4e204db4939a3abb7a3b",
+      "block": "script-text",
+      "file": "src/components/layout/MobileMenu.astro",
+      "line": 104,
+      "start": 5182,
+      "end": 5250,
+      "section": "header",
+      "path": "content.mobileMenu.scriptText3",
+      "by": "script",
+      "fingerprint": "fdcc0ef0ef1ce9a3911d5554aafd038b973b1199",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.525Z",
+      "added": "content.mobileMenu.scriptText3",
+      "rung": 1,
+      "undo": {
+        "sha": "049f3aac95e3cb5f5f7c3a544c24195d9363e9e9",
+        "edits": [
+          {
+            "at": 5182,
+            "now": "bcmsInline(\"header\", \"content.mobileMenu.scriptText3\", \"Close menu\")",
+            "was": "\"Close menu\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "5bdf3b83ff3d8361ef530f889fc1ca308d52ef64",
+      "block": "data",
+      "file": "src/components/legal/LegalPage.astro",
+      "line": 5,
+      "start": 204,
+      "end": 290,
+      "section": "legalPage",
+      "path": "content.legalPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.525Z",
+      "added": "content.legalPage",
+      "rung": 1,
+      "undo": {
+        "sha": "4b079177c0bc3d6aa6117df5b2ff8954a4529e89",
+        "edits": [
+          {
+            "at": 642,
+            "now": "legalPage as bcmsSource_legalPage",
+            "was": "legalPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsPage as bcmsLoadPage, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadPage(Astro);\nconst bcms_legalPage = bcmsBlueprint.section(\"legalPage\");\nconst legalPage = bcmsData(bcms_legalPage, \"content.legalPage\", bcmsSource_legalPage);",
+            "was": "\nimport { bcmsPage as bcmsLoadPage, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadPage(Astro);\nconst bcms_legalPage = bcmsBlueprint.section(\"legalPage\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc0305f42c79ae26d59449aad481e57ff803bf18",
+      "block": "data",
+      "file": "src/components/pricing/Compare.astro",
+      "line": 6,
+      "start": 302,
+      "end": 380,
+      "section": "compare",
+      "path": "content.compare",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.525Z",
+      "added": "content.compare",
+      "rung": 1,
+      "undo": {
+        "sha": "9af56f641dd46cc377fb4222d3fab85093f3a9e1",
+        "edits": [
+          {
+            "at": 2254,
+            "now": "compare as bcmsSource_compare",
+            "was": "compare"
+          },
+          {
+            "at": 236,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst compare = bcmsData(bcms_compare, \"content.compare\", bcmsSource_compare);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0a6e97721ffc82b6a13c1e846f77adc81eaa3732",
+      "block": "data",
+      "file": "src/components/pricing/Included.astro",
+      "line": 6,
+      "start": 304,
+      "end": 386,
+      "section": "included",
+      "path": "content.included",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.525Z",
+      "added": "content.included",
+      "rung": 1,
+      "undo": {
+        "sha": "c1d99e6e53195aaba8f82e44618a4b37bcc0920a",
+        "edits": [
+          {
+            "at": 2260,
+            "now": "included as bcmsSource_included",
+            "was": "included"
+          },
+          {
+            "at": 238,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst included = bcmsData(bcms_included, \"content.included\", bcmsSource_included);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "22fddff7ac7c041785769f951fb7b1c4a6228d80",
+      "block": "data",
+      "file": "src/components/pricing/Plans.astro",
+      "line": 6,
+      "start": 298,
+      "end": 368,
+      "section": "plans",
+      "path": "content.plans",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.525Z",
+      "added": "content.plans",
+      "rung": 1,
+      "undo": {
+        "sha": "bb3be01587dbe335ffb884e1cccd1cdc16c1b21b",
+        "edits": [
+          {
+            "at": 2242,
+            "now": "plans as bcmsSource_plans",
+            "was": "plans"
+          },
+          {
+            "at": 232,
+            "now": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst plans = bcmsData(bcms_plans, \"content.plans\", bcmsSource_plans);\n",
+            "was": "import { data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bd50b588bd7fac489724f137d65485579e40164e",
+      "block": "data",
+      "file": "src/pages/blog/[slug].astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.postPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T21:36:14.525Z",
+      "rung": 1,
+      "undo": {
+        "sha": "e192f8ec6e782103cdc95e2357af8df638684558",
         "edits": [
           {
             "at": 3526,
@@ -765,7 +823,7 @@
           },
           {
             "at": 3,
-            "now": "\nimport { text as bcmsText, get as bcmsGet, bcmsPage as bcmsLoadPage, bcmsEntries as bcmsLoadEntries, bcmsImageProps, BODY as bcmsBODY, tocItems as bcmsTocItems } from \"@bettercms-ai/astro/blueprint\";\nimport BcmsBody from \"@bettercms-ai/astro/components/blueprint/BcmsBody.astro\";\nimport Heading from \"../../components/mdx/Heading.astro\";\nimport Paragraph from \"../../components/mdx/Paragraph.astro\";\nimport List from \"../../components/mdx/List.astro\";\nimport ListItem from \"../../components/mdx/ListItem.astro\";\nimport Quote from \"../../components/mdx/Quote.astro\";\nimport Stats from \"../../components/mdx/Stats.astro\";\nconst bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {\n  const raw = e.slug ?? e.id ?? String(e.file ?? \"\").replace(/\\/index\\.[^/.]+$/, \"\").replace(/^.*\\//, \"\").replace(/\\.[^/.]+$/, \"\");\n  const path = raw.replace(/\\/index$/i, \"\");\n  const base = path.replace(/^.*\\//, \"\");\n  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/(^-|-$)/g, \"\");\n  const undated = (s: string) => s.replace(/^\\d{4}-\\d{2}-\\d{2}-/, \"\");\n  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];\n};\nconst bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, \"blog\", { limit: 500 });\nconst bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));\nfor (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {\n  for (const e of (await bcmsLoadEntries(Astro, \"blog\", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);\n}\nconst bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {\n  for (const slug of bcmsSlugsOf(e)) {\n    const reader = bcmsEntries_blog.get(slug);\n    if (reader) return reader;\n  }\n  return undefined;\n};\nconst bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;\nconst bcmsEntryPage = await bcmsLoadPage(Astro);\nconst bcmsEntryRow = bcmsEntryPage.entry;\nif (!bcmsEntryRow || bcmsEntryRow.collection !== \"blog\") throw new Error(`BCMS_ENTRY_NOT_FOUND: ${Astro.url.pathname} resolves to no entry of collection blog; publish the entry template page and the entry.`);\nconst bcmsEntrySection = Object.entries(bcmsEntryPage.raw.sections).find(([, s]) => s.store === bcmsEntryRow.key)?.[0];\nif (bcmsEntrySection === undefined) throw new Error(`BCMS_ENTRY_SECTION_MISSING: ${Astro.url.pathname} draws entry ${bcmsEntryRow.key} and its page places no section that reads it; add an entry section to the entry template's page type.`);\nconst bcmsEntryReader = bcmsEntryPage.section(bcmsEntrySection);\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
             "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
           }
         ]
@@ -776,8 +834,8 @@
       "block": "data",
       "file": "src/pages/blog/index.astro",
       "line": 5,
-      "start": 1588,
-      "end": 1666,
+      "start": 203,
+      "end": 281,
       "section": "site",
       "path": "content.blogPage",
       "by": "script",
@@ -786,10 +844,10 @@
         "coverage": "pass",
         "render": "skipped"
       },
-      "at": "2026-12-16T18:55:37.776Z",
+      "at": "2026-12-16T21:36:14.526Z",
       "rung": 1,
       "undo": {
-        "sha": "7108bba224f758ad0859c7a62a266980feaff5e8",
+        "sha": "3a9c34b553c6c9c3b5a7417675babecc12f80655",
         "edits": [
           {
             "at": 1965,
@@ -798,41 +856,41 @@
           },
           {
             "at": 3,
-            "now": "\nimport { get as bcmsGet, bcmsEntries as bcmsLoadEntries } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {\n  const raw = e.slug ?? e.id ?? String(e.file ?? \"\").replace(/\\/index\\.[^/.]+$/, \"\").replace(/^.*\\//, \"\").replace(/\\.[^/.]+$/, \"\");\n  const path = raw.replace(/\\/index$/i, \"\");\n  const base = path.replace(/^.*\\//, \"\");\n  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/(^-|-$)/g, \"\");\n  const undated = (s: string) => s.replace(/^\\d{4}-\\d{2}-\\d{2}-/, \"\");\n  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];\n};\nconst bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, \"blog\", { limit: 500 });\nconst bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));\nfor (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {\n  for (const e of (await bcmsLoadEntries(Astro, \"blog\", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);\n}\nconst bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {\n  for (const slug of bcmsSlugsOf(e)) {\n    const reader = bcmsEntries_blog.get(slug);\n    if (reader) return reader;\n  }\n  return undefined;\n};\nconst bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);",
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);",
             "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
           }
         ]
       }
     },
     {
-      "id": "3ed9303c508b5363c093551d9328b8abd4238486",
+      "id": "f861014432cb6f3595317e0b633e8993327f990b",
       "block": "data",
       "file": "src/pages/pricing.astro",
       "line": 6,
       "start": 331,
-      "end": 405,
+      "end": 397,
       "section": "site",
-      "path": "content.pricing.hero",
+      "path": "content.hero",
       "by": "script",
       "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
       "proof": {
         "coverage": "pass",
         "render": "skipped"
       },
-      "at": "2026-12-16T18:55:37.776Z",
-      "added": "content.pricing",
+      "at": "2026-12-16T21:36:14.526Z",
+      "added": "content.hero",
       "rung": 1,
       "undo": {
-        "sha": "58b7390a1577a63407fc28eea6e5725c99bceab9",
+        "sha": "1257ea19428022bf68ec115a9b48e3ab582acf00",
         "edits": [
           {
-            "at": 831,
+            "at": 823,
             "now": "hero as bcmsSource_hero",
             "was": "hero"
           },
           {
             "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst faq = bcmsData(bcms_site, \"content.faq\", bcmsSource_faq);\nconst hero = bcmsData(bcms_site, \"content.pricing.hero\", bcmsSource_hero);",
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst faq = bcmsData(bcms_site, \"content.faq\", bcmsSource_faq);\nconst hero = bcmsData(bcms_site, \"content.hero\", bcmsSource_hero);",
             "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
           }
         ]
@@ -853,14 +911,14 @@
         "coverage": "pass",
         "render": "skipped"
       },
-      "at": "2026-12-16T18:55:37.776Z",
+      "at": "2026-12-16T21:36:14.526Z",
       "added": "content.faq",
       "rung": 1,
       "undo": {
-        "sha": "58b7390a1577a63407fc28eea6e5725c99bceab9",
+        "sha": "1257ea19428022bf68ec115a9b48e3ab582acf00",
         "edits": [
           {
-            "at": 808,
+            "at": 800,
             "now": "faq as bcmsSource_faq",
             "was": "faq"
           },

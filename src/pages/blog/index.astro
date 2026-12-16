@@ -1,4 +1,8 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const blogPage = bcmsData(bcms_site, "content.blogPage", bcmsSource_blogPage);
 import { get as bcmsGet, bcmsEntries as bcmsLoadEntries } from "@bettercms-ai/astro/blueprint";
 const bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {
   const raw = e.slug ?? e.id ?? String(e.file ?? "").replace(/\/index\.[^/.]+$/, "").replace(/^.*\//, "").replace(/\.[^/.]+$/, "");
@@ -21,10 +25,6 @@ const bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {
   return undefined;
 };
 const bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;
-import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
-const bcmsBlueprint = await bcmsLoadGlobals(Astro);
-const bcms_site = bcmsBlueprint.section("site");
-const blogPage = bcmsData(bcms_site, "content.blogPage", bcmsSource_blogPage);
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import BlogHero from "@/components/blog/BlogHero.astro";
 import BlogPosts from "@/components/blog/BlogPosts.astro";

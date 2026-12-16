@@ -970,6 +970,28 @@
                 "fingerprint": ""
               },
               "required": true
+            },
+            {
+              "name": "scriptText2",
+              "title": "Script text2",
+              "type": "text",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "scriptText3",
+              "title": "Script text3",
+              "type": "text",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
             }
           ],
           "decision": {
@@ -993,8 +1015,7 @@
                 "rule": "bind",
                 "titleBy": "measured",
                 "fingerprint": ""
-              },
-              "required": true
+              }
             }
           ],
           "decision": {
@@ -1284,8 +1305,7 @@
                     "declared": {
                       "kind": "unknown"
                     }
-                  },
-                  "required": true
+                  }
                 },
                 {
                   "name": "credit",
@@ -11195,8 +11215,7 @@
                             "white"
                           ]
                         }
-                      },
-                      "required": true
+                      }
                     },
                     {
                       "name": "icon",
@@ -11319,8 +11338,7 @@
                           "kind": "string"
                         }
                       },
-                      "maxLevel": "warning",
-                      "required": true
+                      "maxLevel": "warning"
                     }
                   ],
                   "decision": {
@@ -11387,8 +11405,7 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning",
-                  "required": true
+                  "maxLevel": "warning"
                 },
                 {
                   "max": 16,
@@ -11425,8 +11442,7 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning",
-                  "required": true
+                  "maxLevel": "warning"
                 },
                 {
                   "max": 120,
@@ -11460,8 +11476,7 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning",
-                  "required": true
+                  "maxLevel": "warning"
                 }
               ],
               "decision": {
@@ -11598,8 +11613,7 @@
                     "answer"
                   ]
                 }
-              },
-              "required": true
+              }
             }
           ],
           "decision": {
@@ -12156,8 +12170,8 @@
                       ]
                     }
                   },
-                  "labelField": "label",
-                  "required": true
+                  "required": true,
+                  "labelField": "label"
                 },
                 {
                   "max": 20,
@@ -12335,8 +12349,8 @@
                       ]
                     }
                   },
-                  "labelField": "label",
-                  "required": true
+                  "required": true,
+                  "labelField": "label"
                 },
                 {
                   "max": 16,
@@ -14846,8 +14860,7 @@
                   "kind": "string"
                 }
               },
-              "maxLevel": "warning",
-              "required": true
+              "maxLevel": "warning"
             },
             {
               "name": "href",
@@ -14882,8 +14895,7 @@
                 "declared": {
                   "kind": "string"
                 }
-              },
-              "required": true
+              }
             }
           ],
           "decision": {
@@ -17148,1347 +17160,6 @@
       "design": "none",
       "content": [
         {
-          "name": "hero",
-          "type": "group",
-          "title": "Hero",
-          "fields": [
-            {
-              "name": "titleMuted",
-              "type": "string",
-              "title": "Title muted",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "title",
-              "type": "string",
-              "title": "Title",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "description",
-              "type": "string",
-              "title": "Description",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "primary",
-              "type": "group",
-              "title": "Primary",
-              "fields": [
-                {
-                  "name": "label",
-                  "type": "string",
-                  "title": "Label",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "secondary",
-              "type": "group",
-              "title": "Secondary",
-              "fields": [
-                {
-                  "name": "label",
-                  "type": "string",
-                  "title": "Label",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
-          "name": "history",
-          "type": "group",
-          "title": "History",
-          "fields": [
-            {
-              "name": "eyebrow",
-              "type": "group",
-              "title": "Eyebrow",
-              "fields": [
-                {
-                  "name": "label",
-                  "type": "string",
-                  "title": "Label",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "title",
-              "type": "string",
-              "title": "Title",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "description",
-              "type": "string",
-              "title": "Description",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "labels",
-              "type": "group",
-              "title": "Labels",
-              "fields": [
-                {
-                  "name": "region",
-                  "type": "string",
-                  "title": "Region",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                },
-                {
-                  "name": "prev",
-                  "type": "string",
-                  "title": "Prev",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                },
-                {
-                  "name": "next",
-                  "type": "string",
-                  "title": "Next",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "milestones",
-              "type": "array",
-              "title": "Milestones",
-              "fields": [
-                {
-                  "name": "title",
-                  "type": "string",
-                  "title": "Title",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                },
-                {
-                  "name": "text",
-                  "type": "string",
-                  "title": "Text",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
-          "name": "press",
-          "type": "group",
-          "title": "Press",
-          "fields": [
-            {
-              "name": "eyebrow",
-              "type": "group",
-              "title": "Eyebrow",
-              "fields": [
-                {
-                  "name": "label",
-                  "type": "string",
-                  "title": "Label",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "title",
-              "type": "string",
-              "title": "Title",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "viewAll",
-              "type": "group",
-              "title": "View all",
-              "fields": [
-                {
-                  "name": "label",
-                  "type": "string",
-                  "title": "Label",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "labels",
-              "type": "group",
-              "title": "Labels",
-              "fields": [
-                {
-                  "name": "pagination",
-                  "type": "string",
-                  "title": "Pagination",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
-          "name": "story",
-          "type": "group",
-          "title": "Story",
-          "fields": [
-            {
-              "name": "eyebrow",
-              "type": "group",
-              "title": "Eyebrow",
-              "fields": [
-                {
-                  "name": "label",
-                  "type": "string",
-                  "title": "Label",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "paragraphs",
-              "type": "tags",
-              "title": "Paragraphs",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "highlight",
-              "type": "string",
-              "title": "Highlight",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "photos",
-              "type": "array",
-              "title": "Photos",
-              "fields": [
-                {
-                  "name": "alt",
-                  "type": "string",
-                  "title": "Alt",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
-          "name": "trustedBy",
-          "type": "group",
-          "title": "Trusted by",
-          "fields": [
-            {
-              "name": "eyebrow",
-              "type": "group",
-              "title": "Eyebrow",
-              "fields": [
-                {
-                  "name": "label",
-                  "type": "string",
-                  "title": "Label",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "clinics",
-              "type": "array",
-              "title": "Clinics",
-              "fields": [
-                {
-                  "name": "name",
-                  "type": "string",
-                  "title": "Name",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
-          "name": "values",
-          "type": "group",
-          "title": "Values",
-          "fields": [
-            {
-              "name": "eyebrow",
-              "type": "group",
-              "title": "Eyebrow",
-              "fields": [
-                {
-                  "name": "label",
-                  "type": "string",
-                  "title": "Label",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "title",
-              "type": "string",
-              "title": "Title",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "titleMuted",
-              "type": "string",
-              "title": "Title muted",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "items",
-              "type": "array",
-              "title": "Items",
-              "fields": [
-                {
-                  "name": "title",
-                  "type": "string",
-                  "title": "Title",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                },
-                {
-                  "name": "text",
-                  "type": "string",
-                  "title": "Text",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
-          "name": "postPage",
-          "type": "group",
-          "title": "Post page",
-          "fields": [
-            {
-              "name": "tocTitle",
-              "type": "string",
-              "title": "Toc title",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "share",
-              "type": "array",
-              "title": "Share",
-              "fields": [
-                {
-                  "name": "name",
-                  "type": "string",
-                  "title": "Name",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "copyLink",
-              "type": "group",
-              "title": "Copy link",
-              "fields": [
-                {
-                  "name": "name",
-                  "type": "string",
-                  "title": "Name",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "writtenBy",
-              "type": "string",
-              "title": "Written by",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "related",
-              "type": "group",
-              "title": "Related",
-              "fields": [
-                {
-                  "name": "eyebrow",
-                  "type": "group",
-                  "title": "Eyebrow",
-                  "fields": [
-                    {
-                      "name": "label",
-                      "type": "string",
-                      "title": "Label",
-                      "decision": {
-                        "by": "agent",
-                        "rule": "bind",
-                        "titleBy": "measured",
-                        "fingerprint": ""
-                      },
-                      "required": true
-                    }
-                  ],
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                },
-                {
-                  "name": "title",
-                  "type": "string",
-                  "title": "Title",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                },
-                {
-                  "name": "viewAll",
-                  "type": "group",
-                  "title": "View all",
-                  "fields": [
-                    {
-                      "name": "label",
-                      "type": "string",
-                      "title": "Label",
-                      "decision": {
-                        "by": "agent",
-                        "rule": "bind",
-                        "titleBy": "measured",
-                        "fingerprint": ""
-                      },
-                      "required": true
-                    }
-                  ],
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                },
-                {
-                  "name": "paginationLabel",
-                  "type": "string",
-                  "title": "Pagination label",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
-          "name": "blogPage",
-          "type": "group",
-          "title": "Blog page",
-          "fields": [
-            {
-              "name": "hero",
-              "type": "group",
-              "title": "Hero",
-              "fields": [
-                {
-                  "name": "title",
-                  "type": "text",
-                  "title": "Title",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                },
-                {
-                  "name": "description",
-                  "type": "string",
-                  "title": "Description",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "filterLabel",
-              "type": "string",
-              "title": "Filter label",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "latestTitle",
-              "type": "string",
-              "title": "Latest title",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "loadMore",
-              "type": "string",
-              "title": "Load more",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "empty",
-              "type": "string",
-              "title": "Empty",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "newsletter",
-              "type": "group",
-              "title": "Newsletter",
-              "fields": [
-                {
-                  "name": "title",
-                  "type": "string",
-                  "title": "Title",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                },
-                {
-                  "name": "description",
-                  "type": "string",
-                  "title": "Description",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                },
-                {
-                  "name": "label",
-                  "type": "string",
-                  "title": "Label",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                },
-                {
-                  "name": "success",
-                  "type": "string",
-                  "title": "Success",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                },
-                {
-                  "name": "error",
-                  "type": "string",
-                  "title": "Error",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
-          "name": "legalPage",
-          "type": "group",
-          "title": "Legal page",
-          "fields": [
-            {
-              "name": "updatedPrefix",
-              "type": "string",
-              "title": "Updated prefix",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
-          "name": "compare",
-          "type": "group",
-          "title": "Compare",
-          "fields": [
-            {
-              "name": "title",
-              "type": "string",
-              "title": "Title",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "intro",
-              "type": "group",
-              "title": "Intro",
-              "fields": [
-                {
-                  "name": "text",
-                  "type": "string",
-                  "title": "Text",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "plans",
-              "type": "array",
-              "title": "Plans",
-              "fields": [
-                {
-                  "name": "note",
-                  "type": "string",
-                  "title": "Note",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                },
-                {
-                  "name": "cta",
-                  "type": "group",
-                  "title": "Cta",
-                  "fields": [
-                    {
-                      "name": "label",
-                      "type": "string",
-                      "title": "Label",
-                      "decision": {
-                        "by": "agent",
-                        "rule": "bind",
-                        "titleBy": "measured",
-                        "fingerprint": ""
-                      }
-                    }
-                  ],
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "labels",
-              "type": "group",
-              "title": "Labels",
-              "fields": [
-                {
-                  "name": "notIncluded",
-                  "type": "string",
-                  "title": "Not included",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              }
-            },
-            {
-              "name": "groups",
-              "type": "array",
-              "title": "Groups",
-              "fields": [
-                {
-                  "name": "title",
-                  "type": "string",
-                  "title": "Title",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                },
-                {
-                  "name": "rows",
-                  "type": "array",
-                  "title": "Rows",
-                  "fields": [
-                    {
-                      "name": "label",
-                      "type": "string",
-                      "title": "Label",
-                      "decision": {
-                        "by": "agent",
-                        "rule": "bind",
-                        "titleBy": "measured",
-                        "fingerprint": ""
-                      }
-                    }
-                  ],
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
-          "name": "included",
-          "type": "group",
-          "title": "Included",
-          "fields": [
-            {
-              "name": "title",
-              "type": "string",
-              "title": "Title",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "description",
-              "type": "string",
-              "title": "Description",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "items",
-              "type": "array",
-              "title": "Items",
-              "fields": [
-                {
-                  "name": "title",
-                  "type": "string",
-                  "title": "Title",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                },
-                {
-                  "name": "text",
-                  "type": "string",
-                  "title": "Text",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
-          "name": "plans",
-          "type": "group",
-          "title": "Plans",
-          "fields": [
-            {
-              "name": "title",
-              "type": "text",
-              "title": "Title",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "titleMuted",
-              "type": "string",
-              "title": "Title muted",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "description",
-              "type": "string",
-              "title": "Description",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            },
-            {
-              "name": "items",
-              "type": "array",
-              "title": "Items",
-              "fields": [
-                {
-                  "name": "period",
-                  "type": "string",
-                  "title": "Period",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                },
-                {
-                  "name": "description",
-                  "type": "string",
-                  "title": "Description",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                },
-                {
-                  "name": "cta",
-                  "type": "group",
-                  "title": "Cta",
-                  "fields": [
-                    {
-                      "name": "label",
-                      "type": "string",
-                      "title": "Label",
-                      "decision": {
-                        "by": "agent",
-                        "rule": "bind",
-                        "titleBy": "measured",
-                        "fingerprint": ""
-                      }
-                    }
-                  ],
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                },
-                {
-                  "name": "features",
-                  "type": "tags",
-                  "title": "Features",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                },
-                {
-                  "name": "badge",
-                  "type": "string",
-                  "title": "Badge",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  }
-                }
-              ],
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
-            }
-          ],
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
-          }
-        },
-        {
           "name": "label",
           "type": "string",
           "title": "Label",
@@ -18501,164 +17172,471 @@
           "required": true
         },
         {
-          "name": "pricing",
+          "name": "postPage",
+          "title": "Post page",
           "type": "group",
-          "title": "Pricing",
           "fields": [
             {
-              "name": "hero",
-              "type": "group",
-              "title": "Hero",
+              "name": "tocTitle",
+              "title": "Toc title",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "share",
+              "title": "Share",
+              "type": "array",
               "fields": [
                 {
-                  "name": "title",
-                  "type": "text",
-                  "title": "Title",
-                  "decision": {
-                    "by": "agent",
-                    "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                },
-                {
-                  "name": "description",
+                  "name": "name",
+                  "title": "Name",
                   "type": "string",
-                  "title": "Description",
                   "decision": {
                     "by": "agent",
                     "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
-                },
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "copyLink",
+              "title": "Copy link",
+              "type": "group",
+              "fields": [
                 {
-                  "name": "cta",
+                  "name": "name",
+                  "title": "Name",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "writtenBy",
+              "title": "Written by",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "related",
+              "title": "Related",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "eyebrow",
+                  "title": "Eyebrow",
                   "type": "group",
-                  "title": "Cta",
                   "fields": [
                     {
                       "name": "label",
-                      "type": "string",
                       "title": "Label",
+                      "type": "string",
                       "decision": {
                         "by": "agent",
                         "rule": "bind",
-                        "titleBy": "measured",
-                        "fingerprint": ""
-                      },
-                      "required": true
+                        "fingerprint": "",
+                        "titleBy": "measured"
+                      }
                     }
                   ],
                   "decision": {
                     "by": "agent",
                     "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "title",
+                  "title": "Title",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "viewAll",
+                  "title": "View all",
+                  "type": "group",
+                  "fields": [
+                    {
+                      "name": "label",
+                      "title": "Label",
+                      "type": "string",
+                      "decision": {
+                        "by": "agent",
+                        "rule": "bind",
+                        "fingerprint": "",
+                        "titleBy": "measured"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "paginationLabel",
+                  "title": "Pagination label",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
                   }
                 }
               ],
               "decision": {
                 "by": "agent",
                 "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
+                "fingerprint": "",
+                "titleBy": "measured"
               }
             }
           ],
           "decision": {
             "by": "agent",
             "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
+            "fingerprint": "",
+            "titleBy": "measured"
+          }
+        },
+        {
+          "name": "blogPage",
+          "title": "Blog page",
+          "type": "group",
+          "fields": [
+            {
+              "name": "hero",
+              "title": "Hero",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "title",
+                  "title": "Title",
+                  "type": "text",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "description",
+                  "title": "Description",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "filterLabel",
+              "title": "Filter label",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "latestTitle",
+              "title": "Latest title",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "loadMore",
+              "title": "Load more",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "empty",
+              "title": "Empty",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "newsletter",
+              "title": "Newsletter",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "title",
+                  "title": "Title",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "description",
+                  "title": "Description",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "label",
+                  "title": "Label",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "success",
+                  "title": "Success",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "error",
+                  "title": "Error",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
+          }
+        },
+        {
+          "name": "hero",
+          "title": "Hero",
+          "type": "group",
+          "fields": [
+            {
+              "name": "title",
+              "title": "Title",
+              "type": "text",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "description",
+              "title": "Description",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "cta",
+              "title": "Cta",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "label",
+                  "title": "Label",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
           }
         },
         {
           "name": "faq",
-          "type": "group",
           "title": "Faq",
+          "type": "group",
           "fields": [
             {
               "name": "heading",
-              "type": "group",
               "title": "Heading",
+              "type": "group",
               "fields": [
                 {
                   "name": "title",
-                  "type": "text",
                   "title": "Title",
+                  "type": "text",
                   "decision": {
                     "by": "agent",
                     "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
                 },
                 {
                   "name": "description",
-                  "type": "string",
                   "title": "Description",
+                  "type": "string",
                   "decision": {
                     "by": "agent",
                     "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
-                  },
-                  "required": true
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
                 }
               ],
               "decision": {
                 "by": "agent",
                 "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
+                "fingerprint": "",
+                "titleBy": "measured"
               }
             },
             {
               "name": "items",
-              "type": "array",
               "title": "Items",
+              "type": "array",
               "fields": [
                 {
                   "name": "question",
-                  "type": "string",
                   "title": "Question",
+                  "type": "string",
                   "decision": {
                     "by": "agent",
                     "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
+                    "fingerprint": "",
+                    "titleBy": "measured"
                   }
                 },
                 {
                   "name": "answer",
-                  "type": "string",
                   "title": "Answer",
+                  "type": "string",
                   "decision": {
                     "by": "agent",
                     "rule": "bind",
-                    "titleBy": "measured",
-                    "fingerprint": ""
+                    "fingerprint": "",
+                    "titleBy": "measured"
                   }
                 }
               ],
               "decision": {
                 "by": "agent",
                 "rule": "bind",
-                "titleBy": "measured",
-                "fingerprint": ""
-              },
-              "required": true
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
             }
           ],
           "decision": {
             "by": "agent",
             "rule": "bind",
-            "titleBy": "measured",
-            "fingerprint": ""
+            "fingerprint": "",
+            "titleBy": "measured"
           }
         }
       ],
@@ -18671,7 +17649,102 @@
       "scope": "local",
       "title": "About hero",
       "design": "standard",
-      "content": [],
+      "content": [
+        {
+          "name": "hero",
+          "title": "Hero",
+          "type": "group",
+          "fields": [
+            {
+              "name": "titleMuted",
+              "title": "Title muted",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "title",
+              "title": "Title",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "description",
+              "title": "Description",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "primary",
+              "title": "Primary",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "label",
+                  "title": "Label",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "secondary",
+              "title": "Secondary",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "label",
+                  "title": "Label",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
+          }
+        }
+      ],
       "layouts": [
         "variant-default",
         "variant-center",
@@ -18685,7 +17758,91 @@
       "scope": "local",
       "title": "Story",
       "design": "standard",
-      "content": [],
+      "content": [
+        {
+          "name": "story",
+          "title": "Story",
+          "type": "group",
+          "fields": [
+            {
+              "name": "eyebrow",
+              "title": "Eyebrow",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "label",
+                  "title": "Label",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "paragraphs",
+              "title": "Paragraphs",
+              "type": "tags",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "highlight",
+              "title": "Highlight",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "photos",
+              "title": "Photos",
+              "type": "array",
+              "fields": [
+                {
+                  "name": "alt",
+                  "title": "Alt",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
+          }
+        }
+      ],
       "layouts": [
         "variant-default",
         "variant-center",
@@ -18699,7 +17856,102 @@
       "scope": "local",
       "title": "Values",
       "design": "standard",
-      "content": [],
+      "content": [
+        {
+          "name": "values",
+          "title": "Values",
+          "type": "group",
+          "fields": [
+            {
+              "name": "eyebrow",
+              "title": "Eyebrow",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "label",
+                  "title": "Label",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "title",
+              "title": "Title",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "titleMuted",
+              "title": "Title muted",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "items",
+              "title": "Items",
+              "type": "array",
+              "fields": [
+                {
+                  "name": "title",
+                  "title": "Title",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "text",
+                  "title": "Text",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
+          }
+        }
+      ],
       "layouts": [
         "variant-default",
         "variant-center",
@@ -18713,7 +17965,148 @@
       "scope": "local",
       "title": "History",
       "design": "standard",
-      "content": [],
+      "content": [
+        {
+          "name": "history",
+          "title": "History",
+          "type": "group",
+          "fields": [
+            {
+              "name": "eyebrow",
+              "title": "Eyebrow",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "label",
+                  "title": "Label",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "title",
+              "title": "Title",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "description",
+              "title": "Description",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "labels",
+              "title": "Labels",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "region",
+                  "title": "Region",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "prev",
+                  "title": "Prev",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "next",
+                  "title": "Next",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "milestones",
+              "title": "Milestones",
+              "type": "array",
+              "fields": [
+                {
+                  "name": "title",
+                  "title": "Title",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "text",
+                  "title": "Text",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
+          }
+        }
+      ],
       "layouts": [
         "variant-default",
         "variant-center",
@@ -18727,7 +18120,69 @@
       "scope": "local",
       "title": "Trusted by",
       "design": "standard",
-      "content": [],
+      "content": [
+        {
+          "name": "trustedBy",
+          "title": "Trusted by",
+          "type": "group",
+          "fields": [
+            {
+              "name": "eyebrow",
+              "title": "Eyebrow",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "label",
+                  "title": "Label",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "clinics",
+              "title": "Clinics",
+              "type": "array",
+              "fields": [
+                {
+                  "name": "name",
+                  "title": "Name",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
+          }
+        }
+      ],
       "layouts": [
         "variant-default",
         "variant-center",
@@ -18741,7 +18196,104 @@
       "scope": "local",
       "title": "Press",
       "design": "standard",
-      "content": [],
+      "content": [
+        {
+          "name": "press",
+          "title": "Press",
+          "type": "group",
+          "fields": [
+            {
+              "name": "eyebrow",
+              "title": "Eyebrow",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "label",
+                  "title": "Label",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "title",
+              "title": "Title",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "viewAll",
+              "title": "View all",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "label",
+                  "title": "Label",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "labels",
+              "title": "Labels",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "pagination",
+                  "title": "Pagination",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
+          }
+        }
+      ],
       "layouts": [
         "variant-default",
         "variant-center",
@@ -19078,7 +18630,6 @@
       "design": "standard",
       "content": [
         {
-          "min": 1,
           "name": "posts",
           "type": "array",
           "title": "Posts",
@@ -19328,8 +18879,8 @@
                       ]
                     }
                   },
-                  "labelField": "label",
-                  "required": true
+                  "required": true,
+                  "labelField": "label"
                 },
                 {
                   "max": 20,
@@ -26525,7 +26076,135 @@
       "scope": "local",
       "title": "Plans",
       "design": "standard",
-      "content": [],
+      "content": [
+        {
+          "name": "plans",
+          "title": "Plans",
+          "type": "group",
+          "fields": [
+            {
+              "name": "title",
+              "title": "Title",
+              "type": "text",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "titleMuted",
+              "title": "Title muted",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "description",
+              "title": "Description",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "items",
+              "title": "Items",
+              "type": "array",
+              "fields": [
+                {
+                  "name": "period",
+                  "title": "Period",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "description",
+                  "title": "Description",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "cta",
+                  "title": "Cta",
+                  "type": "group",
+                  "fields": [
+                    {
+                      "name": "label",
+                      "title": "Label",
+                      "type": "string",
+                      "decision": {
+                        "by": "agent",
+                        "rule": "bind",
+                        "fingerprint": "",
+                        "titleBy": "measured"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "features",
+                  "title": "Features",
+                  "type": "tags",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "badge",
+                  "title": "Badge",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
+          }
+        }
+      ],
       "layouts": [
         "variant-default",
         "variant-center",
@@ -26539,7 +26218,176 @@
       "scope": "local",
       "title": "Compare",
       "design": "standard",
-      "content": [],
+      "content": [
+        {
+          "name": "compare",
+          "title": "Compare",
+          "type": "group",
+          "fields": [
+            {
+              "name": "title",
+              "title": "Title",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "intro",
+              "title": "Intro",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "text",
+                  "title": "Text",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "plans",
+              "title": "Plans",
+              "type": "array",
+              "fields": [
+                {
+                  "name": "note",
+                  "title": "Note",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "cta",
+                  "title": "Cta",
+                  "type": "group",
+                  "fields": [
+                    {
+                      "name": "label",
+                      "title": "Label",
+                      "type": "string",
+                      "decision": {
+                        "by": "agent",
+                        "rule": "bind",
+                        "fingerprint": "",
+                        "titleBy": "measured"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "labels",
+              "title": "Labels",
+              "type": "group",
+              "fields": [
+                {
+                  "name": "notIncluded",
+                  "title": "Not included",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "groups",
+              "title": "Groups",
+              "type": "array",
+              "fields": [
+                {
+                  "name": "title",
+                  "title": "Title",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "rows",
+                  "title": "Rows",
+                  "type": "array",
+                  "fields": [
+                    {
+                      "name": "label",
+                      "title": "Label",
+                      "type": "string",
+                      "decision": {
+                        "by": "agent",
+                        "rule": "bind",
+                        "fingerprint": "",
+                        "titleBy": "measured"
+                      }
+                    }
+                  ],
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
+          }
+        }
+      ],
       "layouts": [
         "variant-default",
         "variant-center",
@@ -26553,7 +26401,78 @@
       "scope": "local",
       "title": "Included",
       "design": "standard",
-      "content": [],
+      "content": [
+        {
+          "name": "included",
+          "title": "Included",
+          "type": "group",
+          "fields": [
+            {
+              "name": "title",
+              "title": "Title",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "description",
+              "title": "Description",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            },
+            {
+              "name": "items",
+              "title": "Items",
+              "type": "array",
+              "fields": [
+                {
+                  "name": "title",
+                  "title": "Title",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                },
+                {
+                  "name": "text",
+                  "title": "Text",
+                  "type": "string",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "fingerprint": "",
+                    "titleBy": "measured"
+                  }
+                }
+              ],
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
+          }
+        }
+      ],
       "layouts": [
         "variant-default",
         "variant-center",
@@ -26657,6 +26576,30 @@
             "declared": {
               "kind": "date"
             }
+          }
+        },
+        {
+          "name": "legalPage",
+          "title": "Legal page",
+          "type": "group",
+          "fields": [
+            {
+              "name": "updatedPrefix",
+              "title": "Updated prefix",
+              "type": "string",
+              "decision": {
+                "by": "agent",
+                "rule": "bind",
+                "fingerprint": "",
+                "titleBy": "measured"
+              }
+            }
+          ],
+          "decision": {
+            "by": "agent",
+            "rule": "bind",
+            "fingerprint": "",
+            "titleBy": "measured"
           }
         }
       ],

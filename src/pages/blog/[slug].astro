@@ -1,4 +1,8 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const postPage = bcmsData(bcms_site, "content.postPage", bcmsSource_postPage);
 import { text as bcmsText, get as bcmsGet, bcmsPage as bcmsLoadPage, bcmsEntries as bcmsLoadEntries, bcmsImageProps, BODY as bcmsBODY, tocItems as bcmsTocItems } from "@bettercms-ai/astro/blueprint";
 import BcmsBody from "@bettercms-ai/astro/components/blueprint/BcmsBody.astro";
 import Heading from "../../components/mdx/Heading.astro";
@@ -34,10 +38,6 @@ if (!bcmsEntryRow || bcmsEntryRow.collection !== "blog") throw new Error(`BCMS_E
 const bcmsEntrySection = Object.entries(bcmsEntryPage.raw.sections).find(([, s]) => s.store === bcmsEntryRow.key)?.[0];
 if (bcmsEntrySection === undefined) throw new Error(`BCMS_ENTRY_SECTION_MISSING: ${Astro.url.pathname} draws entry ${bcmsEntryRow.key} and its page places no section that reads it; add an entry section to the entry template's page type.`);
 const bcmsEntryReader = bcmsEntryPage.section(bcmsEntrySection);
-import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
-const bcmsBlueprint = await bcmsLoadGlobals(Astro);
-const bcms_site = bcmsBlueprint.section("site");
-const postPage = bcmsData(bcms_site, "content.postPage", bcmsSource_postPage);
 import { getImage as optimizeImage } from "astro:assets";
 import { render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
