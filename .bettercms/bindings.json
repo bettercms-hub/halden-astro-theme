@@ -870,7 +870,7 @@
       "start": 331,
       "end": 397,
       "section": "site",
-      "path": "content.hero",
+      "path": "content.pricing.hero",
       "by": "script",
       "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
       "proof": {
@@ -878,7 +878,7 @@
         "render": "skipped"
       },
       "at": "2026-12-16T21:36:14.526Z",
-      "added": "content.hero",
+      "added": "content.pricing.hero",
       "rung": 1,
       "undo": {
         "sha": "1257ea19428022bf68ec115a9b48e3ab582acf00",
@@ -890,7 +890,7 @@
           },
           {
             "at": 3,
-            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst faq = bcmsData(bcms_site, \"content.faq\", bcmsSource_faq);\nconst hero = bcmsData(bcms_site, \"content.hero\", bcmsSource_hero);",
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst faq = bcmsData(bcms_site, \"content.faq\", bcmsSource_faq);\nconst hero = bcmsData(bcms_site, \"content.pricing.hero\", bcmsSource_hero);",
             "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
           }
         ]

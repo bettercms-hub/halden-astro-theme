@@ -17498,62 +17498,78 @@
           }
         },
         {
-          "name": "hero",
-          "title": "Hero",
+          "name": "pricing",
           "type": "group",
+          "title": "Pricing",
           "fields": [
             {
-              "name": "title",
-              "title": "Title",
-              "type": "text",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "fingerprint": "",
-                "titleBy": "measured"
-              }
-            },
-            {
-              "name": "description",
-              "title": "Description",
-              "type": "string",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "fingerprint": "",
-                "titleBy": "measured"
-              }
-            },
-            {
-              "name": "cta",
-              "title": "Cta",
+              "name": "hero",
               "type": "group",
+              "title": "Hero",
               "fields": [
                 {
-                  "name": "label",
-                  "title": "Label",
-                  "type": "string",
+                  "name": "title",
+                  "type": "text",
+                  "title": "Title",
                   "decision": {
                     "by": "agent",
                     "rule": "bind",
-                    "fingerprint": "",
-                    "titleBy": "measured"
+                    "titleBy": "measured",
+                    "fingerprint": ""
+                  },
+                  "required": true
+                },
+                {
+                  "name": "description",
+                  "type": "string",
+                  "title": "Description",
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "titleBy": "measured",
+                    "fingerprint": ""
+                  },
+                  "required": true
+                },
+                {
+                  "name": "cta",
+                  "type": "group",
+                  "title": "Cta",
+                  "fields": [
+                    {
+                      "name": "label",
+                      "type": "string",
+                      "title": "Label",
+                      "decision": {
+                        "by": "agent",
+                        "rule": "bind",
+                        "titleBy": "measured",
+                        "fingerprint": ""
+                      },
+                      "required": true
+                    }
+                  ],
+                  "decision": {
+                    "by": "agent",
+                    "rule": "bind",
+                    "titleBy": "measured",
+                    "fingerprint": ""
                   }
                 }
               ],
               "decision": {
                 "by": "agent",
                 "rule": "bind",
-                "fingerprint": "",
-                "titleBy": "measured"
+                "titleBy": "measured",
+                "fingerprint": ""
               }
             }
           ],
           "decision": {
             "by": "agent",
             "rule": "bind",
-            "fingerprint": "",
-            "titleBy": "measured"
+            "titleBy": "measured",
+            "fingerprint": ""
           }
         },
         {

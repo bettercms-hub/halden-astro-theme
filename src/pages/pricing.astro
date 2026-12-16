@@ -3,7 +3,7 @@ import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/
 const bcmsBlueprint = await bcmsLoadGlobals(Astro);
 const bcms_site = bcmsBlueprint.section("site");
 const faq = bcmsData(bcms_site, "content.faq", bcmsSource_faq);
-const hero = bcmsData(bcms_site, "content.hero", bcmsSource_hero);
+const hero = bcmsData(bcms_site, "content.pricing.hero", bcmsSource_hero);
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CtaBand from "@/components/sections/CtaBand.astro";
 import Faq from "@/components/sections/Faq.astro";
