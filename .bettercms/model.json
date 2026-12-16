@@ -993,7 +993,8 @@
                 "rule": "bind",
                 "titleBy": "measured",
                 "fingerprint": ""
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -1283,7 +1284,8 @@
                     "declared": {
                       "kind": "unknown"
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "credit",
@@ -11193,7 +11195,8 @@
                             "white"
                           ]
                         }
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "icon",
@@ -11316,7 +11319,8 @@
                           "kind": "string"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -11383,7 +11387,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 16,
@@ -11420,7 +11425,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 120,
@@ -11454,7 +11460,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 }
               ],
               "decision": {
@@ -11591,7 +11598,8 @@
                     "answer"
                   ]
                 }
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -14838,7 +14846,8 @@
                   "kind": "string"
                 }
               },
-              "maxLevel": "warning"
+              "maxLevel": "warning",
+              "required": true
             },
             {
               "name": "href",
@@ -14873,7 +14882,8 @@
                 "declared": {
                   "kind": "string"
                 }
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -17163,7 +17173,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "share",
@@ -17187,7 +17198,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "copyLink",
@@ -17203,7 +17215,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17222,7 +17235,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "related",
@@ -17243,7 +17257,8 @@
                         "rule": "bind",
                         "fingerprint": "",
                         "titleBy": "measured"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -17262,7 +17277,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "viewAll",
@@ -17278,7 +17294,8 @@
                         "rule": "bind",
                         "fingerprint": "",
                         "titleBy": "measured"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -17297,7 +17314,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17334,7 +17352,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "description",
@@ -17345,7 +17364,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17364,7 +17384,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "latestTitle",
@@ -17375,7 +17396,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "loadMore",
@@ -17386,7 +17408,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "empty",
@@ -17397,7 +17420,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "newsletter",
@@ -17413,7 +17437,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "description",
@@ -17424,7 +17449,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "label",
@@ -17435,7 +17461,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "success",
@@ -17446,7 +17473,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "error",
@@ -17457,7 +17485,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17569,7 +17598,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "description",
@@ -17580,7 +17610,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17623,7 +17654,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -17658,7 +17690,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "title",
@@ -17669,7 +17702,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "description",
@@ -17680,7 +17714,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "primary",
@@ -17696,7 +17731,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17720,7 +17756,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17772,7 +17809,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17791,7 +17829,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "highlight",
@@ -17802,7 +17841,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "photos",
@@ -17826,7 +17866,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -17870,7 +17911,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17889,7 +17931,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "titleMuted",
@@ -17900,7 +17943,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "items",
@@ -17935,7 +17979,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -17979,7 +18024,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17998,7 +18044,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "description",
@@ -18009,7 +18056,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "labels",
@@ -18025,7 +18073,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "prev",
@@ -18036,7 +18085,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "next",
@@ -18047,7 +18097,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -18090,7 +18141,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -18134,7 +18186,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -18166,7 +18219,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -18210,7 +18264,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -18229,7 +18284,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "viewAll",
@@ -18245,7 +18301,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -18269,7 +18326,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
