@@ -1,7 +1,13 @@
 ---
 import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
 const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+import { get as bcmsGet } from "@bettercms-ai/astro/blueprint";
+const bcms_history = bcmsBlueprint.section("history");
 const bcms_site = bcmsBlueprint.section("site");
+const bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of ["top", "bottom"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== "string" || v === "" || v === "L" || v === own[side]) continue; const px = /^\d+(?:\.\d+)?px$/.test(v) ? v : typeof steps[v] === "number" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if ("background" in own && "design.theme.background" in m) { const v = bcmsGet(r, "design.theme.background"); if (typeof v === "string" && v !== "" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join("; ") : undefined; };
+const bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = ["mobile","tablet","desktop"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(" ") : undefined; };
+const bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => ("settings.advanced.anchor" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, "settings.advanced.anchor") ?? "") : "").trim().replace(/^#/, "") || own || undefined;
+const bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = "content._preview" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, "content._preview") : undefined; return typeof v === "string" && v !== "" && v !== "variant-default" ? v : undefined; };
 const history = bcmsData(bcms_site, "content.history", bcmsSource_history);
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
@@ -21,7 +27,7 @@ const fade = [0.72, 0.718, 0.712, 0.702, 0.688, 0.67, 0.649, 0.624, 0.596, 0.566
 const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0);
 ---
 
-<section class="history relative isolate overflow-hidden" aria-labelledby="history-title" data-history data-autoplay={h.autoplay} style={`--i:${h.start};--start:${h.start}`}>
+<section data-bcms-hide={bcmsHide(bcms_history)} id={bcmsAnchor(bcms_history)} data-bcms-layout={bcmsVariant(bcms_history)} data-bcms-block="history" class="history relative isolate overflow-hidden" aria-labelledby="history-title" data-history data-autoplay={h.autoplay} style={bcmsRootStyle(bcms_history, {"top":"0","bottom":"0","background":null}, {"0":0,"L":96,"M":64,"S":32,"XL":160}, `--i:${h.start};--start:${h.start}`)}>
   <div class="glow -top-[120px] -left-[200px] h-[520px] w-[760px] bg-[#7baff9] opacity-45" aria-hidden="true"></div>
   <div class="glow top-[380px] left-[calc(50%-300px)] h-[420px] w-[600px] bg-brand opacity-25" aria-hidden="true"></div>
   <div class="glow top-[520px] left-[calc(50%+180px)] h-[560px] w-[760px] bg-violet-tint opacity-45" aria-hidden="true"></div>
@@ -205,3 +211,12 @@ const ticks = Array.from({ length: 59 }, (_, k) => k - 29).filter((k) => k !== 0
     );
   });
 </script>
+<style is:global>
+/* BetterCMS: blocks hidden per device, and block variants. */
+@media (max-width: 767px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="mobile"] { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="tablet"] { display: none !important; } }
+@media (min-width: 1024px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="desktop"] { display: none !important; } }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(h1, h2, h3, p), [data-bcms-variant="variant-center"] :is(h1, h2, h3, p) { text-align: center; margin-inline: auto; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(.flex-col, .items-start), [data-bcms-variant="variant-center"] :is(.flex-col, .items-start) { align-items: center; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-compact"], [data-bcms-variant="variant-compact"] { padding-top: 40px !important; padding-bottom: 40px !important; }
+</style>

@@ -2,6 +2,10 @@
 import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
 const bcmsBlueprint = await bcmsLoadPage(Astro);
 const bcms_page404 = bcmsBlueprint.section("page404");
+const bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of ["top", "bottom"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== "string" || v === "" || v === "L" || v === own[side]) continue; const px = /^\d+(?:\.\d+)?px$/.test(v) ? v : typeof steps[v] === "number" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if ("background" in own && "design.theme.background" in m) { const v = bcmsGet(r, "design.theme.background"); if (typeof v === "string" && v !== "" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join("; ") : undefined; };
+const bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = ["mobile","tablet","desktop"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(" ") : undefined; };
+const bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => ("settings.advanced.anchor" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, "settings.advanced.anchor") ?? "") : "").trim().replace(/^#/, "") || own || undefined;
+const bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = "content._preview" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, "content._preview") : undefined; return typeof v === "string" && v !== "" && v !== "variant-default" ? v : undefined; };
 const bcmsKeepSource = (value: any, source: any, paths: string[][], unset = false): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { s = s?.[k]; if (o && o[k] == null && s != null) o[k] = {}; o = o?.[k]; } const k = p[p.length - 1]!; if (o != null && s != null && (!unset || o[k] === undefined)) o[k] = s[k]; } };
 const bcmsHideStyles = (value: any, paths: string[][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (o && typeof o === "object" && k in o) Object.defineProperty(o, k, { value: o[k], enumerable: false }); } };
 const notFound = bcmsData(bcms_page404, "content.notFound") ?? {};
@@ -15,12 +19,13 @@ import { buttonClasses } from "@/lib/button";
 /** 404 – "This page missed its appointment". Text: src/config/pages/not-found.ts */
 const n = notFound;
 function bcmsKeepClass(style: unknown, own: string, cls: string, paint: string[]): string { return !style || style === own ? cls : cls.replace(/(\s*)(\S+)/g, (all, _space, token) => (paint.includes(token) ? "" : all)); }
+import { get as bcmsGet } from "@bettercms-ai/astro/blueprint";
 ---
 
 <BaseLayout title={n.seo.title} description={n.seo.description} noindex>
-  <section data-bcms-block="page404"
+  <section data-bcms-hide={bcmsHide(bcms_page404)} id={bcmsAnchor(bcms_page404)} data-bcms-layout={bcmsVariant(bcms_page404)} data-bcms-block="page404"
     class="flex flex-col items-center gap-6 px-4 py-20 text-center sm:py-[120px]"
-    style="background: radial-gradient(55.6% 41.7% at 50% 58.3%, var(--sky-soft), #eff5fe 45%, var(--canvas) 100%)"
+    style={bcmsRootStyle(bcms_page404, {"top":"L","bottom":"L","background":null}, {"0":0,"L":96,"M":64,"S":32,"XL":160}, "background: radial-gradient(55.6% 41.7% at 50% 58.3%, var(--sky-soft), #eff5fe 45%, var(--canvas) 100%)")}
   >
     <p
       class="hero-reveal bg-linear-to-b from-ink-2 to-brand bg-clip-text text-[140px] leading-[0.9] font-medium tracking-[-0.06em] text-transparent sm:text-[200px] lg:text-[240px]"
@@ -41,3 +46,12 @@ function bcmsKeepClass(style: unknown, own: string, cls: string, paint: string[]
   </section>
   <TextEffects />
 </BaseLayout>
+<style is:global>
+/* BetterCMS: blocks hidden per device, and block variants. */
+@media (max-width: 767px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="mobile"] { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="tablet"] { display: none !important; } }
+@media (min-width: 1024px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="desktop"] { display: none !important; } }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(h1, h2, h3, p), [data-bcms-variant="variant-center"] :is(h1, h2, h3, p) { text-align: center; margin-inline: auto; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(.flex-col, .items-start), [data-bcms-variant="variant-center"] :is(.flex-col, .items-start) { align-items: center; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-compact"], [data-bcms-variant="variant-compact"] { padding-top: 40px !important; padding-bottom: 40px !important; }
+</style>

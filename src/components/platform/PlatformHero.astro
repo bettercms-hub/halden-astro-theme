@@ -1,18 +1,33 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_platformHero = bcmsBlueprint.section("platformHero");
+const bcmsKeepImages = (value: any, source: any, paths: string[][], modes: string[] = []): void => { const stem = (src: unknown) => { const file = String(src ?? "").split(/[?#]/)[0]!.split("/").pop() ?? ""; const dot = file.indexOf("."); return dot < 0 ? file : file.slice(0, dot); }; const at = (o: any, keys: string[]): unknown[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const keep = (o: any, s: any, keys: string[], own: unknown[], mode: string): void => { if (o == null) return; const [k, ...rest] = keys; if (k === "*") { if (Array.isArray(o)) o.forEach((x, i) => keep(x, Array.isArray(s) ? s[i] : undefined, rest, own, mode)); return; } if (rest.length) return keep(o[k!], s?.[k!], rest, own, mode); const v = o[k!]; if (!v || typeof v !== "object" || typeof v.src !== "string") return; const st = stem(v.src); const hit = own.find((x) => { const src = String(typeof x === "string" ? x : (x as any)?.src ?? ""); return src === v.src || (st !== "" && src.includes("/" + st + ".")); }); if (hit !== undefined) o[k!] = hit; else if (mode === "draw") v.own = s?.[k!]; else if (mode === "own" && s?.[k!] !== undefined) o[k!] = s[k!]; else if (own.length && own.every((x) => typeof x === "string")) o[k!] = v.src; }; paths.forEach((p, i) => keep(value, source, p, at(source, p), modes[i] ?? "url")); };
+const bcmsKeepSource = (value: any, source: any, paths: string[][], unset = false): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { s = s?.[k]; if (o && o[k] == null && s != null) o[k] = {}; o = o?.[k]; } const k = p[p.length - 1]!; if (o != null && s != null && (!unset || o[k] === undefined)) o[k] = s[k]; } };
+const bcmsHideStyles = (value: any, paths: string[][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (o && typeof o === "object" && k in o) Object.defineProperty(o, k, { value: o[k], enumerable: false }); } };
+const hero = bcmsData(bcms_platformHero, "content.hero") ?? {};
+bcmsHideStyles(hero, [["cta","style"]]);
+bcmsKeepSource(hero, bcmsSource_hero, [["image"]], true);
+bcmsKeepImages(hero, bcmsSource_hero, [["image"]], ["draw"]);
+const bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of ["top", "bottom"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== "string" || v === "" || v === "L" || v === own[side]) continue; const px = /^\d+(?:\.\d+)?px$/.test(v) ? v : typeof steps[v] === "number" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if ("background" in own && "design.theme.background" in m) { const v = bcmsGet(r, "design.theme.background"); if (typeof v === "string" && v !== "" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join("; ") : undefined; };
+const bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = ["mobile","tablet","desktop"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(" ") : undefined; };
+const bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => ("settings.advanced.anchor" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, "settings.advanced.anchor") ?? "") : "").trim().replace(/^#/, "") || own || undefined;
+const bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = "content._preview" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, "content._preview") : undefined; return typeof v === "string" && v !== "" && v !== "variant-default" ? v : undefined; };
 import { Image } from "astro:assets";
 import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
-import { hero } from "@/config/pages/platform";
+import { hero as bcmsSource_hero } from "@/config/pages/platform";
 import { getImage } from "@/lib/images";
 
 /** Platform hero: rounded photo card (Figma 1376×600) with a centred heading and one button. */
+import { data as bcmsData, bcmsImageDraw } from "@bettercms-ai/astro/blueprint";
 ---
 
-<section class="pb-6 lg:pb-8">
+<section style={bcmsRootStyle(bcms_platformHero, {"top":"0","bottom":"L","background":null}, {"0":0,"L":96,"M":64,"S":32,"XL":160})} data-bcms-hide={bcmsHide(bcms_platformHero)} id={bcmsAnchor(bcms_platformHero)} data-bcms-layout={bcmsVariant(bcms_platformHero)} data-bcms-block="platformHero" class="pb-6 lg:pb-8">
   <Container size="wide">
     <div class="relative isolate flex min-h-[410px] items-center justify-center overflow-hidden rounded-card px-5 py-16 sm:min-h-[480px] lg:h-[600px] lg:py-0">
       <Image
-        src={getImage(hero.image)}
+        {...bcmsImageDraw(hero.image, (bcmsOwn: any) => getImage(bcmsOwn))}
         alt=""
         widths={[640, 1024, 1376, 1792]}
         sizes="(min-width: 1440px) 1376px, calc(100vw - 32px)"
@@ -34,7 +49,7 @@ import { getImage } from "@/lib/images";
           </h1>
           <p class="max-w-[574px] text-lead text-white/85" data-fx="words" data-fx-load style="--fx-d: 0.45s">{hero.description}</p>
         </div>
-        <Button
+        <Button variant={hero.cta.style || "primary"}
           href={hero.cta.href}
           size="lg"
           class="hero-reveal rounded-[22px] text-base shadow-[0_0_24px_0_rgb(44_103_246/0.45)]"
@@ -46,3 +61,12 @@ import { getImage } from "@/lib/images";
     </div>
   </Container>
 </section>
+<style is:global>
+/* BetterCMS: blocks hidden per device, and block variants. */
+@media (max-width: 767px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="mobile"] { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="tablet"] { display: none !important; } }
+@media (min-width: 1024px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="desktop"] { display: none !important; } }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(h1, h2, h3, p), [data-bcms-variant="variant-center"] :is(h1, h2, h3, p) { text-align: center; margin-inline: auto; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(.flex-col, .items-start), [data-bcms-variant="variant-center"] :is(.flex-col, .items-start) { align-items: center; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-compact"], [data-bcms-variant="variant-compact"] { padding-top: 40px !important; padding-bottom: 40px !important; }
+</style>

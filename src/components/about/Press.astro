@@ -1,7 +1,35 @@
 ---
+import { text as bcmsText, bcmsEntries as bcmsLoadEntries, bcmsImageAsset, bcmsImageProps } from "@bettercms-ai/astro/blueprint";
+const bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {
+  const raw = e.slug ?? e.id ?? String(e.file ?? "").replace(/\/index\.[^/.]+$/, "").replace(/^.*\//, "").replace(/\.[^/.]+$/, "");
+  const path = raw.replace(/\/index$/i, "");
+  const base = path.replace(/^.*\//, "");
+  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const undated = (s: string) => s.replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];
+};
+const bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, "blog", { limit: 500 });
+const bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));
+for (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {
+  for (const e of (await bcmsLoadEntries(Astro, "blog", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);
+}
+const bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {
+  for (const slug of bcmsSlugsOf(e)) {
+    const reader = bcmsEntries_blog.get(slug);
+    if (reader) return reader;
+  }
+  return undefined;
+};
+const bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;
 import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
 const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+import { get as bcmsGet } from "@bettercms-ai/astro/blueprint";
+const bcms_press = bcmsBlueprint.section("press");
 const bcms_site = bcmsBlueprint.section("site");
+const bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of ["top", "bottom"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== "string" || v === "" || v === "L" || v === own[side]) continue; const px = /^\d+(?:\.\d+)?px$/.test(v) ? v : typeof steps[v] === "number" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if ("background" in own && "design.theme.background" in m) { const v = bcmsGet(r, "design.theme.background"); if (typeof v === "string" && v !== "" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join("; ") : undefined; };
+const bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = ["mobile","tablet","desktop"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(" ") : undefined; };
+const bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => ("settings.advanced.anchor" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, "settings.advanced.anchor") ?? "") : "").trim().replace(/^#/, "") || own || undefined;
+const bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = "content._preview" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, "content._preview") : undefined; return typeof v === "string" && v !== "" && v !== "variant-default" ? v : undefined; };
 const press = bcmsData(bcms_site, "content.press", bcmsSource_press);
 import { Image } from "astro:assets";
 import Button from "@/components/ui/Button.astro";
@@ -15,7 +43,7 @@ import { formatDate, getPosts } from "@/lib/content";
  * "Halden in the news" (Figma "Press", 1440×969): the newest blog posts, three per page,
  * with round page buttons (shown when there is more than one page and JavaScript runs).
  */
-const posts = (await getPosts()).slice(0, press.perPage * press.maxPages);
+const posts = ((await getPosts()).filter(bcmsHas_blog)).slice(0, press.perPage * press.maxPages);
 const pages = Array.from({ length: Math.ceil(posts.length / press.perPage) }, (_, p) => posts.slice(p * press.perPage, (p + 1) * press.perPage));
 const initials = (name: string) =>
   name
@@ -29,7 +57,7 @@ const initials = (name: string) =>
 
 {
   posts.length > 0 && (
-    <section class="bg-surface pt-16 pb-20 sm:pt-24 lg:pt-[120px] lg:pb-[140px]" aria-labelledby="press-title" data-press>
+    <section style={bcmsRootStyle(bcms_press, {"top":"L","bottom":"L","background":"#ffffff"}, {"0":0,"L":96,"M":64,"S":32,"XL":160})} data-bcms-hide={bcmsHide(bcms_press)} id={bcmsAnchor(bcms_press)} data-bcms-layout={bcmsVariant(bcms_press)} data-bcms-block="press" class="bg-surface pt-16 pb-20 sm:pt-24 lg:pt-[120px] lg:pb-[140px]" aria-labelledby="press-title" data-press>
       <Container>
         <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -50,7 +78,7 @@ const initials = (name: string) =>
                 <li class="group relative flex flex-col">
                   <div class="overflow-hidden rounded-lg">
                     <Image
-                      src={post.data.image}
+                      {...(bcmsEntryOf_blog(post) ? bcmsImageProps(bcmsEntryOf_blog(post)!, "content.image", post.data.image) : { src: post.data.image })}
                       alt={post.data.imageAlt}
                       widths={[400, 600, 800]}
                       sizes="(min-width: 1440px) 395px, (min-width: 768px) 30vw, 100vw"
@@ -59,32 +87,32 @@ const initials = (name: string) =>
                     />
                   </div>
                   <p class="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-[18px] text-muted">
-                    {post.data.author.avatar ? (
-                      <Image src={post.data.author.avatar} alt="" width={48} height={48} class="size-6 rounded-full object-cover" />
+                    {(bcmsEntryOf_blog(post) ? bcmsImageAsset(bcmsEntryOf_blog(post)!, "content.author.avatar", post.data.author.avatar) : post.data.author.avatar) ? (
+                      <Image {...(bcmsEntryOf_blog(post) ? bcmsImageProps(bcmsEntryOf_blog(post)!, "content.author.avatar", post.data.author.avatar, { width: 48, height: 48 }) : { src: post.data.author.avatar })} alt="" width={48} height={48} class="size-6 rounded-full object-cover" />
                     ) : (
                       <span class="flex size-6 items-center justify-center rounded-full bg-[#c8defb] text-[10px] font-medium text-ink-2" aria-hidden="true">
-                        {initials(post.data.author.name)}
+                        {initials((bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.author.name") : post.data.author.name))}
                       </span>
                     )}
-                    <span class="font-medium text-ink">{post.data.author.name}</span>
+                    <span class="font-medium text-ink">{(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.author.name") : post.data.author.name)}</span>
                     <span class="flex gap-2 whitespace-nowrap">
                       <span aria-hidden="true">·</span>
-                      <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+                      <time datetime={(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.date") : post.data.date)}>{formatDate((bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.date") : post.data.date))}</time>
                     </span>
                     <span class="flex gap-2 whitespace-nowrap">
                       <span aria-hidden="true">·</span>
-                      <span>{post.data.readingTime}</span>
+                      <span>{(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.readingTime") : post.data.readingTime)}</span>
                     </span>
                   </p>
                   <SplitText
                     as="h3"
                     mode="chars"
                     stagger={0.015}
-                    text={post.data.title}
+                    text={(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.title") : post.data.title)}
                     class="mt-4 text-[22px] leading-[1.22] font-medium tracking-[-0.015em] text-ink-2 sm:text-2xl"
                   />
-                  <p class="mt-[7px] max-w-[360px] text-base leading-[26px] text-[#4c565f]">{post.data.excerpt}</p>
-                  <a href={`/blog/${post.id}`} class="absolute inset-0 rounded-lg" aria-label={post.data.title} />
+                  <p class="mt-[7px] max-w-[360px] text-base leading-[26px] text-[#4c565f]">{(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.excerpt") : post.data.excerpt)}</p>
+                  <a href={`/blog/${post.id}`} class="absolute inset-0 rounded-lg" aria-label={(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.title") : post.data.title)} />
                 </li>
               ))}
             </ul>
@@ -143,3 +171,12 @@ const initials = (name: string) =>
     );
   });
 </script>
+<style is:global>
+/* BetterCMS: blocks hidden per device, and block variants. */
+@media (max-width: 767px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="mobile"] { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="tablet"] { display: none !important; } }
+@media (min-width: 1024px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="desktop"] { display: none !important; } }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(h1, h2, h3, p), [data-bcms-variant="variant-center"] :is(h1, h2, h3, p) { text-align: center; margin-inline: auto; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(.flex-col, .items-start), [data-bcms-variant="variant-center"] :is(.flex-col, .items-start) { align-items: center; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-compact"], [data-bcms-variant="variant-compact"] { padding-top: 40px !important; padding-bottom: 40px !important; }
+</style>

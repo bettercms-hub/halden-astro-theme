@@ -28,7 +28,7 @@ const sections = headings.filter((h) => h.depth === 2);
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="flex flex-col items-center gap-4 px-4 py-14 text-center sm:py-[90px]" style={`background: ${meshBackground}`}>
+  <div data-bcms-block="legalPage" style="display: contents"><section class="flex flex-col items-center gap-4 px-4 py-14 text-center sm:py-[90px]" style={`background: ${meshBackground}`}>
     <h1 class="text-display leading-[1.05] font-medium tracking-[-0.035em] text-ink-2" data-split="chars">{title}</h1>
     <p class="text-[15px] leading-5 font-medium text-body">
       {legalPage.updatedPrefix} <time datetime={updated}>{formatDate(updated, "long")}</time>
@@ -65,5 +65,5 @@ const sections = headings.filter((h) => h.depth === 2);
     </Container>
   </section>
   <TocSpy />
-  <TextEffects />
+  <TextEffects /></div>
 </BaseLayout>

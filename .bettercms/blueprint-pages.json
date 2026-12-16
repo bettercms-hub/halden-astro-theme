@@ -27,26 +27,47 @@
   {
     "route": "/about",
     "file": "src/pages/about.astro",
-    "pageType": null,
-    "match": null,
-    "sections": [],
-    "skip": "LATER"
+    "pageType": "about",
+    "match": "id",
+    "sections": [
+      "aboutHero",
+      "story",
+      "values",
+      "history",
+      "trustedBy",
+      "press",
+      "ctaBand"
+    ]
   },
   {
     "route": "/blog",
     "file": "src/pages/blog/index.astro",
-    "pageType": null,
-    "match": null,
-    "sections": [],
-    "skip": "LATER"
+    "pageType": "blog",
+    "match": "id",
+    "sections": [
+      "blogHero",
+      "blogPosts",
+      "ctaBand"
+    ]
   },
   {
     "route": "/blog/[slug]",
     "file": "src/pages/blog/[slug].astro",
-    "pageType": null,
-    "match": null,
-    "sections": [],
-    "skip": "LATER"
+    "pageType": "blogEntry",
+    "match": "entry",
+    "sections": [
+      "postHero",
+      "postCover",
+      "postBody",
+      "relatedPosts",
+      "ctaBand"
+    ],
+    "entry": {
+      "kind": "blog",
+      "collection": "blog",
+      "param": "slug"
+    },
+    "skip": "ENTRY_TEMPLATE_DEFERRED"
   },
   {
     "route": "/book-a-demo",
@@ -60,26 +81,42 @@
   {
     "route": "/platform",
     "file": "src/pages/platform.astro",
-    "pageType": null,
-    "match": null,
-    "sections": [],
-    "skip": "LATER"
+    "pageType": "platform",
+    "match": "id",
+    "sections": [
+      "platformHero",
+      "platformHowItWorks",
+      "features",
+      "integrations",
+      "setup",
+      "channels",
+      "testimonials",
+      "faq",
+      "ctaBand"
+    ]
   },
   {
     "route": "/pricing",
     "file": "src/pages/pricing.astro",
-    "pageType": null,
-    "match": null,
-    "sections": [],
-    "skip": "LATER"
+    "pageType": "pricing",
+    "match": "id",
+    "sections": [
+      "pageHero",
+      "plans",
+      "compare",
+      "included",
+      "faq",
+      "ctaBand"
+    ]
   },
   {
     "route": "/privacy-policy",
     "file": "src/pages/privacy-policy.astro",
-    "pageType": null,
-    "match": null,
-    "sections": [],
-    "skip": "LATER"
+    "pageType": "privacy-policy",
+    "match": "id",
+    "sections": [
+      "legalPage"
+    ]
   },
   {
     "route": "/security",
@@ -98,9 +135,10 @@
   {
     "route": "/terms-of-service",
     "file": "src/pages/terms-of-service.astro",
-    "pageType": null,
-    "match": null,
-    "sections": [],
-    "skip": "LATER"
+    "pageType": "terms-of-service",
+    "match": "id",
+    "sections": [
+      "legalPage"
+    ]
   }
 ]

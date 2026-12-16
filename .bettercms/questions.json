@@ -61,6 +61,76 @@
       "answer": "self",
       "answeredAt": "2026-12-16T18:59:21.000Z",
       "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "body-terms-of-service",
+      "question": "Which sections may be added to /terms-of-service?",
+      "recommended": "self",
+      "status": "answered",
+      "askedAt": "2026-12-16T19:56:01.000Z",
+      "answer": "self",
+      "answeredAt": "2026-12-16T19:56:01.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "body-blog",
+      "question": "Which sections may be added to /blog?",
+      "recommended": "self",
+      "status": "answered",
+      "askedAt": "2026-12-16T19:56:01.000Z",
+      "answer": "self",
+      "answeredAt": "2026-12-16T19:56:01.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "body-blog-template",
+      "question": "Which sections may be added to /blog-template?",
+      "recommended": "self",
+      "status": "answered",
+      "askedAt": "2026-12-16T19:56:01.000Z",
+      "answer": "self",
+      "answeredAt": "2026-12-16T19:56:01.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "body-pricing",
+      "question": "Which sections may be added to /pricing?",
+      "recommended": "self",
+      "status": "answered",
+      "askedAt": "2026-12-16T19:56:01.000Z",
+      "answer": "self",
+      "answeredAt": "2026-12-16T19:56:01.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "body-about",
+      "question": "Which sections may be added to /about?",
+      "recommended": "self",
+      "status": "answered",
+      "askedAt": "2026-12-16T19:56:01.000Z",
+      "answer": "self",
+      "answeredAt": "2026-12-16T19:56:01.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "body-privacy-policy",
+      "question": "Which sections may be added to /privacy-policy?",
+      "recommended": "self",
+      "status": "answered",
+      "askedAt": "2026-12-16T19:56:01.000Z",
+      "answer": "self",
+      "answeredAt": "2026-12-16T19:56:01.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "body-platform",
+      "question": "Which sections may be added to /platform?",
+      "recommended": "self",
+      "status": "answered",
+      "askedAt": "2026-12-16T19:56:01.000Z",
+      "answer": "self",
+      "answeredAt": "2026-12-16T19:56:01.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
     }
   ]
 }

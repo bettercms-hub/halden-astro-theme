@@ -21,7 +21,7 @@ import SectionIntro from "./SectionIntro.astro";
 const s = standards;
 ---
 
-<section style={bcmsRootStyle(bcms_standards, {"top":"L","bottom":"L","background":null}, {"0":0,"S":32,"M":64,"L":96,"XL":160})} data-bcms-hide={bcmsHide(bcms_standards)} data-bcms-layout={bcmsVariant(bcms_standards)} data-bcms-block="standards" id={bcmsAnchor(bcms_standards) || s.id} class="py-16 lg:py-24" aria-labelledby="standards-title">
+<section style={bcmsRootStyle(bcms_standards, {"top":"L","bottom":"L","background":null}, {"0":0,"L":96,"M":64,"S":32,"XL":160})} data-bcms-hide={bcmsHide(bcms_standards)} data-bcms-layout={bcmsVariant(bcms_standards)} data-bcms-block="standards" id={bcmsAnchor(bcms_standards) || s.id} class="py-16 lg:py-24" aria-labelledby="standards-title">
   <Container>
     <SectionIntro id="standards-title" eyebrow={s.eyebrow} title={s.title} titleMuted={s.titleMuted} gap="sm" />
     <ul class="mt-10 grid gap-4 sm:grid-cols-6 lg:mt-12 lg:grid-cols-5">

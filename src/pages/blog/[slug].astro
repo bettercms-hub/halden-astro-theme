@@ -1,4 +1,39 @@
 ---
+import { text as bcmsText, get as bcmsGet, bcmsPage as bcmsLoadPage, bcmsEntries as bcmsLoadEntries, bcmsImageProps, BODY as bcmsBODY, tocItems as bcmsTocItems } from "@bettercms-ai/astro/blueprint";
+import BcmsBody from "@bettercms-ai/astro/components/blueprint/BcmsBody.astro";
+import Heading from "../../components/mdx/Heading.astro";
+import Paragraph from "../../components/mdx/Paragraph.astro";
+import List from "../../components/mdx/List.astro";
+import ListItem from "../../components/mdx/ListItem.astro";
+import Quote from "../../components/mdx/Quote.astro";
+import Stats from "../../components/mdx/Stats.astro";
+const bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {
+  const raw = e.slug ?? e.id ?? String(e.file ?? "").replace(/\/index\.[^/.]+$/, "").replace(/^.*\//, "").replace(/\.[^/.]+$/, "");
+  const path = raw.replace(/\/index$/i, "");
+  const base = path.replace(/^.*\//, "");
+  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const undated = (s: string) => s.replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];
+};
+const bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, "blog", { limit: 500 });
+const bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));
+for (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {
+  for (const e of (await bcmsLoadEntries(Astro, "blog", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);
+}
+const bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {
+  for (const slug of bcmsSlugsOf(e)) {
+    const reader = bcmsEntries_blog.get(slug);
+    if (reader) return reader;
+  }
+  return undefined;
+};
+const bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;
+const bcmsEntryPage = await bcmsLoadPage(Astro);
+const bcmsEntryRow = bcmsEntryPage.entry;
+if (!bcmsEntryRow || bcmsEntryRow.collection !== "blog") throw new Error(`BCMS_ENTRY_NOT_FOUND: ${Astro.url.pathname} resolves to no entry of collection blog; publish the entry template page and the entry.`);
+const bcmsEntrySection = Object.entries(bcmsEntryPage.raw.sections).find(([, s]) => s.store === bcmsEntryRow.key)?.[0];
+if (bcmsEntrySection === undefined) throw new Error(`BCMS_ENTRY_SECTION_MISSING: ${Astro.url.pathname} draws entry ${bcmsEntryRow.key} and its page places no section that reads it; add an entry section to the entry template's page type.`);
+const bcmsEntryReader = bcmsEntryPage.section(bcmsEntrySection);
 import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
 const bcmsBlueprint = await bcmsLoadGlobals(Astro);
 const bcms_site = bcmsBlueprint.section("site");
@@ -20,8 +55,23 @@ import { getPosts, type Post } from "@/lib/content";
 import { absoluteUrl } from "@/lib/seo";
 
 export async function getStaticPaths() {
+  const bcmsPublished_blog = new Set<string>();
+  for (let offset = 0, total = 1; offset < total; offset += 500) {
+    const bcmsPage = await bcmsLoadEntries(null, "blog", { limit: 500, offset });
+    for (const e of bcmsPage.entries) bcmsPublished_blog.add(e.slug);
+    total = bcmsPage.total;
+  }
+  const bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {
+    const raw = e.slug ?? e.id ?? String(e.file ?? "").replace(/\/index\.[^/.]+$/, "").replace(/^.*\//, "").replace(/\.[^/.]+$/, "");
+    const path = raw.replace(/\/index$/i, "");
+    const base = path.replace(/^.*\//, "");
+    const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    const undated = (s: string) => s.replace(/^\d{4}-\d{2}-\d{2}-/, "");
+    return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];
+  };
+  const bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsSlugsOf(e).some((s) => bcmsPublished_blog.has(s));
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+  return posts.filter(bcmsHas_blog).map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
 }
 
 interface Props {
@@ -31,16 +81,17 @@ interface Props {
 
 const { post, posts } = Astro.props;
 const { data } = post;
-const { Content, headings } = await render(post);
+const { Content } = await render(post);
+const headings = bcmsTocItems(bcmsGet(bcmsEntryReader, "content.body") as Parameters<typeof bcmsTocItems>[0], { depth: 6, steps: false }).map((h) => ({ depth: h.level, slug: h.id, text: h.text }));
 const toc = headings.filter((h) => h.depth === 2);
 const url = absoluteUrl(`/blog/${post.id}`);
 
 // Related: same category first, then the newest of the rest.
-const others = posts.filter((p) => p.id !== post.id);
-const related = [...others.filter((p) => p.data.category === data.category), ...others.filter((p) => p.data.category !== data.category)];
+const others = posts.filter(bcmsHas_blog).filter((p) => p.id !== post.id);
+const related = [...others.filter((p) => (bcmsEntryOf_blog(p) ? bcmsText(bcmsEntryOf_blog(p)!, "content.category") : p.data.category) === bcmsText(bcmsEntryReader, "content.category")), ...others.filter((p) => (bcmsEntryOf_blog(p) ? bcmsText(bcmsEntryOf_blog(p)!, "content.category") : p.data.category) !== bcmsText(bcmsEntryReader, "content.category"))];
 
 // Share image: the cover cropped to 1200×630.
-const og = await optimizeImage({ src: data.image, width: 1200, height: 630, fit: "cover", format: "jpg" });
+const og = await optimizeImage({ ...bcmsImageProps(bcmsEntryReader, "content.image", data.image, { width: 1200, height: 630 }), width: 1200, height: 630, fit: "cover", format: "jpg" });
 
 const articleLd = {
   "@context": "https://schema.org",
@@ -48,34 +99,45 @@ const articleLd = {
     {
       "@type": "BlogPosting",
       "@id": `${url}#article`,
-      headline: data.title,
-      description: data.excerpt,
+      headline: bcmsText(bcmsEntryReader, "content.title"),
+      description: bcmsText(bcmsEntryReader, "content.excerpt"),
       image: absoluteUrl(og.src),
-      datePublished: data.date,
-      dateModified: data.date,
-      articleSection: data.category,
-      keywords: data.tags.join(", "),
+      datePublished: bcmsText(bcmsEntryReader, "content.date"),
+      dateModified: bcmsText(bcmsEntryReader, "content.date"),
+      articleSection: bcmsText(bcmsEntryReader, "content.category"),
+      keywords: ((bcmsGet(bcmsEntryReader, "content.tags") ?? []) as string[]).join(", "),
       mainEntityOfPage: url,
-      author: { "@type": "Person", name: data.author.name, jobTitle: data.author.role },
+      author: { "@type": "Person", name: bcmsText(bcmsEntryReader, "content.author.name"), jobTitle: bcmsText(bcmsEntryReader, "content.author.role") },
       publisher: { "@id": `${siteConfig.url}/#organization` },
     },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: postPage.breadcrumb.label, item: absoluteUrl(postPage.breadcrumb.href) },
-        { "@type": "ListItem", position: 2, name: data.title, item: url },
+        { "@type": "ListItem", position: 2, name: bcmsText(bcmsEntryReader, "content.title"), item: url },
       ],
     },
   ],
 };
 ---
 
-<BaseLayout title={data.title} description={data.excerpt} type="article" image={og.src}>
+<BaseLayout title={bcmsText(bcmsEntryReader, "content.title")} description={bcmsText(bcmsEntryReader, "content.excerpt")} type="article" image={og.src}>
   <JsonLd slot="head" data={articleLd} />
   <PostHero post={post} />
   <PostCover post={post} />
   <PostBody post={post} url={url} headings={toc}>
-    <Content components={blogMdx} />
+    <BcmsBody value={bcmsGet(bcmsEntryReader, "content.body")} as="div" style="display: contents">
+      <Heading slot="h2" id={bcmsBODY.id}>{bcmsBODY.children}</Heading>
+      <Paragraph slot="p">{bcmsBODY.children}</Paragraph>
+      <List slot="ul">{bcmsBODY.children}</List>
+      <ListItem slot="li">{bcmsBODY.children}</ListItem>
+      <template slot="component">{(block: { component?: string; values?: any }) => {
+        const { children, ...props } = block.values ?? {};
+        return block.component === "Quote" ? (children === undefined ? <Quote {...props} /> : <Quote {...props}>{children}</Quote>)
+          : block.component === "Stats" ? (children === undefined ? <Stats {...props} /> : <Stats {...props}>{children}</Stats>)
+          : null;
+      }}</template>
+    </BcmsBody>
   </PostBody>
   <RelatedPosts posts={related} />
   <CtaBand />

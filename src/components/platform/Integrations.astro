@@ -1,4 +1,11 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_integrations = bcmsBlueprint.section("integrations");
+const bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of ["top", "bottom"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== "string" || v === "" || v === "L" || v === own[side]) continue; const px = /^\d+(?:\.\d+)?px$/.test(v) ? v : typeof steps[v] === "number" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if ("background" in own && "design.theme.background" in m) { const v = bcmsGet(r, "design.theme.background"); if (typeof v === "string" && v !== "" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join("; ") : undefined; };
+const bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = ["mobile","tablet","desktop"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(" ") : undefined; };
+const bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => ("settings.advanced.anchor" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, "settings.advanced.anchor") ?? "") : "").trim().replace(/^#/, "") || own || undefined;
+const bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = "content._preview" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, "content._preview") : undefined; return typeof v === "string" && v !== "" && v !== "variant-default" ? v : undefined; };
 import SectionHeading from "@/components/ui/SectionHeading.astro";
 import { integrations } from "@/config/pages/platform";
 
@@ -10,9 +17,9 @@ import { integrations } from "@/config/pages/platform";
 const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
 ---
 
-<section id={integrations.id} class="scroll-mt-24 bg-canvas py-20 lg:py-[120px]">
+<section style={bcmsRootStyle(bcms_integrations, {"top":"L","bottom":"L","background":"#fcfbf8"}, {"0":0,"L":96,"M":64,"S":32,"XL":160})} data-bcms-hide={bcmsHide(bcms_integrations)} data-bcms-layout={bcmsVariant(bcms_integrations)} data-bcms-block="integrations" id={bcmsAnchor(bcms_integrations) || integrations.id} class="scroll-mt-24 bg-canvas py-20 lg:py-[120px]">
   <div class="px-4 sm:px-6" data-fx-auto>
-    <SectionHeading {...integrations.heading} align="center" class="[&>p:first-child]:!mb-4" descriptionClass="!mt-4 max-w-[546px] !text-muted" />
+    <SectionHeading {...{ ...integrations.heading, eyebrow: { ...integrations.heading.eyebrow, label: bcmsText(bcms_integrations, "content.integrations.heading.eyebrow.label") }, title: bcmsText(bcms_integrations, "content.integrations.heading.title").replace(/([^\n])\n*$/, "$1\n"), titleMuted: bcmsText(bcms_integrations, "content.integrations.heading.titleMuted"), description: bcmsText(bcms_integrations, "content.integrations.heading.description") }} align="center" class="[&>p:first-child]:!mb-4" descriptionClass="!mt-4 max-w-[546px] !text-muted" />
   </div>
 
   <div class="relative mt-12 flex flex-col gap-4 overflow-hidden py-2 lg:mt-16" data-marquee data-speed={integrations.speed}>
@@ -20,7 +27,7 @@ const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
       integrations.rows.map((row, r) => (
         <ul
           class:list={["marquee-row flex w-max gap-4", r === 1 && "marquee-reverse"]}
-          aria-label={integrations.listLabel}
+          aria-label={bcmsText(bcms_integrations, "content.integrations.listLabel")}
         >
           {[0, 1, 2].flatMap((copy) =>
             row.map((item) => (
@@ -89,3 +96,12 @@ const darkMarks = new Set(["#2c67f6", "#0c1a2f"]);
     document.fonts?.ready.then(update);
   });
 </script>
+<style is:global>
+/* BetterCMS: blocks hidden per device, and block variants. */
+@media (max-width: 767px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="mobile"] { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="tablet"] { display: none !important; } }
+@media (min-width: 1024px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="desktop"] { display: none !important; } }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(h1, h2, h3, p), [data-bcms-variant="variant-center"] :is(h1, h2, h3, p) { text-align: center; margin-inline: auto; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(.flex-col, .items-start), [data-bcms-variant="variant-center"] :is(.flex-col, .items-start) { align-items: center; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-compact"], [data-bcms-variant="variant-compact"] { padding-top: 40px !important; padding-bottom: 40px !important; }
+</style>

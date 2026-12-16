@@ -1,12 +1,26 @@
 ---
+import { bcmsIcon as bcmsIconDraw } from "@bettercms-ai/astro/blueprint";
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_channels = bcmsBlueprint.section("channels");
+const bcmsKeepBreaks = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { const k = p[p.length - 1]!; const at = (o: any) => p.slice(0, -1).reduce((x: any, key) => x?.[key], o); const o = at(value); const end = /\n+$/.exec(String(at(source)?.[k] ?? ""))?.[0]; if (end && typeof o?.[k] === "string" && o[k] !== "") o[k] = o[k].replace(/\n*$/, end); } };
+const bcmsKeepOwn = (value: any, source: any, own: [(string | [string])[], string | (string | number)[]][]): void => { for (const [to, from] of own) { const v = typeof from === "string" ? from : from.reduce((o: any, k) => o?.[k], source); const k = to[to.length - 1] as string; const o = to.slice(0, -1).reduce((x: any, key, i) => (x == null ? x : typeof key !== "string" ? (Array.isArray(x) ? x.find((r: any) => r?.id === key[0]) : undefined) : (x[key] ??= typeof to[i + 1] === "string" ? {} : undefined)), value); if (v != null && o != null && o[k] == null) o[k] = v; } };
+const channels = bcmsData(bcms_channels, "content.channels") ?? {};
+bcmsKeepOwn(channels, bcmsSource_channels, [[["heading","eyebrow","icon"],["heading","eyebrow","icon"]],[["items",["c8defb-1163roa"],"icon"],["items",0,"icon"]],[["items",["d1c3fb-lipzou"],"icon"],["items",1,"icon"]],[["items",["c5eeec-1bn47zp"],"icon"],["items",2,"icon"]],[["items",["f3f8e0-xcygah"],"icon"],["items",3,"icon"]]]);
+bcmsKeepBreaks(channels, bcmsSource_channels, [["heading","title"]]);
+const bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of ["top", "bottom"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== "string" || v === "" || v === "L" || v === own[side]) continue; const px = /^\d+(?:\.\d+)?px$/.test(v) ? v : typeof steps[v] === "number" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if ("background" in own && "design.theme.background" in m) { const v = bcmsGet(r, "design.theme.background"); if (typeof v === "string" && v !== "" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join("; ") : undefined; };
+const bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = ["mobile","tablet","desktop"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(" ") : undefined; };
+const bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => ("settings.advanced.anchor" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, "settings.advanced.anchor") ?? "") : "").trim().replace(/^#/, "") || own || undefined;
+const bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = "content._preview" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, "content._preview") : undefined; return typeof v === "string" && v !== "" && v !== "variant-default" ? v : undefined; };
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { channelIcons, channels } from "@/config/pages/platform";
+import { channelIcons, channels as bcmsSource_channels } from "@/config/pages/platform";
 
 /** Channels: "One agent, every channel" – four coloured cards with a navy icon tile (Figma 1440×804). */
+import { data as bcmsData } from "@bettercms-ai/astro/blueprint";
 ---
 
-<section class="bg-surface py-20 lg:py-[120px]">
+<section style={bcmsRootStyle(bcms_channels, {"top":"L","bottom":"L","background":"#ffffff"}, {"0":0,"L":96,"M":64,"S":32,"XL":160})} data-bcms-hide={bcmsHide(bcms_channels)} id={bcmsAnchor(bcms_channels)} data-bcms-layout={bcmsVariant(bcms_channels)} data-bcms-block="channels" class="bg-surface py-20 lg:py-[120px]">
   <Container>
     <div data-fx-auto>
       <SectionHeading
@@ -22,7 +36,7 @@ import { channelIcons, channels } from "@/config/pages/platform";
           <li class="flex min-h-[230px] flex-col justify-between gap-14 rounded-card p-8 lg:min-h-[266px]" style={`background:${item.background}`}>
             <svg class="size-12" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <rect width="48" height="48" rx="14" fill="#071A31" />
-              <path d={channelIcons[item.icon]} stroke={item.background} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              {bcmsIconDraw(item as never, "icon", {"ink":{"kind":"expr","value":"item.background"},"form":"geometry","owned":[{"tag":"path","attrs":{"stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round"}}],"others":[{"attr":"stroke","field":"background"}],"wrapper":{"attrs":{"fill":"none","class":"size-12","aria-hidden":"true"},"viewBox":"0 0 48 48"},"strokeStyle":{"width":"1.8","linecap":"round","linejoin":"round"}}).then((bcmsIc) => bcmsIc.native ? <path d={bcmsIc.original !== undefined ? (channelIcons as Record<string, never>)[bcmsIc.original] : bcmsIc.parts[0]?.["d"] ?? (channelIcons[item.icon])} stroke={item.background} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /> : bcmsIc.markup ? <Fragment set:html={bcmsIc.markup} /> : <path d={channelIcons[item.icon]} stroke={item.background} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />)}
             </svg>
             <div class="flex flex-col gap-2">
               <h3 class="text-h3 font-medium text-ink" data-fx="chars">
@@ -38,3 +52,12 @@ import { channelIcons, channels } from "@/config/pages/platform";
     </ul>
   </Container>
 </section>
+<style is:global>
+/* BetterCMS: blocks hidden per device, and block variants. */
+@media (max-width: 767px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="mobile"] { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="tablet"] { display: none !important; } }
+@media (min-width: 1024px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="desktop"] { display: none !important; } }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(h1, h2, h3, p), [data-bcms-variant="variant-center"] :is(h1, h2, h3, p) { text-align: center; margin-inline: auto; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(.flex-col, .items-start), [data-bcms-variant="variant-center"] :is(.flex-col, .items-start) { align-items: center; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-compact"], [data-bcms-variant="variant-compact"] { padding-top: 40px !important; padding-bottom: 40px !important; }
+</style>

@@ -36,7 +36,7 @@ interface Props {
  * animates the height and keeps one item open at a time.
  */
 const { content: bcmsSource_content, openFirst: bcmsProp_openFirst = true, schema = true, id = "faq", class: className } = Astro.props;
-const bcmsOn_content = bcmsOn(bcms_faq, ["/","/security/"]);
+const bcmsOn_content = bcmsOn(bcms_faq, ["/","/platform/","/security/"]);
 const bcmsWrap_content = bcmsData(bcms_faq, "content.content") ?? (Astro.props.content && {});
 if (bcmsOn_content) { bcmsKeepOwn(bcmsWrap_content, bcmsSource_content, [[["heading","eyebrow","icon"],["heading","eyebrow","icon"]]]); bcmsKeepBreaks(bcmsWrap_content, bcmsSource_content, [["heading","title"]]); }
 const content = bcmsOn_content ? bcmsWrap_content : bcmsSource_content;
@@ -52,7 +52,7 @@ const faqLd = {
 };
 ---
 
-<section style={bcmsRootStyle(bcms_faq, {"top":null,"bottom":null,"background":null}, {"0":0,"S":32,"M":64,"L":96,"XL":160})} data-bcms-hide={bcmsHide(bcms_faq)} data-bcms-layout={bcmsVariant(bcms_faq)} data-bcms-block="faq" id={bcmsAnchor(bcms_faq) || id} class={cn(!className?.includes("bg-") && "bg-canvas-2", "py-20 lg:py-[120px]", className)}>
+<section style={bcmsRootStyle(bcms_faq, {"top":null,"bottom":null,"background":null}, {"0":0,"L":96,"M":64,"S":32,"XL":160})} data-bcms-hide={bcmsHide(bcms_faq)} data-bcms-layout={bcmsVariant(bcms_faq)} data-bcms-block="faq" id={bcmsAnchor(bcms_faq) || id} class={cn(!className?.includes("bg-") && "bg-canvas-2", "py-20 lg:py-[120px]", className)}>
   {schema && <JsonLd data={faqLd} />}
   <Container class="grid gap-10 lg:grid-cols-[minmax(0,474fr)_minmax(0,710fr)] lg:gap-16">
     <div data-reveal><SectionHeading {...content.heading} descriptionClass="max-w-[429px]" /></div>

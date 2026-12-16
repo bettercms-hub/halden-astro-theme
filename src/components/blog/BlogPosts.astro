@@ -1,7 +1,35 @@
 ---
+import { text as bcmsText, bcmsEntries as bcmsLoadEntries } from "@bettercms-ai/astro/blueprint";
+const bcmsSlugsOf = (e: { id?: string; slug?: string; file?: string }): string[] => {
+  const raw = e.slug ?? e.id ?? String(e.file ?? "").replace(/\/index\.[^/.]+$/, "").replace(/^.*\//, "").replace(/\.[^/.]+$/, "");
+  const path = raw.replace(/\/index$/i, "");
+  const base = path.replace(/^.*\//, "");
+  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const undated = (s: string) => s.replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  return [slug(undated(base)), slug(base), slug(undated(path)), slug(path)];
+};
+const bcmsEntriesFirst_blog = await bcmsLoadEntries(Astro, "blog", { limit: 500 });
+const bcmsEntries_blog = new Map(bcmsEntriesFirst_blog.entries.map((e) => [e.slug, e.reader] as const));
+for (let offset = 500; offset < bcmsEntriesFirst_blog.total; offset += 500) {
+  for (const e of (await bcmsLoadEntries(Astro, "blog", { limit: 500, offset })).entries) bcmsEntries_blog.set(e.slug, e.reader);
+}
+const bcmsEntryOf_blog = (e: { id?: string; slug?: string; file?: string }) => {
+  for (const slug of bcmsSlugsOf(e)) {
+    const reader = bcmsEntries_blog.get(slug);
+    if (reader) return reader;
+  }
+  return undefined;
+};
+const bcmsHas_blog = (e: { id?: string; slug?: string; file?: string }) => bcmsEntryOf_blog(e) !== undefined;
 import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
 const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+import { get as bcmsGet, formRef as bcmsFormRef } from "@bettercms-ai/astro/blueprint";
+const bcms_blogPosts = bcmsBlueprint.section("blogPosts");
 const bcms_site = bcmsBlueprint.section("site");
+const bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of ["top", "bottom"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== "string" || v === "" || v === "L" || v === own[side]) continue; const px = /^\d+(?:\.\d+)?px$/.test(v) ? v : typeof steps[v] === "number" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if ("background" in own && "design.theme.background" in m) { const v = bcmsGet(r, "design.theme.background"); if (typeof v === "string" && v !== "" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join("; ") : undefined; };
+const bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = ["mobile","tablet","desktop"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(" ") : undefined; };
+const bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => ("settings.advanced.anchor" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, "settings.advanced.anchor") ?? "") : "").trim().replace(/^#/, "") || own || undefined;
+const bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = "content._preview" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, "content._preview") : undefined; return typeof v === "string" && v !== "" && v !== "variant-default" ? v : undefined; };
 const blogPage = bcmsData(bcms_site, "content.blogPage", bcmsSource_blogPage);
 import Container from "@/components/ui/Container.astro";
 import { blogPage as bcmsSource_blogPage } from "@/config/pages/blog";
@@ -19,7 +47,7 @@ const b = blogPage;
 const [all, ...categories] = b.categories;
 ---
 
-<section class="bg-canvas pt-12 pb-20 lg:pt-16 lg:pb-[120px]" data-blog-posts data-page-size={b.pageSize}>
+<section style={bcmsRootStyle(bcms_blogPosts, {"top":"L","bottom":"L","background":"#fcfbf8"}, {"0":0,"L":96,"M":64,"S":32,"XL":160})} data-bcms-hide={bcmsHide(bcms_blogPosts)} id={bcmsAnchor(bcms_blogPosts)} data-bcms-layout={bcmsVariant(bcms_blogPosts)} data-bcms-block="blogPosts" data-bcms-form-ref={bcmsFormRef(bcms_blogPosts, "content.form")} class="bg-canvas pt-12 pb-20 lg:pt-16 lg:pb-[120px]" data-blog-posts data-page-size={b.pageSize}>
   <Container class="flex flex-col gap-12">
     <div class="flex flex-col gap-8">
       <div class="flex flex-wrap gap-2" role="group" aria-label={b.filterLabel}>
@@ -41,8 +69,8 @@ const [all, ...categories] = b.categories;
 
     <ul class="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-14" data-posts-grid>
       {
-        posts.map((post) => (
-          <li data-category={post.data.category} data-featured={post.data.featured ? "" : undefined} hidden={post.data.featured}>
+        posts.filter(bcmsHas_blog).map((post) => (
+          <li data-category={(bcmsEntryOf_blog(post) ? bcmsText(bcmsEntryOf_blog(post)!, "content.category") : post.data.category)} data-featured={(bcmsEntryOf_blog(post) ? (bcmsGet(bcmsEntryOf_blog(post)!, "content.featured") as boolean) : post.data.featured) ? "" : undefined} hidden={(bcmsEntryOf_blog(post) ? (bcmsGet(bcmsEntryOf_blog(post)!, "content.featured") as boolean) : post.data.featured)}>
             <PostCard post={post} splitTitle />
           </li>
         ))
@@ -112,3 +140,12 @@ const [all, ...categories] = b.categories;
     render(Number.POSITIVE_INFINITY);
   });
 </script>
+<style is:global>
+/* BetterCMS: blocks hidden per device, and block variants. */
+@media (max-width: 767px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="mobile"] { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="tablet"] { display: none !important; } }
+@media (min-width: 1024px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="desktop"] { display: none !important; } }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(h1, h2, h3, p), [data-bcms-variant="variant-center"] :is(h1, h2, h3, p) { text-align: center; margin-inline: auto; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(.flex-col, .items-start), [data-bcms-variant="variant-center"] :is(.flex-col, .items-start) { align-items: center; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-compact"], [data-bcms-variant="variant-compact"] { padding-top: 40px !important; padding-bottom: 40px !important; }
+</style>

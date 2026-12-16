@@ -101,7 +101,7 @@ import { bcmsInline } from "@bettercms-ai/astro/inline";
       if (next === open) return;
       open = next;
       toggle!.setAttribute("aria-expanded", String(open));
-      toggle!.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle!.setAttribute("aria-label", open ? bcmsInline("header", "content.mobileMenu.scriptText3", "Close menu") : bcmsInline("header", "content.mobileMenu.scriptText2", "Open menu"));
       if (open) {
         const header = toggle!.closest("header");
         if (header) panel!.style.top = `${Math.round(header.getBoundingClientRect().bottom)}px`;
