@@ -1,7 +1,19 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, text as bcmsText, items as bcmsItems, get as bcmsGet, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_header = bcmsBlueprint.section("header");
+const bcmsKeepSource = (value: any, source: any, paths: string[][], unset = false): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { s = s?.[k]; if (o && o[k] == null && s != null) o[k] = {}; o = o?.[k]; } const k = p[p.length - 1]!; if (o != null && s != null && (!unset || o[k] === undefined)) o[k] = s[k]; } };
+const bcmsHideStyles = (value: any, paths: string[][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (o && typeof o === "object" && k in o) Object.defineProperty(o, k, { value: o[k], enumerable: false }); } };
+const siteConfig = bcmsData(bcms_header, "content.siteConfig") ?? {};
+bcmsHideStyles(siteConfig, [["cta","style"]]);
+bcmsKeepSource(siteConfig, bcmsSource_siteConfig, [["legalName"],["url"],["title"],["description"],["email"],["locale"],["footer"],["socials"]]);
+const bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of ["top", "bottom"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== "string" || v === "" || v === "L" || v === own[side]) continue; const px = /^\d+(?:\.\d+)?px$/.test(v) ? v : typeof steps[v] === "number" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if ("background" in own && "design.theme.background" in m) { const v = bcmsGet(r, "design.theme.background"); if (typeof v === "string" && v !== "" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join("; ") : undefined; };
+const bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = ["mobile","tablet","desktop"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(" ") : undefined; };
+const bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => ("settings.advanced.anchor" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, "settings.advanced.anchor") ?? "") : "").trim().replace(/^#/, "") || own || undefined;
+const bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = "content._preview" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, "content._preview") : undefined; return typeof v === "string" && v !== "" && v !== "variant-default" ? v : undefined; };
 import Button from "@/components/ui/Button.astro";
 import Logo from "@/components/ui/Logo.astro";
-import { siteConfig } from "@/config/site";
+import { siteConfig as bcmsSource_siteConfig } from "@/config/site";
 import { cn, isActivePath } from "@/lib/utils";
 import MobileMenu from "./MobileMenu.astro";
 
@@ -11,12 +23,12 @@ const link =
   "flex min-h-11 items-center rounded-xl px-3 text-nav text-ink transition-colors hover:bg-ink/5 aria-[current=page]:text-brand";
 ---
 
-<header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/80">
+<header style={bcmsRootStyle(bcms_header, {"top":"0","bottom":"0","background":null}, {"0":0,"S":32,"M":64,"L":96,"XL":160})} data-bcms-hide={bcmsHide(bcms_header)} id={bcmsAnchor(bcms_header)} data-bcms-layout={bcmsVariant(bcms_header)} data-bcms-block="header" class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/80">
   <div class="relative mx-auto flex h-16 max-w-[90rem] items-center justify-between px-4 sm:px-6 lg:h-[84px] lg:px-8">
     <Logo />
 
     <!-- Desktop navigation (1024px and up), centred like the Figma frame -->
-    <nav aria-label="Main" class="absolute left-1/2 hidden -translate-x-1/2 lg:block">
+    <nav aria-label={bcmsText(bcms_header, "content.label")} class="absolute left-1/2 hidden -translate-x-1/2 lg:block">
       <ul class="flex items-center gap-1">
         <li class="relative" data-dropdown>
           <button
@@ -67,7 +79,7 @@ const link =
     </nav>
 
     <div class="flex items-center gap-2">
-      <Button href={siteConfig.cta.href} variant="dark" class="hidden sm:inline-flex">{siteConfig.cta.label}</Button>
+      <Button href={siteConfig.cta.href} variant={siteConfig.cta.style || "dark"} class="hidden sm:inline-flex">{siteConfig.cta.label}</Button>
       <MobileMenu />
     </div>
   </div>
@@ -98,3 +110,12 @@ const link =
     });
   }
 </script>
+<style is:global>
+/* BetterCMS: blocks hidden per device, and block variants. */
+@media (max-width: 767px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="mobile"] { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="tablet"] { display: none !important; } }
+@media (min-width: 1024px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="desktop"] { display: none !important; } }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(h1, h2, h3, p), [data-bcms-variant="variant-center"] :is(h1, h2, h3, p) { text-align: center; margin-inline: auto; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(.flex-col, .items-start), [data-bcms-variant="variant-center"] :is(.flex-col, .items-start) { align-items: center; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-compact"], [data-bcms-variant="variant-compact"] { padding-top: 40px !important; padding-bottom: 40px !important; }
+</style>

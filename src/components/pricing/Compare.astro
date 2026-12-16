@@ -1,7 +1,11 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const compare = bcmsData(bcms_site, "content.compare", bcmsSource_compare);
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
-import { compare } from "@/config/pages/pricing";
+import { compare as bcmsSource_compare } from "@/config/pages/pricing";
 import { cn } from "@/lib/utils";
 
 /**

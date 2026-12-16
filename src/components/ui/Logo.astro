@@ -1,5 +1,14 @@
 ---
-import { siteConfig } from "@/config/site";
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_header = bcmsBlueprint.section("header");
+import { shown as bcmsShown } from "@bettercms-ai/astro/blueprint";
+const bcmsKeepSource = (value: any, source: any, paths: string[][], unset = false): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { s = s?.[k]; if (o && o[k] == null && s != null) o[k] = {}; o = o?.[k]; } const k = p[p.length - 1]!; if (o != null && s != null && (!unset || o[k] === undefined)) o[k] = s[k]; } };
+const bcmsHideStyles = (value: any, paths: string[][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (o && typeof o === "object" && k in o) Object.defineProperty(o, k, { value: o[k], enumerable: false }); } };
+const siteConfig = bcmsData(bcms_header, "content.siteConfig") ?? {};
+bcmsHideStyles(siteConfig, [["cta","style"]]);
+bcmsKeepSource(siteConfig, bcmsSource_siteConfig, [["legalName"],["url"],["title"],["description"],["email"],["locale"],["footer"],["socials"]]);
+import { siteConfig as bcmsSource_siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import LogoMark from "./LogoMark.astro";
 
@@ -10,7 +19,7 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<a href="/" class={cn("inline-flex min-h-11 items-center gap-[11px] rounded-lg", className)} aria-label={`${siteConfig.name} – home`}>
+<a href="/" class={cn("inline-flex min-h-11 items-center gap-[11px] rounded-lg", className)} aria-label={bcmsShown(bcms_header, "content.logo.label", `${siteConfig.name} – home`)}>
   <LogoMark class="size-6 text-brand-bright" />
   <span class="text-[21px] leading-[27px] font-semibold tracking-[-0.02em] text-ink">{siteConfig.name}</span>
 </a>

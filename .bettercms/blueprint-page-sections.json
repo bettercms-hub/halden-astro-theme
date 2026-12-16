@@ -1,0 +1,42 @@
+[
+  {
+    "route": "/",
+    "file": "src/pages/index.astro",
+    "sections": [
+      "hero",
+      "resolved",
+      "results",
+      "howItWorks",
+      "platform",
+      "security",
+      "faq",
+      "ctaBand"
+    ]
+  },
+  {
+    "route": "/404",
+    "file": "src/pages/404.astro",
+    "sections": [
+      "page404"
+    ]
+  },
+  {
+    "route": "/book-a-demo",
+    "file": "src/pages/book-a-demo.astro",
+    "sections": [
+      "bookADemo"
+    ]
+  },
+  {
+    "route": "/security",
+    "file": "src/pages/security.astro",
+    "sections": [
+      "pageHero",
+      "standards",
+      "privacy",
+      "compliance",
+      "faq",
+      "ctaBand"
+    ]
+  }
+]

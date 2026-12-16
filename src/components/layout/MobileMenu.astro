@@ -1,6 +1,15 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData, text as bcmsText } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_header = bcmsBlueprint.section("header");
+import { get as bcmsGet } from "@bettercms-ai/astro/blueprint";
+const bcmsKeepSource = (value: any, source: any, paths: string[][], unset = false): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { s = s?.[k]; if (o && o[k] == null && s != null) o[k] = {}; o = o?.[k]; } const k = p[p.length - 1]!; if (o != null && s != null && (!unset || o[k] === undefined)) o[k] = s[k]; } };
+const bcmsHideStyles = (value: any, paths: string[][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (o && typeof o === "object" && k in o) Object.defineProperty(o, k, { value: o[k], enumerable: false }); } };
+const siteConfig = bcmsData(bcms_header, "content.siteConfig") ?? {};
+bcmsHideStyles(siteConfig, [["cta","style"]]);
+bcmsKeepSource(siteConfig, bcmsSource_siteConfig, [["legalName"],["url"],["title"],["description"],["email"],["locale"],["footer"],["socials"]]);
 import Button from "@/components/ui/Button.astro";
-import { siteConfig } from "@/config/site";
+import { siteConfig as bcmsSource_siteConfig } from "@/config/site";
 import { cn, isActivePath } from "@/lib/utils";
 
 /**
@@ -9,7 +18,7 @@ import { cn, isActivePath } from "@/lib/utils";
  * Closes with Escape, the button or a link click. Focus stays inside while open; the page does not scroll.
  */
 const pathname = Astro.url.pathname;
-const links = [{ label: "Home", href: "/" }, ...siteConfig.nav.main];
+const links = [{ label: bcmsText(bcms_header, "content.links.label"), href: bcmsText(bcms_header, "content.links.href") }, ...siteConfig.nav.main];
 const extra = siteConfig.nav.pages.filter((p) => !links.some((l) => l.href === p.href));
 const bar = "absolute left-1/2 h-[1.5px] w-5 -translate-x-1/2 rounded-full bg-current transition-transform duration-300";
 ---
@@ -19,7 +28,7 @@ const bar = "absolute left-1/2 h-[1.5px] w-5 -translate-x-1/2 rounded-full bg-cu
   data-menu-toggle
   aria-expanded="false"
   aria-controls="mobile-menu"
-  aria-label="Open menu"
+  aria-label={bcmsGet(bcms_header, "content.mobileMenu.label2", "Open menu")}
   class="group relative -mr-2 flex size-11 items-center justify-center rounded-xl text-ink hover:bg-ink/5 lg:hidden"
 >
   <span class={cn(bar, "top-[17px] group-aria-expanded:top-[21px] group-aria-expanded:rotate-45")}></span>
@@ -27,7 +36,7 @@ const bar = "absolute left-1/2 h-[1.5px] w-5 -translate-x-1/2 rounded-full bg-cu
 </button>
 
 <div id="mobile-menu" data-menu-panel hidden class="fixed inset-x-0 bottom-0 z-50 overflow-y-auto bg-canvas lg:hidden" style="top: 64px">
-  <nav aria-label="Mobile" class="flex min-h-full flex-col px-4 pt-2 pb-8 sm:px-6">
+  <nav aria-label={bcmsGet(bcms_header, "content.mobileMenu.label", "Mobile")} class="flex min-h-full flex-col px-4 pt-2 pb-8 sm:px-6">
     <ul class="flex flex-col">
       {
         links.map((link) => (
@@ -60,6 +69,7 @@ const bar = "absolute left-1/2 h-[1.5px] w-5 -translate-x-1/2 rounded-full bg-cu
 </div>
 
 <script>
+import { bcmsInline } from "@bettercms-ai/astro/inline";
   const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
   const panel = document.querySelector<HTMLElement>("[data-menu-panel]");
 
@@ -91,7 +101,7 @@ const bar = "absolute left-1/2 h-[1.5px] w-5 -translate-x-1/2 rounded-full bg-cu
       if (next === open) return;
       open = next;
       toggle!.setAttribute("aria-expanded", String(open));
-      toggle!.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle!.setAttribute("aria-label", open ? bcmsInline("header", "content.mobileMenu.scriptText", "Close menu") : bcmsInline("header", "content.scriptText", "Open menu"));
       if (open) {
         const header = toggle!.closest("header");
         if (header) panel!.style.top = `${Math.round(header.getBoundingClientRect().bottom)}px`;

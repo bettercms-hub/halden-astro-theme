@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "waiting": false,
+  "questions": [
+    {
+      "id": "forms-email",
+      "question": "Where should the site's form submissions go: an email address, or keep the site's own handling?",
+      "recommended": "keep",
+      "status": "answered",
+      "askedAt": "2026-12-16T18:58:47.000Z",
+      "answer": "keep",
+      "answeredAt": "2026-12-16T18:58:47.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "brand-kit",
+      "question": "Use the site's own brand colours and fonts (#2C67F6, Geist Variable and the rest)?",
+      "recommended": "accept",
+      "status": "answered",
+      "askedAt": "2026-12-16T18:58:47.000Z",
+      "answer": "accept",
+      "answeredAt": "2026-12-16T18:58:47.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "body-404",
+      "question": "Which sections may be added to /404?",
+      "recommended": "self",
+      "status": "answered",
+      "askedAt": "2026-12-16T18:58:47.000Z",
+      "answer": "self",
+      "answeredAt": "2026-12-16T18:58:47.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "body-security",
+      "question": "Which sections may be added to /security?",
+      "recommended": "self",
+      "status": "answered",
+      "askedAt": "2026-12-16T18:58:47.000Z",
+      "answer": "self",
+      "answeredAt": "2026-12-16T18:58:47.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "body-book-a-demo",
+      "question": "Which sections may be added to /book-a-demo?",
+      "recommended": "self",
+      "status": "answered",
+      "askedAt": "2026-12-16T18:58:47.000Z",
+      "answer": "self",
+      "answeredAt": "2026-12-16T18:58:47.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    },
+    {
+      "id": "body-home",
+      "question": "Which sections may be added to /?",
+      "recommended": "self",
+      "status": "answered",
+      "askedAt": "2026-12-16T18:59:21.000Z",
+      "answer": "self",
+      "answeredAt": "2026-12-16T18:59:21.000Z",
+      "reason": "The user's standing instruction in this run: take the recommended option, do not ask again"
+    }
+  ]
+}

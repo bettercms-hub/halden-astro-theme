@@ -1,7 +1,11 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const history = bcmsData(bcms_site, "content.history", bcmsSource_history);
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { history } from "@/config/pages/about";
+import { history as bcmsSource_history } from "@/config/pages/about";
 
 /**
  * "Company History" (Figma "History", 1440×976): a dial of ticks above a horizontal

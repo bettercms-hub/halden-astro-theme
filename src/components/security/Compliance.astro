@@ -1,13 +1,27 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_compliance = bcmsBlueprint.section("compliance");
+const bcmsKeepBreaks = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { const k = p[p.length - 1]!; const at = (o: any) => p.slice(0, -1).reduce((x: any, key) => x?.[key], o); const o = at(value); const end = /\n+$/.exec(String(at(source)?.[k] ?? ""))?.[0]; if (end && typeof o?.[k] === "string" && o[k] !== "") o[k] = o[k].replace(/\n*$/, end); } };
+const bcmsKeepOwn = (value: any, source: any, own: [(string | [string])[], string | (string | number)[]][]): void => { for (const [to, from] of own) { const v = typeof from === "string" ? from : from.reduce((o: any, k) => o?.[k], source); const k = to[to.length - 1] as string; const o = to.slice(0, -1).reduce((x: any, key, i) => (x == null ? x : typeof key !== "string" ? (Array.isArray(x) ? x.find((r: any) => r?.id === key[0]) : undefined) : (x[key] ??= typeof to[i + 1] === "string" ? {} : undefined)), value); if (v != null && o != null && o[k] == null) o[k] = v; } };
+const bcmsKeepSource = (value: any, source: any, paths: string[][], unset = false): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { s = s?.[k]; if (o && o[k] == null && s != null) o[k] = {}; o = o?.[k]; } const k = p[p.length - 1]!; if (o != null && s != null && (!unset || o[k] === undefined)) o[k] = s[k]; } };
+const compliance = bcmsData(bcms_compliance, "content.compliance") ?? {};
+bcmsKeepSource(compliance, bcmsSource_compliance, [["id"]]);
+bcmsKeepOwn(compliance, bcmsSource_compliance, [[["eyebrow","icon"],["eyebrow","icon"]]]);
+bcmsKeepBreaks(compliance, bcmsSource_compliance, [["title"]]);
+const bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of ["top", "bottom"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== "string" || v === "" || v === "L" || v === own[side]) continue; const px = /^\d+(?:\.\d+)?px$/.test(v) ? v : typeof steps[v] === "number" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if ("background" in own && "design.theme.background" in m) { const v = bcmsGet(r, "design.theme.background"); if (typeof v === "string" && v !== "" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join("; ") : undefined; };
+const bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = ["mobile","tablet","desktop"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(" ") : undefined; };
+const bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => ("settings.advanced.anchor" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, "settings.advanced.anchor") ?? "") : "").trim().replace(/^#/, "") || own || undefined;
+const bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = "content._preview" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, "content._preview") : undefined; return typeof v === "string" && v !== "" && v !== "variant-default" ? v : undefined; };
 import Container from "@/components/ui/Container.astro";
-import { compliance } from "@/config/pages/security";
+import { compliance as bcmsSource_compliance } from "@/config/pages/security";
 import SectionIntro from "./SectionIntro.astro";
 
 /** Figma "Compliance" (1440×1006): heading + six numbered control cards. */
 const c = compliance;
 ---
 
-<section id={c.id} class="py-20 lg:py-[120px]" aria-labelledby="compliance-title">
+<section style={bcmsRootStyle(bcms_compliance, {"top":"L","bottom":"L","background":null}, {"0":0,"S":32,"M":64,"L":96,"XL":160})} data-bcms-hide={bcmsHide(bcms_compliance)} data-bcms-layout={bcmsVariant(bcms_compliance)} data-bcms-block="compliance" id={bcmsAnchor(bcms_compliance) || c.id} class="py-20 lg:py-[120px]" aria-labelledby="compliance-title">
   <Container>
     <SectionIntro id="compliance-title" eyebrow={c.eyebrow} title={c.title} titleMuted={c.titleMuted} description={c.description} />
     <ol class="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">
@@ -27,3 +41,12 @@ const c = compliance;
     </ol>
   </Container>
 </section>
+<style is:global>
+/* BetterCMS: blocks hidden per device, and block variants. */
+@media (max-width: 767px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="mobile"] { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="tablet"] { display: none !important; } }
+@media (min-width: 1024px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="desktop"] { display: none !important; } }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(h1, h2, h3, p), [data-bcms-variant="variant-center"] :is(h1, h2, h3, p) { text-align: center; margin-inline: auto; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(.flex-col, .items-start), [data-bcms-variant="variant-center"] :is(.flex-col, .items-start) { align-items: center; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-compact"], [data-bcms-variant="variant-compact"] { padding-top: 40px !important; padding-bottom: 40px !important; }
+</style>

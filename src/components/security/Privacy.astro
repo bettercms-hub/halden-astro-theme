@@ -1,6 +1,18 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_privacy = bcmsBlueprint.section("privacy");
+const bcmsKeepOwn = (value: any, source: any, own: [(string | [string])[], string | (string | number)[]][]): void => { for (const [to, from] of own) { const v = typeof from === "string" ? from : from.reduce((o: any, k) => o?.[k], source); const k = to[to.length - 1] as string; const o = to.slice(0, -1).reduce((x: any, key, i) => (x == null ? x : typeof key !== "string" ? (Array.isArray(x) ? x.find((r: any) => r?.id === key[0]) : undefined) : (x[key] ??= typeof to[i + 1] === "string" ? {} : undefined)), value); if (v != null && o != null && o[k] == null) o[k] = v; } };
+const bcmsHideStyles = (value: any, paths: string[][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (o && typeof o === "object" && k in o) Object.defineProperty(o, k, { value: o[k], enumerable: false }); } };
+const privacy = bcmsData(bcms_privacy, "content.privacy") ?? {};
+bcmsHideStyles(privacy, [["cta","style"]]);
+bcmsKeepOwn(privacy, bcmsSource_privacy, [[["eyebrow","icon"],["eyebrow","icon"]]]);
+const bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of ["top", "bottom"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== "string" || v === "" || v === "L" || v === own[side]) continue; const px = /^\d+(?:\.\d+)?px$/.test(v) ? v : typeof steps[v] === "number" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if ("background" in own && "design.theme.background" in m) { const v = bcmsGet(r, "design.theme.background"); if (typeof v === "string" && v !== "" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join("; ") : undefined; };
+const bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = ["mobile","tablet","desktop"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(" ") : undefined; };
+const bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => ("settings.advanced.anchor" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, "settings.advanced.anchor") ?? "") : "").trim().replace(/^#/, "") || own || undefined;
+const bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = "content._preview" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, "content._preview") : undefined; return typeof v === "string" && v !== "" && v !== "variant-default" ? v : undefined; };
 import { buttonClasses } from "@/lib/button";
-import { privacy, type StatusTone } from "@/config/pages/security";
+import { privacy as bcmsSource_privacy, type StatusTone } from "@/config/pages/security";
 import SectionIntro from "./SectionIntro.astro";
 
 /**
@@ -13,10 +25,11 @@ const p = privacy;
 const blades = Array.from({ length: 15 }, (_, i) => -84 + i * 12);
 const statusColor: Record<StatusTone, string> = { ink: "text-ink-2", blue: "text-brand-text", red: "text-[#b03f44]" };
 const lines = (text: string) => text.split("\n");
+function bcmsKeepClass(style: unknown, own: string, cls: string, paint: string[]): string { return !style || style === own ? cls : cls.replace(/(\s*)(\S+)/g, (all, _space, token) => (paint.includes(token) ? "" : all)); }
 ---
 
-<section class="privacy relative overflow-hidden rounded-[24px] lg:rounded-[32px]" aria-labelledby="privacy-title" data-privacy>
-  <div class="mx-auto max-w-[1200px] px-4 pt-16 pb-16 sm:px-6 lg:px-10 lg:pt-[120px] lg:pb-[112px]">
+<section style={bcmsRootStyle(bcms_privacy, {"background":null}, {})} data-bcms-hide={bcmsHide(bcms_privacy)} id={bcmsAnchor(bcms_privacy)} data-bcms-layout={bcmsVariant(bcms_privacy)} data-bcms-block="privacy" class="privacy relative overflow-hidden rounded-[24px] lg:rounded-[32px]" aria-labelledby="privacy-title" data-privacy>
+  <div style={bcmsRootStyle(bcms_privacy, {"top":"L","bottom":"L"}, {"0":0,"S":32,"M":64,"L":96,"XL":160})} data-bcms-spacing class="mx-auto max-w-[1200px] px-4 pt-16 pb-16 sm:px-6 lg:px-10 lg:pt-[120px] lg:pb-[112px]">
     <div class="border-l border-canvas/24">
       <SectionIntro
         id="privacy-title"
@@ -63,7 +76,7 @@ const lines = (text: string) => text.split("\n");
                     <h3 class="text-h3 font-medium text-canvas">{lines(step.title).map((line, j) => (j ? [" ", <br />, line] : line))}</h3>
                     <p class="max-w-[321px] text-base leading-[26px] text-canvas">{step.text}</p>
                   </div>
-                  <a href={p.cta.href} class={buttonClasses({ variant: "light", className: "bg-canvas focus-visible:outline-canvas" })}>
+                  <a href={p.cta.href} class={buttonClasses({ variant: p.cta.style || "light", className: bcmsKeepClass(p.cta.style, "light", "bg-canvas focus-visible:outline-canvas", ["bg-canvas"]) })}>
                     {p.cta.label}
                   </a>
                 </div>
@@ -245,3 +258,12 @@ const lines = (text: string) => text.split("\n");
     });
   });
 </script>
+<style is:global>
+/* BetterCMS: blocks hidden per device, and block variants. */
+@media (max-width: 767px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="mobile"] { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="tablet"] { display: none !important; } }
+@media (min-width: 1024px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="desktop"] { display: none !important; } }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(h1, h2, h3, p), [data-bcms-variant="variant-center"] :is(h1, h2, h3, p) { text-align: center; margin-inline: auto; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(.flex-col, .items-start), [data-bcms-variant="variant-center"] :is(.flex-col, .items-start) { align-items: center; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-compact"], [data-bcms-variant="variant-compact"] { padding-top: 40px !important; padding-bottom: 40px !important; }
+</style>

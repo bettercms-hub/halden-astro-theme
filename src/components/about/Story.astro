@@ -1,9 +1,13 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const story = bcmsData(bcms_site, "content.story", bcmsSource_story);
 import { Image } from "astro:assets";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { story } from "@/config/pages/about";
+import { story as bcmsSource_story } from "@/config/pages/about";
 import { getImage } from "@/lib/images";
 
 /** "Our story" (Figma "Story", 1440×996): eyebrow left, three paragraphs right, two photos below. */

@@ -1,7 +1,11 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const plans = bcmsData(bcms_site, "content.plans", bcmsSource_plans);
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
-import { plans } from "@/config/pages/pricing";
+import { plans as bcmsSource_plans } from "@/config/pages/pricing";
 import { cn } from "@/lib/utils";
 
 /** Figma "Plans" (1440×1140): heading + three plan cards (the featured one is dark). Prices count up in view. */

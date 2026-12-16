@@ -1,4 +1,8 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const postPage = bcmsData(bcms_site, "content.postPage", bcmsSource_postPage);
 import { getImage as optimizeImage } from "astro:assets";
 import { render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -10,7 +14,7 @@ import RelatedPosts from "@/components/blog/RelatedPosts.astro";
 import CtaBand from "@/components/sections/CtaBand.astro";
 import TextEffects from "@/components/ui/TextEffects.astro";
 import { blogMdx } from "@/components/mdx";
-import { postPage } from "@/config/pages/blog";
+import { postPage as bcmsSource_postPage } from "@/config/pages/blog";
 import { siteConfig } from "@/config/site";
 import { getPosts, type Post } from "@/lib/content";
 import { absoluteUrl } from "@/lib/seo";

@@ -1,8 +1,12 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const hero = bcmsData(bcms_site, "content.hero", bcmsSource_hero);
 import Button from "@/components/ui/Button.astro";
 import PlayIcon from "@/components/ui/PlayIcon.astro";
 import SplitText from "./SplitText.astro";
-import { hero } from "@/config/pages/about";
+import { hero as bcmsSource_hero } from "@/config/pages/about";
 
 /**
  * About hero (Figma "Hero / Content", 1440×700): centred two-tone heading on a soft

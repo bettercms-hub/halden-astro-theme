@@ -1,5 +1,9 @@
 ---
-import { postPage } from "@/config/pages/blog";
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const postPage = bcmsData(bcms_site, "content.postPage", bcmsSource_postPage);
+import { postPage as bcmsSource_postPage } from "@/config/pages/blog";
 import type { Post } from "@/lib/content";
 import AuthorAvatar from "./AuthorAvatar.astro";
 

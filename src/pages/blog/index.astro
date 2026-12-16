@@ -1,10 +1,14 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const blogPage = bcmsData(bcms_site, "content.blogPage", bcmsSource_blogPage);
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import BlogHero from "@/components/blog/BlogHero.astro";
 import BlogPosts from "@/components/blog/BlogPosts.astro";
 import CtaBand from "@/components/sections/CtaBand.astro";
 import TextEffects from "@/components/ui/TextEffects.astro";
-import { blogPage } from "@/config/pages/blog";
+import { blogPage as bcmsSource_blogPage } from "@/config/pages/blog";
 import { getPosts } from "@/lib/content";
 
 const posts = await getPosts();

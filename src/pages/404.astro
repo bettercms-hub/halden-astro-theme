@@ -1,15 +1,24 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_page404 = bcmsBlueprint.section("page404");
+const bcmsKeepSource = (value: any, source: any, paths: string[][], unset = false): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { s = s?.[k]; if (o && o[k] == null && s != null) o[k] = {}; o = o?.[k]; } const k = p[p.length - 1]!; if (o != null && s != null && (!unset || o[k] === undefined)) o[k] = s[k]; } };
+const bcmsHideStyles = (value: any, paths: string[][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (o && typeof o === "object" && k in o) Object.defineProperty(o, k, { value: o[k], enumerable: false }); } };
+const notFound = bcmsData(bcms_page404, "content.notFound") ?? {};
+bcmsHideStyles(notFound, [["primary","style"],["secondary","style"]]);
+bcmsKeepSource(notFound, bcmsSource_notFound, [["seo"]]);
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import TextEffects from "@/components/ui/TextEffects.astro";
-import { notFound } from "@/config/pages/not-found";
+import { notFound as bcmsSource_notFound } from "@/config/pages/not-found";
 import { buttonClasses } from "@/lib/button";
 
 /** 404 – "This page missed its appointment". Text: src/config/pages/not-found.ts */
 const n = notFound;
+function bcmsKeepClass(style: unknown, own: string, cls: string, paint: string[]): string { return !style || style === own ? cls : cls.replace(/(\s*)(\S+)/g, (all, _space, token) => (paint.includes(token) ? "" : all)); }
 ---
 
 <BaseLayout title={n.seo.title} description={n.seo.description} noindex>
-  <section
+  <section data-bcms-block="page404"
     class="flex flex-col items-center gap-6 px-4 py-20 text-center sm:py-[120px]"
     style="background: radial-gradient(55.6% 41.7% at 50% 58.3%, var(--sky-soft), #eff5fe 45%, var(--canvas) 100%)"
   >
@@ -25,8 +34,8 @@ const n = notFound;
         <p class="max-w-[436px] text-lead text-body" data-split="words">{n.description}</p>
       </div>
       <div class="hero-reveal flex flex-wrap justify-center gap-3 pt-2" style="--delay: 0.4s">
-        <a href={n.primary.href} class={buttonClasses({ size: "xl", className: "shadow-none" })}>{n.primary.label}</a>
-        <a href={n.secondary.href} class={buttonClasses({ variant: "outline", size: "xl", className: "border-ink! bg-transparent!" })}>{n.secondary.label}</a>
+        <a href={n.primary.href} class={buttonClasses({ variant: n.primary.style || "primary", size: "xl", className: "shadow-none" })}>{n.primary.label}</a>
+        <a href={n.secondary.href} class={buttonClasses({ variant: n.secondary.style || "outline", size: "xl", className: bcmsKeepClass(n.secondary.style, "outline", "border-ink! bg-transparent!", ["border-ink!","bg-transparent!"]) })}>{n.secondary.label}</a>
       </div>
     </div>
   </section>

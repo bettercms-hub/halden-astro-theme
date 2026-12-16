@@ -1,0 +1,939 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "e94460774da72ceb7d99dfb52c0165c00dc1a295",
+      "block": "data",
+      "file": "src/components/about/AboutHero.astro",
+      "line": 5,
+      "start": 203,
+      "end": 269,
+      "section": "site",
+      "path": "content.hero",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.771Z",
+      "added": "content.hero",
+      "rung": 1,
+      "undo": {
+        "sha": "8e51756b4c55dd14db25b47066935f886f11cf3a",
+        "edits": [
+          {
+            "at": 428,
+            "now": "hero as bcmsSource_hero",
+            "was": "hero"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst hero = bcmsData(bcms_site, \"content.hero\", bcmsSource_hero);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ec6a0eacafa45cf38d05fa1de05ff3f60f2653e5",
+      "block": "data",
+      "file": "src/components/about/History.astro",
+      "line": 5,
+      "start": 203,
+      "end": 278,
+      "section": "site",
+      "path": "content.history",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.772Z",
+      "added": "content.history",
+      "rung": 1,
+      "undo": {
+        "sha": "361c2b9bbf7c53497441624c04a5cb9cbcd77e45",
+        "edits": [
+          {
+            "at": 384,
+            "now": "history as bcmsSource_history",
+            "was": "history"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst history = bcmsData(bcms_site, \"content.history\", bcmsSource_history);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "18e4950a00c226d1aade21b75cdbc9268facd6e7",
+      "block": "data",
+      "file": "src/components/about/Press.astro",
+      "line": 5,
+      "start": 203,
+      "end": 272,
+      "section": "site",
+      "path": "content.press",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.772Z",
+      "added": "content.press",
+      "rung": 1,
+      "undo": {
+        "sha": "35f20889ed3928a13295d74cf13752625ffa904f",
+        "edits": [
+          {
+            "at": 524,
+            "now": "press as bcmsSource_press",
+            "was": "press"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst press = bcmsData(bcms_site, \"content.press\", bcmsSource_press);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "443ea0bc66aeeedd2d890dc995fa65a3371e12e3",
+      "block": "data",
+      "file": "src/components/about/Story.astro",
+      "line": 5,
+      "start": 203,
+      "end": 272,
+      "section": "site",
+      "path": "content.story",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.773Z",
+      "added": "content.story",
+      "rung": 1,
+      "undo": {
+        "sha": "e058cf8d60a67550750bfcb7aba6961006e89b39",
+        "edits": [
+          {
+            "at": 473,
+            "now": "story as bcmsSource_story",
+            "was": "story"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst story = bcmsData(bcms_site, \"content.story\", bcmsSource_story);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "519acb7f138d34df885e013eeaa2af6e2c59c21f",
+      "block": "data",
+      "file": "src/components/about/TrustedBy.astro",
+      "line": 5,
+      "start": 203,
+      "end": 284,
+      "section": "site",
+      "path": "content.trustedBy",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.773Z",
+      "added": "content.trustedBy",
+      "rung": 1,
+      "undo": {
+        "sha": "6c9122d7c1f0074e6cb3b582078ee7f777169932",
+        "edits": [
+          {
+            "at": 404,
+            "now": "trustedBy as bcmsSource_trustedBy",
+            "was": "trustedBy"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst trustedBy = bcmsData(bcms_site, \"content.trustedBy\", bcmsSource_trustedBy);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0f2da87c6f654adc066021e0905067ab663b2111",
+      "block": "data",
+      "file": "src/components/about/Values.astro",
+      "line": 5,
+      "start": 203,
+      "end": 275,
+      "section": "site",
+      "path": "content.values",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.773Z",
+      "added": "content.values",
+      "rung": 1,
+      "undo": {
+        "sha": "d68bb279c298a20c8465d86022e55c7fe439823c",
+        "edits": [
+          {
+            "at": 409,
+            "now": "values as bcmsSource_values",
+            "was": "values"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst values = bcmsData(bcms_site, \"content.values\", bcmsSource_values);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2b5b6c9d04f438c52f0adb20c33e1b3829087df8",
+      "block": "data",
+      "file": "src/components/blog/AuthorBox.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.postPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.773Z",
+      "added": "content.postPage",
+      "rung": 1,
+      "undo": {
+        "sha": "17845cda023989f0266e5a333225688e75089c7f",
+        "edits": [
+          {
+            "at": 291,
+            "now": "postPage as bcmsSource_postPage",
+            "was": "postPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "8718986e82a2690914a66f4b6bce6a00892e4818",
+      "block": "data",
+      "file": "src/components/blog/BlogHero.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.blogPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.773Z",
+      "added": "content.blogPage",
+      "rung": 1,
+      "undo": {
+        "sha": "d6b5257eed5cfdee765cfde78f5070d749309149",
+        "edits": [
+          {
+            "at": 348,
+            "now": "blogPage as bcmsSource_blogPage",
+            "was": "blogPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c566f7837e97b2c47ae45ce661f4248475a3c213",
+      "block": "data",
+      "file": "src/components/blog/BlogPosts.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.blogPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.773Z",
+      "rung": 1,
+      "undo": {
+        "sha": "76a8b049003ee6995aecc0fed3122ace7317799f",
+        "edits": [
+          {
+            "at": 348,
+            "now": "blogPage as bcmsSource_blogPage",
+            "was": "blogPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "88de5ebc3ef58116b61957f2b47df189af819bcd",
+      "block": "data",
+      "file": "src/components/blog/Newsletter.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.blogPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.774Z",
+      "rung": 1,
+      "undo": {
+        "sha": "5a3466c0df71e5741b1cdb72b2667a010334af00",
+        "edits": [
+          {
+            "at": 291,
+            "now": "blogPage as bcmsSource_blogPage",
+            "was": "blogPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9572fe94e11b595414ce25ccbbe9f5a5316138e9",
+      "block": "data",
+      "file": "src/components/blog/PostAside.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.postPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.774Z",
+      "rung": 1,
+      "undo": {
+        "sha": "7df83b6263321da017992240e1b7963767b20ab4",
+        "edits": [
+          {
+            "at": 291,
+            "now": "postPage as bcmsSource_postPage",
+            "was": "postPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "900aac2f5abe937e3a0471ee408b5a89bd8b7a5a",
+      "block": "data",
+      "file": "src/components/blog/PostBody.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.postPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.774Z",
+      "rung": 1,
+      "undo": {
+        "sha": "395d45173d7f7486285a84f4e0161c942e2b2d58",
+        "edits": [
+          {
+            "at": 291,
+            "now": "postPage as bcmsSource_postPage",
+            "was": "postPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bed4e19ea6931341191d64379234f2f0b4b62620",
+      "block": "data",
+      "file": "src/components/blog/PostHero.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.postPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.774Z",
+      "rung": 1,
+      "undo": {
+        "sha": "9a079fa3375eb609ece548d187360abb4f7e4f21",
+        "edits": [
+          {
+            "at": 348,
+            "now": "postPage as bcmsSource_postPage",
+            "was": "postPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "34bdde79871be063f466ac8eb47243b59e90d303",
+      "block": "data",
+      "file": "src/components/blog/RelatedPosts.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.postPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.774Z",
+      "rung": 1,
+      "undo": {
+        "sha": "e8e249e45b5a8a22404122f9f1f251d0e4be2ccf",
+        "edits": [
+          {
+            "at": 401,
+            "now": "postPage as bcmsSource_postPage",
+            "was": "postPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "585ebe1829580674333dadd1dc8886d1086afcff",
+      "block": "script-text",
+      "file": "src/components/layout/MobileMenu.astro",
+      "line": 104,
+      "start": 5476,
+      "end": 5531,
+      "section": "header",
+      "path": "content.scriptText",
+      "by": "script",
+      "fingerprint": "fdcc0ef0ef1ce9a3911d5554aafd038b973b1199",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.774Z",
+      "added": "content.scriptText",
+      "rung": 1,
+      "undo": {
+        "sha": "d8409237b6a7c7523bf65ee68ad3402ef3d74c60",
+        "edits": [
+          {
+            "at": 5252,
+            "now": "bcmsInline(\"header\", \"content.scriptText\", \"Open menu\")",
+            "was": "\"Open menu\""
+          },
+          {
+            "at": 4019,
+            "now": "\nimport { bcmsInline } from \"@bettercms-ai/astro/inline\";",
+            "was": "\nimport { bcmsInline } from \"@bettercms-ai/astro/inline\";"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05c2afe81363cd84b8b57036b433044485f01704",
+      "block": "script-text",
+      "file": "src/components/layout/MobileMenu.astro",
+      "line": 104,
+      "start": 5351,
+      "end": 5418,
+      "section": "header",
+      "path": "content.mobileMenu.scriptText",
+      "by": "script",
+      "fingerprint": "fdcc0ef0ef1ce9a3911d5554aafd038b973b1199",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.775Z",
+      "added": "content.mobileMenu",
+      "rung": 1,
+      "undo": {
+        "sha": "d8409237b6a7c7523bf65ee68ad3402ef3d74c60",
+        "edits": [
+          {
+            "at": 5182,
+            "now": "bcmsInline(\"header\", \"content.mobileMenu.scriptText\", \"Close menu\")",
+            "was": "\"Close menu\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "f6363ba3850edbc47ab9e2334fb6d99f05bcdeaa",
+      "block": "text",
+      "file": "src/components/layout/MobileMenu.astro",
+      "line": 39,
+      "start": 2961,
+      "end": 3032,
+      "section": "header",
+      "path": "content.mobileMenu.label",
+      "by": "script",
+      "fingerprint": "53bfcca22f74bca019a3496642b5ebd8cbbbd3b9",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.775Z",
+      "added": "content.mobileMenu.label",
+      "rung": 1,
+      "undo": {
+        "sha": "d8409237b6a7c7523bf65ee68ad3402ef3d74c60",
+        "edits": [
+          {
+            "at": 2908,
+            "now": "aria-label={bcmsGet(bcms_header, \"content.mobileMenu.label\", \"Mobile\")}",
+            "was": "aria-label=\"Mobile\""
+          },
+          {
+            "at": 225,
+            "now": "import { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\n",
+            "was": "import { get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be218a2a6b2ff9c739fccfc76267c9f52d3c8d91",
+      "block": "text",
+      "file": "src/components/layout/MobileMenu.astro",
+      "line": 31,
+      "start": 2342,
+      "end": 2417,
+      "section": "header",
+      "path": "content.mobileMenu.label2",
+      "by": "script",
+      "fingerprint": "e75878b999b5eb47d7e9f378cd601920aa827ad5",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.775Z",
+      "added": "content.mobileMenu.label2",
+      "rung": 1,
+      "undo": {
+        "sha": "d8409237b6a7c7523bf65ee68ad3402ef3d74c60",
+        "edits": [
+          {
+            "at": 2342,
+            "now": "aria-label={bcmsGet(bcms_header, \"content.mobileMenu.label2\", \"Open menu\")}",
+            "was": "aria-label=\"Open menu\""
+          }
+        ]
+      }
+    },
+    {
+      "id": "d8b347735e901cadb09396c7c1c3834af016fdf6",
+      "block": "data",
+      "file": "src/components/legal/LegalPage.astro",
+      "line": 5,
+      "start": 203,
+      "end": 284,
+      "section": "site",
+      "path": "content.legalPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.775Z",
+      "added": "content.legalPage",
+      "rung": 1,
+      "undo": {
+        "sha": "9054c3c1071e3d124420a72a27c3d058bd5622e4",
+        "edits": [
+          {
+            "at": 636,
+            "now": "legalPage as bcmsSource_legalPage",
+            "was": "legalPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst legalPage = bcmsData(bcms_site, \"content.legalPage\", bcmsSource_legalPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "12a7ed754cb2af0125ae2e7c83d6cf376a244329",
+      "block": "data",
+      "file": "src/components/pricing/Compare.astro",
+      "line": 5,
+      "start": 203,
+      "end": 278,
+      "section": "site",
+      "path": "content.compare",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.775Z",
+      "added": "content.compare",
+      "rung": 1,
+      "undo": {
+        "sha": "41cb5c952d4c977857cd2dd6e480b99cd1d99d17",
+        "edits": [
+          {
+            "at": 414,
+            "now": "compare as bcmsSource_compare",
+            "was": "compare"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst compare = bcmsData(bcms_site, \"content.compare\", bcmsSource_compare);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "40b8c48a90eab2ef89e6fb05f5aa9371c29fc799",
+      "block": "data",
+      "file": "src/components/pricing/Included.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.included",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.775Z",
+      "added": "content.included",
+      "rung": 1,
+      "undo": {
+        "sha": "1817cb458a3bccc5dcee387afb70c76dbc1f2648",
+        "edits": [
+          {
+            "at": 417,
+            "now": "included as bcmsSource_included",
+            "was": "included"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst included = bcmsData(bcms_site, \"content.included\", bcmsSource_included);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6354d56a2702464e995f09395a9636621367e0f0",
+      "block": "data",
+      "file": "src/components/pricing/Plans.astro",
+      "line": 5,
+      "start": 203,
+      "end": 272,
+      "section": "site",
+      "path": "content.plans",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.775Z",
+      "added": "content.plans",
+      "rung": 1,
+      "undo": {
+        "sha": "c16e36339d731f3d4ec8ee5e962d3539c5424051",
+        "edits": [
+          {
+            "at": 408,
+            "now": "plans as bcmsSource_plans",
+            "was": "plans"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst plans = bcmsData(bcms_site, \"content.plans\", bcmsSource_plans);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cee294bc57037b5d93422b96fff941504c299c07",
+      "block": "shown",
+      "file": "src/components/ui/Logo.astro",
+      "line": 22,
+      "start": 1808,
+      "end": 1881,
+      "section": "header",
+      "path": "content.logo.label",
+      "by": "script",
+      "fingerprint": "11b1757b4c8a7f8e3b04d32a6ab0d77c5a736f48",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.775Z",
+      "added": "content.logo",
+      "rung": 1,
+      "undo": {
+        "sha": "836996240d628bae3ab1d2efec15e7988b036705",
+        "edits": [
+          {
+            "at": 1808,
+            "now": "bcmsShown(bcms_header, \"content.logo.label\", `${siteConfig.name} – home`)",
+            "was": "`${siteConfig.name} – home`"
+          },
+          {
+            "at": 207,
+            "now": "import { shown as bcmsShown } from \"@bettercms-ai/astro/blueprint\";\n",
+            "was": "import { shown as bcmsShown } from \"@bettercms-ai/astro/blueprint\";\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "532840d4036c37871cfcad90d7422e891a7e26d6",
+      "block": "text",
+      "file": "src/layouts/BaseLayout.astro",
+      "line": 101,
+      "start": 4372,
+      "end": 4428,
+      "section": "site",
+      "path": "content.label",
+      "by": "script",
+      "fingerprint": "c05776e055b7f329da9deb886296fc254d64da3f",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.775Z",
+      "added": "content.label",
+      "rung": 1,
+      "undo": {
+        "sha": "7a622fd336a53d47a725403ae5a90f3d1367e6ba",
+        "edits": [
+          {
+            "at": 4372,
+            "now": "{bcmsGet(bcms_site, \"content.label\", \"Skip to content\")}",
+            "was": "Skip to content"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, get as bcmsGet } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bd50b588bd7fac489724f137d65485579e40164e",
+      "block": "data",
+      "file": "src/pages/blog/[slug].astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.postPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.776Z",
+      "rung": 1,
+      "undo": {
+        "sha": "0c6757126a5b81109719a07060703af75dd70ebd",
+        "edits": [
+          {
+            "at": 892,
+            "now": "postPage as bcmsSource_postPage",
+            "was": "postPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst postPage = bcmsData(bcms_site, \"content.postPage\", bcmsSource_postPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "252d62ef3acfadc4a50048065d0267b61670b5d5",
+      "block": "data",
+      "file": "src/pages/blog/index.astro",
+      "line": 5,
+      "start": 203,
+      "end": 281,
+      "section": "site",
+      "path": "content.blogPage",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.776Z",
+      "rung": 1,
+      "undo": {
+        "sha": "4b8e2e95fa5b40fa770f4efd49bef3c386bb8f6a",
+        "edits": [
+          {
+            "at": 580,
+            "now": "blogPage as bcmsSource_blogPage",
+            "was": "blogPage"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst blogPage = bcmsData(bcms_site, \"content.blogPage\", bcmsSource_blogPage);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3ed9303c508b5363c093551d9328b8abd4238486",
+      "block": "data",
+      "file": "src/pages/pricing.astro",
+      "line": 6,
+      "start": 331,
+      "end": 405,
+      "section": "site",
+      "path": "content.pricing.hero",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.776Z",
+      "added": "content.pricing",
+      "rung": 1,
+      "undo": {
+        "sha": "58b7390a1577a63407fc28eea6e5725c99bceab9",
+        "edits": [
+          {
+            "at": 831,
+            "now": "hero as bcmsSource_hero",
+            "was": "hero"
+          },
+          {
+            "at": 3,
+            "now": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");\nconst faq = bcmsData(bcms_site, \"content.faq\", bcmsSource_faq);\nconst hero = bcmsData(bcms_site, \"content.pricing.hero\", bcmsSource_hero);",
+            "was": "\nimport { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from \"@bettercms-ai/astro/blueprint\";\nconst bcmsBlueprint = await bcmsLoadGlobals(Astro);\nconst bcms_site = bcmsBlueprint.section(\"site\");"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c40dd34e05a4a481661b29fc881842d0f5cb0fec",
+      "block": "data",
+      "file": "src/pages/pricing.astro",
+      "line": 5,
+      "start": 203,
+      "end": 266,
+      "section": "site",
+      "path": "content.faq",
+      "by": "script",
+      "fingerprint": "65dc7f14045fee3faaae0b052cc4c974f6de2730",
+      "proof": {
+        "coverage": "pass",
+        "render": "skipped"
+      },
+      "at": "2026-12-16T18:55:37.776Z",
+      "added": "content.faq",
+      "rung": 1,
+      "undo": {
+        "sha": "58b7390a1577a63407fc28eea6e5725c99bceab9",
+        "edits": [
+          {
+            "at": 808,
+            "now": "faq as bcmsSource_faq",
+            "was": "faq"
+          },
+          {
+            "at": 203,
+            "now": "const faq = bcmsData(bcms_site, \"content.faq\", bcmsSource_faq);\n",
+            "was": ""
+          }
+        ]
+      }
+    }
+  ]
+}

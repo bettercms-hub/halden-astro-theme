@@ -1,11 +1,15 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const legalPage = bcmsData(bcms_site, "content.legalPage", bcmsSource_legalPage);
 import { render, type CollectionEntry } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Container from "@/components/ui/Container.astro";
 import TocSpy from "@/components/mdx/TocSpy.astro";
 import TextEffects from "@/components/ui/TextEffects.astro";
 import { meshBackground } from "@/components/demo/mesh";
-import { legalPage } from "@/config/pages/legal";
+import { legalPage as bcmsSource_legalPage } from "@/config/pages/legal";
 import { formatDate } from "@/lib/content";
 import { legalMdx } from "./index";
 

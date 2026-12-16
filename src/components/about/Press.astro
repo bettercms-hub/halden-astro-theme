@@ -1,10 +1,14 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const press = bcmsData(bcms_site, "content.press", bcmsSource_press);
 import { Image } from "astro:assets";
 import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import SplitText from "./SplitText.astro";
-import { press } from "@/config/pages/about";
+import { press as bcmsSource_press } from "@/config/pages/about";
 import { formatDate, getPosts } from "@/lib/content";
 
 /**

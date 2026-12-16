@@ -1,7 +1,11 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const values = bcmsData(bcms_site, "content.values", bcmsSource_values);
 import Container from "@/components/ui/Container.astro";
 import SectionHeading from "@/components/ui/SectionHeading.astro";
-import { values } from "@/config/pages/about";
+import { values as bcmsSource_values } from "@/config/pages/about";
 
 /** "Our values" (Figma "Our values", 1440×687): heading + four cards with an icon tile. */
 ---

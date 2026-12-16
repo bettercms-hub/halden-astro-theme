@@ -1,10 +1,27 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, get as bcmsGet, data as bcmsData, bcmsImageDraw } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_hero = bcmsBlueprint.section("hero");
+const bcmsRowValues = (value: any, paths: string[][], kind: "text" | "cell" | "list"): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const own = (row: any) => kind === "list" ? (Array.isArray(row?.items) ? row.items : []) : kind === "text" ? (typeof row?.text === "string" ? row.text : "") : typeof row?.text === "string" && row.text.trim() !== "" ? row.text : row?.on === true; for (const p of paths) for (const o of at(value, p)) if (Array.isArray(o)) o.splice(0, o.length, ...o.map(own)); };
+const bcmsKeepImages = (value: any, source: any, paths: string[][], modes: string[] = []): void => { const stem = (src: unknown) => { const file = String(src ?? "").split(/[?#]/)[0]!.split("/").pop() ?? ""; const dot = file.indexOf("."); return dot < 0 ? file : file.slice(0, dot); }; const at = (o: any, keys: string[]): unknown[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const keep = (o: any, s: any, keys: string[], own: unknown[], mode: string): void => { if (o == null) return; const [k, ...rest] = keys; if (k === "*") { if (Array.isArray(o)) o.forEach((x, i) => keep(x, Array.isArray(s) ? s[i] : undefined, rest, own, mode)); return; } if (rest.length) return keep(o[k!], s?.[k!], rest, own, mode); const v = o[k!]; if (!v || typeof v !== "object" || typeof v.src !== "string") return; const st = stem(v.src); const hit = own.find((x) => { const src = String(typeof x === "string" ? x : (x as any)?.src ?? ""); return src === v.src || (st !== "" && src.includes("/" + st + ".")); }); if (hit !== undefined) o[k!] = hit; else if (mode === "draw") v.own = s?.[k!]; else if (mode === "own" && s?.[k!] !== undefined) o[k!] = s[k!]; else if (own.length && own.every((x) => typeof x === "string")) o[k!] = v.src; }; paths.forEach((p, i) => keep(value, source, p, at(source, p), modes[i] ?? "url")); };
+const bcmsKeepOwn = (value: any, source: any, own: [(string | [string])[], string | (string | number)[]][]): void => { for (const [to, from] of own) { const v = typeof from === "string" ? from : from.reduce((o: any, k) => o?.[k], source); const k = to[to.length - 1] as string; const o = to.slice(0, -1).reduce((x: any, key, i) => (x == null ? x : typeof key !== "string" ? (Array.isArray(x) ? x.find((r: any) => r?.id === key[0]) : undefined) : (x[key] ??= typeof to[i + 1] === "string" ? {} : undefined)), value); if (v != null && o != null && o[k] == null) o[k] = v; } };
+const bcmsHideStyles = (value: any, paths: string[][]): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); for (const p of paths) for (const o of at(value, p.slice(0, -1))) { const k = p[p.length - 1]!; if (o && typeof o === "object" && k in o) Object.defineProperty(o, k, { value: o[k], enumerable: false }); } };
+const hero = bcmsData(bcms_hero, "content.hero") ?? {};
+bcmsHideStyles(hero, [["primary","style"],["secondary","style"]]);
+bcmsKeepOwn(hero, bcmsSource_hero, [[["flow","inputs",["m2-917-2-042h5-25l6-3-4-borr7i"],"icon"],["flow","inputs",0,"icon"]],[["flow","inputs",["m2-333-2-917h11-666v9-33-1akopkd"],"icon"],["flow","inputs",1,"icon"]],[["flow","inputs",["m3-5-5-25h10-5c11-144-5-fx2deh"],"icon"],["flow","inputs",2,"icon"]],[["flow","steps",["m11-666-7c11-666-9-577-9-16ol2qk"],"icon"],["flow","steps",0,"icon"]],[["flow","steps",["m3-209-2-917h10-792c11-4-5ewve8"],"icon"],["flow","steps",1,"icon"]],[["flow","steps",["m2-917-7-292l5-542-9-917-obw7bz"],"icon"],["flow","steps",2,"icon"]],[["flow","outputs",["m3-209-2-917h10-792c11-4-bxcev0"],"icon"],["flow","outputs",0,"icon"]],[["flow","outputs",["m3-5-1-75h8-167l10-5-4-0-d98svl"],"icon"],["flow","outputs",1,"icon"]],[["flow","outputs",["m2-333-7-584l4-083-2-917-hdat7l"],"icon"],["flow","outputs",2,"icon"]]]);
+bcmsKeepImages(hero, bcmsSource_hero, [["image"]], ["draw"]);
+bcmsRowValues(hero, [["flow","call","replies"]], "text");
+const bcmsRootStyle = (r: Parameters<typeof bcmsGet>[0], own: Record<string, string | null>, steps: Record<string, number>, style?: string): string | undefined => { const m = (r as { map?: object }).map ?? r; const out: string[] = style ? [style] : []; for (const side of ["top", "bottom"]) { const p = `design.spacing.${side}`; if (!(side in own) || !(p in m)) continue; const v = bcmsGet(r, p); if (typeof v !== "string" || v === "" || v === "L" || v === own[side]) continue; const px = /^\d+(?:\.\d+)?px$/.test(v) ? v : typeof steps[v] === "number" ? `${steps[v]}px` : null; if (px) out.push(`padding-${side}: ${px}`); } if ("background" in own && "design.theme.background" in m) { const v = bcmsGet(r, "design.theme.background"); if (typeof v === "string" && v !== "" && v !== own.background) out.push(`background: ${v}`); } return out.length ? out.join("; ") : undefined; };
+const bcmsHide = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const m = (r as { map?: object }).map ?? r; const off = ["mobile","tablet","desktop"].filter((d) => `settings.visibility.${d}` in m && bcmsGet(r, `settings.visibility.${d}`) === false); return off.length ? off.join(" ") : undefined; };
+const bcmsAnchor = (r: Parameters<typeof bcmsGet>[0], own?: string): string | undefined => ("settings.advanced.anchor" in ((r as { map?: object }).map ?? r) ? String(bcmsGet(r, "settings.advanced.anchor") ?? "") : "").trim().replace(/^#/, "") || own || undefined;
+const bcmsVariant = (r: Parameters<typeof bcmsGet>[0]): string | undefined => { const v = "content._preview" in ((r as { map?: object }).map ?? r) ? bcmsGet(r, "content._preview") : undefined; return typeof v === "string" && v !== "" && v !== "variant-default" ? v : undefined; };
 import { Image } from "astro:assets";
 import Container from "@/components/ui/Container.astro";
 import PlayIcon from "@/components/ui/PlayIcon.astro";
 import { getImage } from "@/lib/images";
-import { hero } from "@/config/pages/home";
+import { hero as bcmsSource_hero } from "@/config/pages/home";
 import HeroFlow from "./HeroFlow.astro";
+import { buttonClasses } from "@/lib/button";
 
 /**
  * Home hero (Figma "V.3 Hero", 1440×1208 incl. header): dark photo card with
@@ -19,11 +36,11 @@ const bars: [number, string][] = [
 ];
 ---
 
-<section class="pb-10 sm:pb-16 lg:pb-[165px]" aria-labelledby="hero-title">
+<section style={bcmsRootStyle(bcms_hero, {"top":"0","bottom":"L","background":null}, {"0":0,"S":32,"M":64,"L":96,"XL":160})} data-bcms-hide={bcmsHide(bcms_hero)} id={bcmsAnchor(bcms_hero)} data-bcms-layout={bcmsVariant(bcms_hero)} data-bcms-block="hero" class="pb-10 sm:pb-16 lg:pb-[165px]" aria-labelledby="hero-title">
   <Container size="wide" class="px-3 sm:px-6">
     <div class="relative isolate overflow-hidden rounded-card bg-ink-2 px-5 pt-12 pb-8 sm:px-10 sm:pt-14 md:pb-[max(2rem,calc(72px*var(--flow-s)))] lg:px-16 lg:pt-16" data-hero-card="">
       <Image
-        src={getImage(hero.image)}
+        {...bcmsImageDraw(hero.image, (bcmsOwn: any) => getImage(bcmsOwn))}
         alt=""
         widths={[640, 1024]}
         sizes="(min-width: 1440px) 1376px, 100vw"
@@ -41,13 +58,13 @@ const bars: [number, string][] = [
         <div class="mt-8 flex flex-wrap gap-3 sm:mt-[35px]">
           <a
             href={hero.primary.href}
-            class="hero-btn min-h-[52px] flex-1 rounded-[18px] bg-[#3465e8] px-5 sm:px-6 text-base leading-[21px] shadow-[0_8px_28px_0_rgb(123_175_249/0.45)] hover:scale-[1.02] sm:flex-none"
+            class={hero.primary.style ? buttonClasses({ variant: hero.primary.style, className: "min-h-[52px]! flex-1! rounded-[18px]! px-5! sm:px-6! text-base! leading-[21px]! hover:scale-[1.02] sm:flex-none!" }) : "hero-btn min-h-[52px] flex-1 rounded-[18px] bg-[#3465e8] px-5 sm:px-6 text-base leading-[21px] shadow-[0_8px_28px_0_rgb(123_175_249/0.45)] hover:scale-[1.02] sm:flex-none"}
           >
             {hero.primary.label}
           </a>
           <a
             href={hero.secondary.href}
-            class="hero-btn min-h-[52px] px-5 sm:px-6 leading-6 flex-1 rounded-[18px] border border-white/17 bg-white/8 text-base text-canvas backdrop-blur-none hover:bg-white/14 sm:flex-none"
+            class={hero.secondary.style ? buttonClasses({ variant: hero.secondary.style, className: "min-h-[52px]! px-5! sm:px-6! leading-6! flex-1! rounded-[18px]! text-base! sm:flex-none!" }) : "hero-btn min-h-[52px] px-5 sm:px-6 leading-6 flex-1 rounded-[18px] border border-white/17 bg-white/8 text-base text-canvas backdrop-blur-none hover:bg-white/14 sm:flex-none"}
           >
             <PlayIcon />
             {hero.secondary.label}
@@ -148,4 +165,13 @@ const bars: [number, string][] = [
       transform: scaleY(1);
     }
   }
+</style>
+<style is:global>
+/* BetterCMS: blocks hidden per device, and block variants. */
+@media (max-width: 767px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="mobile"] { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1023px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="tablet"] { display: none !important; } }
+@media (min-width: 1024px) { html:not([data-bcms-edit-view]) [data-bcms-hide~="desktop"] { display: none !important; } }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(h1, h2, h3, p), [data-bcms-variant="variant-center"] :is(h1, h2, h3, p) { text-align: center; margin-inline: auto; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-center"] :is(.flex-col, .items-start), [data-bcms-variant="variant-center"] :is(.flex-col, .items-start) { align-items: center; }
+html:not([data-bcms-edit-view]) [data-bcms-layout="variant-compact"], [data-bcms-variant="variant-compact"] { padding-top: 40px !important; padding-bottom: 40px !important; }
 </style>

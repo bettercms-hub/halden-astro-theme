@@ -1,7 +1,11 @@
 ---
+import { bcmsGlobals as bcmsLoadGlobals, data as bcmsData } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadGlobals(Astro);
+const bcms_site = bcmsBlueprint.section("site");
+const included = bcmsData(bcms_site, "content.included", bcmsSource_included);
 import Container from "@/components/ui/Container.astro";
 import SectionIntro from "@/components/security/SectionIntro.astro";
-import { included } from "@/config/pages/pricing";
+import { included as bcmsSource_included } from "@/config/pages/pricing";
 
 /** Figma "Included" (1440×927, light blue): "Every plan includes" – eight white cards with an icon tile. */
 const s = included;

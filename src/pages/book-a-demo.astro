@@ -1,15 +1,27 @@
 ---
+import { bcmsPage as bcmsLoadPage, text as bcmsText, items as bcmsItems, data as bcmsData, formRef as bcmsFormRef } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_bookADemo = bcmsBlueprint.section("bookADemo");
+const bcmsRowValues = (value: any, paths: string[][], kind: "text" | "cell" | "list"): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const own = (row: any) => kind === "list" ? (Array.isArray(row?.items) ? row.items : []) : kind === "text" ? (typeof row?.text === "string" ? row.text : "") : typeof row?.text === "string" && row.text.trim() !== "" ? row.text : row?.on === true; for (const p of paths) for (const o of at(value, p)) if (Array.isArray(o)) o.splice(0, o.length, ...o.map(own)); };
+const bcmsKeepBreaks = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { const k = p[p.length - 1]!; const at = (o: any) => p.slice(0, -1).reduce((x: any, key) => x?.[key], o); const o = at(value); const end = /\n+$/.exec(String(at(source)?.[k] ?? ""))?.[0]; if (end && typeof o?.[k] === "string" && o[k] !== "") o[k] = o[k].replace(/\n*$/, end); } };
+const bcmsKeepSource = (value: any, source: any, paths: string[][], unset = false): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { s = s?.[k]; if (o && o[k] == null && s != null) o[k] = {}; o = o?.[k]; } const k = p[p.length - 1]!; if (o != null && s != null && (!unset || o[k] === undefined)) o[k] = s[k]; } };
+const bookDemo = bcmsData(bcms_bookADemo, "content.bookDemo") ?? {};
+bcmsKeepSource(bookDemo, bcmsSource_bookDemo, [["seo"]]);
+bcmsKeepBreaks(bookDemo, bcmsSource_bookDemo, [["title"]]);
+bcmsRowValues(bookDemo, [["form","fields","locations","options"]], "text");
+bcmsRowValues(bookDemo, [["logos","items"]], "text");
+bcmsRowValues(bookDemo, [["benefits"]], "text");
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Container from "@/components/ui/Container.astro";
 import DemoForm from "@/components/demo/DemoForm.astro";
 import DemoIntro from "@/components/demo/DemoIntro.astro";
 import { meshBackground } from "@/components/demo/mesh";
 import TextEffects from "@/components/ui/TextEffects.astro";
-import { bookDemo } from "@/config/pages/book-a-demo";
+import { bookDemo as bcmsSource_bookDemo } from "@/config/pages/book-a-demo";
 ---
 
 <BaseLayout title={bookDemo.seo.title} description={bookDemo.seo.description}>
-  <section class="py-12 sm:py-16 lg:py-[120px]" style={`background: ${meshBackground}`}>
+  <section data-bcms-block="bookADemo" data-bcms-form-ref={bcmsFormRef(bcms_bookADemo, "content.bookDemo.form.source")} class="py-12 sm:py-16 lg:py-[120px]" style={`background: ${meshBackground}`}>
     <Container class="flex flex-col gap-12 xl:flex-row xl:items-start xl:gap-20">
       <DemoIntro />
       <DemoForm />

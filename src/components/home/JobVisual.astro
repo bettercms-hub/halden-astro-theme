@@ -1,6 +1,22 @@
 ---
+import { bcmsPage as bcmsLoadPage, data as bcmsData, bcmsImageDraw } from "@bettercms-ai/astro/blueprint";
+const bcmsBlueprint = await bcmsLoadPage(Astro);
+const bcms_howItWorks = bcmsBlueprint.section("howItWorks");
+const bcmsRowValues = (value: any, paths: string[][], kind: "text" | "cell" | "list"): void => { const at = (o: any, keys: string[]): any[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const own = (row: any) => kind === "list" ? (Array.isArray(row?.items) ? row.items : []) : kind === "text" ? (typeof row?.text === "string" ? row.text : "") : typeof row?.text === "string" && row.text.trim() !== "" ? row.text : row?.on === true; for (const p of paths) for (const o of at(value, p)) if (Array.isArray(o)) o.splice(0, o.length, ...o.map(own)); };
+const bcmsKeepBreaks = (value: any, source: any, paths: string[][]): void => { for (const p of paths) { const k = p[p.length - 1]!; const at = (o: any) => p.slice(0, -1).reduce((x: any, key) => x?.[key], o); const o = at(value); const end = /\n+$/.exec(String(at(source)?.[k] ?? ""))?.[0]; if (end && typeof o?.[k] === "string" && o[k] !== "") o[k] = o[k].replace(/\n*$/, end); } };
+const bcmsKeepImages = (value: any, source: any, paths: string[][], modes: string[] = []): void => { const stem = (src: unknown) => { const file = String(src ?? "").split(/[?#]/)[0]!.split("/").pop() ?? ""; const dot = file.indexOf("."); return dot < 0 ? file : file.slice(0, dot); }; const at = (o: any, keys: string[]): unknown[] => (o == null ? [] : !keys.length ? [o] : keys[0] === "*" ? (Array.isArray(o) ? o.flatMap((x) => at(x, keys.slice(1))) : []) : at(o[keys[0]!], keys.slice(1))); const keep = (o: any, s: any, keys: string[], own: unknown[], mode: string): void => { if (o == null) return; const [k, ...rest] = keys; if (k === "*") { if (Array.isArray(o)) o.forEach((x, i) => keep(x, Array.isArray(s) ? s[i] : undefined, rest, own, mode)); return; } if (rest.length) return keep(o[k!], s?.[k!], rest, own, mode); const v = o[k!]; if (!v || typeof v !== "object" || typeof v.src !== "string") return; const st = stem(v.src); const hit = own.find((x) => { const src = String(typeof x === "string" ? x : (x as any)?.src ?? ""); return src === v.src || (st !== "" && src.includes("/" + st + ".")); }); if (hit !== undefined) o[k!] = hit; else if (mode === "draw") v.own = s?.[k!]; else if (mode === "own" && s?.[k!] !== undefined) o[k!] = s[k!]; else if (own.length && own.every((x) => typeof x === "string")) o[k!] = v.src; }; paths.forEach((p, i) => keep(value, source, p, at(source, p), modes[i] ?? "url")); };
+const bcmsKeepOwn = (value: any, source: any, own: [(string | [string])[], string | (string | number)[]][]): void => { for (const [to, from] of own) { const v = typeof from === "string" ? from : from.reduce((o: any, k) => o?.[k], source); const k = to[to.length - 1] as string; const o = to.slice(0, -1).reduce((x: any, key, i) => (x == null ? x : typeof key !== "string" ? (Array.isArray(x) ? x.find((r: any) => r?.id === key[0]) : undefined) : (x[key] ??= typeof to[i + 1] === "string" ? {} : undefined)), value); if (v != null && o != null && o[k] == null) o[k] = v; } };
+const bcmsKeepSource = (value: any, source: any, paths: string[][], unset = false): void => { for (const p of paths) { let o = value, s = source; for (const k of p.slice(0, -1)) { s = s?.[k]; if (o && o[k] == null && s != null) o[k] = {}; o = o?.[k]; } const k = p[p.length - 1]!; if (o != null && s != null && (!unset || o[k] === undefined)) o[k] = s[k]; } };
+const jobs = bcmsData(bcms_howItWorks, "content.jobs") ?? {};
+bcmsKeepSource(jobs, bcmsSource_jobs, [["schedule","slots"]]);
+bcmsKeepOwn(jobs, bcmsSource_jobs, [[["eyebrow","icon"],["eyebrow","icon"]]]);
+bcmsKeepImages(jobs, bcmsSource_jobs, [["answer","conversations","*","avatar"],["schedule","doctorAvatar"],["schedule","patientAvatar"],["verify","patient","avatar"],["followUp","timeline","*","avatar"]], ["draw","draw","draw","draw","draw"]);
+bcmsKeepBreaks(jobs, bcmsSource_jobs, [["title"]]);
+bcmsRowValues(jobs, [["answer","channels"]], "text");
+bcmsRowValues(jobs, [["schedule","days"]], "text");
+bcmsRowValues(jobs, [["schedule","times"]], "text");
 import { Image } from "astro:assets";
-import { jobs, type PillTone } from "@/config/pages/home";
+import { jobs as bcmsSource_jobs, type PillTone } from "@/config/pages/home";
 import { getImage } from "@/lib/images";
 
 /**
@@ -69,7 +85,7 @@ const liveBars = [4, 9, 14, 8, 16, 11, 6];
         </div>
         {conv.map((c, i) => (
           <div class="absolute flex h-[78px] w-[316px] items-center gap-3 rounded-panel bg-white px-4" style={`left:${convPos[i][0]}px;top:${convPos[i][1]}px`} data-ji>
-            <Image src={getImage(c.avatar)} alt="" width={40} height={40} densities={[1, 2]} class="size-10 shrink-0 rounded-full object-cover" />
+            <Image {...bcmsImageDraw(c.avatar, (bcmsOwn: any) => getImage(bcmsOwn), { width: 40, height: 40 })} alt="" width={40} height={40} densities={[1, 2]} class="size-10 shrink-0 rounded-full object-cover" />
             <span class="min-w-0 flex-1">
               <span class="block text-[15px] leading-5 font-medium tracking-[-0.01em] text-ink-2">{c.name}</span>
               <span class:list={["mt-0.5 block text-[13px] leading-[17px]", i === 0 ? "text-[#4f5962]" : "text-[#303a43]"]}>{c.text}</span>
@@ -87,7 +103,7 @@ const liveBars = [4, 9, 14, 8, 16, 11, 6];
         <div class={`${glass} top-4 left-0 w-[440px] px-5 pt-[18px] pb-5`} data-ji>
           <div class="flex items-center justify-between">
             <span class="flex items-center gap-2 text-sm leading-[18px] font-medium text-ink-2">
-              <Image src={getImage(s.doctorAvatar)} alt="" width={22} height={22} densities={[1, 2]} class="size-[22px] rounded-full border border-ink-2/6 object-cover" />
+              <Image {...bcmsImageDraw(s.doctorAvatar, (bcmsOwn: any) => getImage(bcmsOwn), { width: 22, height: 22 })} alt="" width={22} height={22} densities={[1, 2]} class="size-[22px] rounded-full border border-ink-2/6 object-cover" />
               {s.calendar}
             </span>
             <span class="flex items-center gap-1.5 rounded-full bg-[#e7f5f0] px-2 py-[3px] font-mono text-xs leading-4 font-medium text-[#2f6f61]">
@@ -120,11 +136,11 @@ const liveBars = [4, 9, 14, 8, 16, 11, 6];
           </div>
         </div>
         <div class={`${glass} top-10 left-[480px] flex w-[258px] items-center gap-2 py-2.5 pr-3.5 pl-3`} data-ji>
-          <Image src={getImage(s.patientAvatar)} alt="" width={22} height={22} densities={[1, 2]} class="size-[22px] rounded-full border border-ink-2/6 object-cover" />
+          <Image {...bcmsImageDraw(s.patientAvatar, (bcmsOwn: any) => getImage(bcmsOwn), { width: 22, height: 22 })} alt="" width={22} height={22} densities={[1, 2]} class="size-[22px] rounded-full border border-ink-2/6 object-cover" />
           <span class="text-[13px] leading-[17px] text-ink-2">{s.quote}</span>
         </div>
         <div class={`${glass} top-[210px] left-[420px] flex w-[329px] items-center gap-3 py-3.5 pr-4 pl-3.5`} data-ji>
-          <Image src={getImage(s.patientAvatar)} alt="" width={32} height={32} densities={[1, 2]} class="size-8 rounded-full border-[1.5px] border-white object-cover" />
+          <Image {...bcmsImageDraw(s.patientAvatar, (bcmsOwn: any) => getImage(bcmsOwn), { width: 32, height: 32 })} alt="" width={32} height={32} densities={[1, 2]} class="size-8 rounded-full border-[1.5px] border-white object-cover" />
           <span class="min-w-0 flex-1">
             <span class="block text-sm leading-[18px] font-medium text-ink-2">{s.booked.title}</span>
             <span class="mt-0.5 block text-xs leading-4 text-subtle">{s.booked.meta}</span>
@@ -144,7 +160,7 @@ const liveBars = [4, 9, 14, 8, 16, 11, 6];
       <>
         <div class={`${glass} top-2 left-[164px] w-[420px] px-[22px] pt-5 pb-[22px]`} data-ji>
           <div class="flex items-center gap-3">
-            <Image src={getImage(v.patient.avatar)} alt="" width={32} height={32} densities={[1, 2]} class="size-8 rounded-full border-[1.5px] border-white object-cover" />
+            <Image {...bcmsImageDraw(v.patient.avatar, (bcmsOwn: any) => getImage(bcmsOwn), { width: 32, height: 32 })} alt="" width={32} height={32} densities={[1, 2]} class="size-8 rounded-full border-[1.5px] border-white object-cover" />
             <span class="min-w-0 flex-1">
               <span class="block text-sm leading-[18px] font-medium text-ink-2">{v.patient.name}</span>
               <span class="mt-0.5 block text-xs leading-4 text-subtle">{v.patient.plan}</span>
@@ -171,7 +187,7 @@ const liveBars = [4, 9, 14, 8, 16, 11, 6];
           <span class={`${pillBase} ${pill.blue}`} data-jp>{v.payer.status}</span>
         </div>
         <div class={`${glass} top-[300px] left-[30px] flex items-center gap-2 py-2.5 pr-3.5 pl-[15px]`} data-ji>
-          <Image src={getImage(v.patient.avatar)} alt="" width={20} height={20} densities={[1, 2]} class="size-5 rounded-full border border-ink-2/6 object-cover" />
+          <Image {...bcmsImageDraw(v.patient.avatar, (bcmsOwn: any) => getImage(bcmsOwn), { width: 20, height: 20 })} alt="" width={20} height={20} densities={[1, 2]} class="size-5 rounded-full border border-ink-2/6 object-cover" />
           <span class="ml-1 text-[13px] leading-[17px] font-medium whitespace-nowrap text-[#3f464d]">{v.note}</span>
         </div>
       </>
@@ -184,7 +200,7 @@ const liveBars = [4, 9, 14, 8, 16, 11, 6];
         <ul class="absolute top-3 left-6 flex w-[400px] flex-col gap-3.5">
           {f.timeline.map((item) => (
             <li class={`${glass} relative flex items-center gap-3 px-3.5 py-3`} data-ji>
-              <Image src={getImage(item.avatar)} alt="" width={32} height={32} densities={[1, 2]} class="size-8 shrink-0 rounded-full border border-ink-2/6 object-cover" />
+              <Image {...bcmsImageDraw(item.avatar, (bcmsOwn: any) => getImage(bcmsOwn), { width: 32, height: 32 })} alt="" width={32} height={32} densities={[1, 2]} class="size-8 shrink-0 rounded-full border border-ink-2/6 object-cover" />
               <span class="min-w-0 flex-1">
                 <span class="block font-mono text-[10px] leading-[13px] font-medium tracking-[0.06em] text-subtle uppercase">{item.tag}</span>
                 <span class="mt-[3px] block text-sm leading-[18px] font-medium text-ink-2">{item.title}</span>
