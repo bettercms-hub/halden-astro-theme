@@ -62,7 +62,8 @@
                   "origin": {
                     "file": "src/config/site.ts",
                     "path": "siteConfig.nav.pagesLabel"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "pages",
@@ -202,7 +203,8 @@
                     "file": "src/config/site.ts",
                     "path": "siteConfig.nav.pages"
                   },
-                  "min": 1
+                  "min": 1,
+                  "required": true
                 },
                 {
                   "name": "main",
@@ -339,7 +341,8 @@
                     "file": "src/config/site.ts",
                     "path": "siteConfig.nav.main"
                   },
-                  "min": 1
+                  "min": 1,
+                  "required": true
                 }
               ],
               "decision": {
@@ -427,7 +430,8 @@
                         "member": "variant"
                       }
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "label",
@@ -512,7 +516,8 @@
                   "origin": {
                     "file": "src/config/site.ts",
                     "path": "siteConfig.cta.href"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -565,7 +570,8 @@
               "origin": {
                 "file": "src/config/site.ts",
                 "path": "siteConfig.name"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -613,7 +619,8 @@
               ]
             },
             "usedBy": 1
-          }
+          },
+          "required": true
         },
         {
           "name": "links",
@@ -694,7 +701,8 @@
                   ]
                 },
                 "usedBy": 11
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -724,7 +732,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "label2",
@@ -735,7 +744,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ]
         },
@@ -759,7 +769,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ]
         }
@@ -997,7 +1008,8 @@
                     "file": "src/config/site.ts",
                     "path": "siteConfig.footer.columns"
                   },
-                  "min": 1
+                  "min": 1,
+                  "required": true
                 },
                 {
                   "name": "copyright",
@@ -1030,7 +1042,8 @@
                   "origin": {
                     "file": "src/config/site.ts",
                     "path": "siteConfig.footer.copyright"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "credit",
@@ -1079,7 +1092,8 @@
                       "origin": {
                         "file": "src/config/site.ts",
                         "path": "siteConfig.footer.credit.label"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "href",
@@ -1118,7 +1132,8 @@
                       "origin": {
                         "file": "src/config/site.ts",
                         "path": "siteConfig.footer.credit.href"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -1202,7 +1217,8 @@
               "origin": {
                 "file": "src/config/site.ts",
                 "path": "siteConfig.name"
-              }
+              },
+              "required": true
             },
             {
               "name": "socials",
@@ -1333,7 +1349,8 @@
                 "file": "src/config/site.ts",
                 "path": "siteConfig.socials"
               },
-              "min": 1
+              "min": 1,
+              "required": true
             },
             {
               "name": "email",
@@ -1373,7 +1390,8 @@
               "origin": {
                 "file": "src/config/site.ts",
                 "path": "siteConfig.email"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -1421,7 +1439,8 @@
               ]
             },
             "usedBy": 1
-          }
+          },
+          "required": true
         }
       ]
     },
@@ -1480,7 +1499,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "hero.image"
-              }
+              },
+              "required": true
             },
             {
               "name": "titleStart",
@@ -1561,7 +1581,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "hero.titleEnd"
-              }
+              },
+              "required": true
             },
             {
               "name": "titleLine2",
@@ -1601,7 +1622,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "hero.titleLine2"
-              }
+              },
+              "required": true
             },
             {
               "name": "description",
@@ -1638,7 +1660,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "hero.description"
-              }
+              },
+              "required": true
             },
             {
               "name": "primary",
@@ -1819,7 +1842,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "hero.primary.href"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -2018,7 +2042,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "hero.secondary.href"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -2075,7 +2100,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "hero.flow.note"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "inputs",
@@ -2236,7 +2262,8 @@
                     "file": "src/config/pages/home.ts",
                     "path": "hero.flow.inputs"
                   },
-                  "min": 1
+                  "min": 1,
+                  "required": true
                 },
                 {
                   "name": "steps",
@@ -2396,7 +2423,8 @@
                     "file": "src/config/pages/home.ts",
                     "path": "hero.flow.steps"
                   },
-                  "min": 1
+                  "min": 1,
+                  "required": true
                 },
                 {
                   "name": "outputs",
@@ -2557,7 +2585,8 @@
                     "file": "src/config/pages/home.ts",
                     "path": "hero.flow.outputs"
                   },
-                  "min": 1
+                  "min": 1,
+                  "required": true
                 },
                 {
                   "name": "call",
@@ -2602,7 +2631,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "hero.flow.call.name"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "status",
@@ -2642,7 +2672,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "hero.flow.call.status"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "live",
@@ -2682,7 +2713,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "hero.flow.call.live"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "message",
@@ -2720,7 +2752,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "hero.flow.call.message"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "replies",
@@ -2805,7 +2838,8 @@
                         "file": "src/config/pages/home.ts",
                         "path": "hero.flow.call.replies"
                       },
-                      "min": 1
+                      "min": 1,
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -2857,7 +2891,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "hero.flow.label"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -2945,7 +2980,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.photos.reader"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "family",
@@ -2984,7 +3020,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.photos.family"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "hands",
@@ -3023,7 +3060,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.photos.hands"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "corridor",
@@ -3062,7 +3100,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.photos.corridor"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -3119,7 +3158,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.callLog.name"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "time",
@@ -3160,7 +3200,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.callLog.time"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "rows",
@@ -3286,7 +3327,8 @@
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.callLog.rows"
                   },
-                  "min": 1
+                  "min": 1,
+                  "required": true
                 }
               ],
               "decision": {
@@ -3343,7 +3385,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.insurance.title"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "date",
@@ -3383,7 +3426,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.insurance.date"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "badge",
@@ -3423,7 +3467,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.insurance.badge"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "plan",
@@ -3463,7 +3508,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.insurance.plan"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "member",
@@ -3503,7 +3549,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.insurance.member"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "status",
@@ -3543,7 +3590,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.insurance.status"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -3600,7 +3648,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.weekly.title"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "rows",
@@ -3768,7 +3817,8 @@
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.weekly.rows"
                   },
-                  "min": 1
+                  "min": 1,
+                  "required": true
                 }
               ],
               "decision": {
@@ -3825,7 +3875,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.refill.title"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "meta",
@@ -3865,7 +3916,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "resolved.refill.meta"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -3918,7 +3970,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "resolved.stat"
-              }
+              },
+              "required": true
             },
             {
               "name": "title",
@@ -3993,7 +4046,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "resolved.description"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -4089,7 +4143,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "results.eyebrow.tone"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "icon",
@@ -4220,7 +4275,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "results.eyebrow.label"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -4332,7 +4388,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "results.titleMuted"
-              }
+              },
+              "required": true
             },
             {
               "name": "quote",
@@ -4377,7 +4434,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "results.quote.before"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "highlight",
@@ -4414,7 +4472,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "results.quote.highlight"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "after",
@@ -4451,7 +4510,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "results.quote.after"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "name",
@@ -4491,7 +4551,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "results.quote.name"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "role",
@@ -4531,7 +4592,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "results.quote.role"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "image",
@@ -4574,7 +4636,8 @@
                     "file": "src/config/pages/home.ts",
                     "path": "results.quote.image"
                   },
-                  "altText": "field"
+                  "altText": "field",
+                  "required": true
                 }
               ],
               "decision": {
@@ -4755,7 +4818,8 @@
                 "file": "src/config/pages/home.ts",
                 "path": "results.stats"
               },
-              "min": 1
+              "min": 1,
+              "required": true
             }
           ],
           "decision": {
@@ -4851,7 +4915,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.eyebrow.tone"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "icon",
@@ -4982,7 +5047,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.eyebrow.label"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -5094,7 +5160,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "jobs.titleMuted"
-              }
+              },
+              "required": true
             },
             {
               "name": "description",
@@ -5132,7 +5199,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "jobs.description"
-              }
+              },
+              "required": true
             },
             {
               "name": "items",
@@ -5300,7 +5368,8 @@
                 "file": "src/config/pages/home.ts",
                 "path": "jobs.items"
               },
-              "min": 1
+              "min": 1,
+              "required": true
             },
             {
               "name": "tabsLabel",
@@ -5340,7 +5409,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "jobs.tabsLabel"
-              }
+              },
+              "required": true
             },
             {
               "name": "live",
@@ -5380,7 +5450,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "jobs.live"
-              }
+              },
+              "required": true
             },
             {
               "name": "answer",
@@ -5471,7 +5542,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.answer.channels"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "live",
@@ -5511,7 +5583,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.answer.live"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "header",
@@ -5556,7 +5629,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.answer.header.title"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "meta",
@@ -5596,7 +5670,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.answer.header.meta"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -5818,7 +5893,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.answer.conversations"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -5874,7 +5950,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.schedule.doctorAvatar"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "calendar",
@@ -5914,7 +5991,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.schedule.calendar"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "synced",
@@ -5954,7 +6032,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.schedule.synced"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "days",
@@ -6044,7 +6123,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.schedule.days"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "times",
@@ -6135,7 +6215,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.schedule.times"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "patientAvatar",
@@ -6174,7 +6255,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.schedule.patientAvatar"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "quote",
@@ -6214,7 +6296,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.schedule.quote"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "booked",
@@ -6259,7 +6342,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.schedule.booked.title"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "meta",
@@ -6299,7 +6383,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.schedule.booked.meta"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "status",
@@ -6339,7 +6424,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.schedule.booked.status"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -6391,7 +6477,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.schedule.sms"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -6452,7 +6539,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.verify.patient.avatar"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "name",
@@ -6492,7 +6580,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.verify.patient.name"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "plan",
@@ -6532,7 +6621,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.verify.patient.plan"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "status",
@@ -6572,7 +6662,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.verify.patient.status"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -6715,7 +6806,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.verify.rows"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "timer",
@@ -6755,7 +6847,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.verify.timer"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "payer",
@@ -6800,7 +6893,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.verify.payer.label"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "status",
@@ -6840,7 +6934,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.verify.payer.status"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -6892,7 +6987,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.verify.note"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -7220,7 +7316,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "jobs.followUp.timeline"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "phone",
@@ -7265,7 +7362,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.followUp.phone.sender"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "incoming",
@@ -7303,7 +7401,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.followUp.phone.incoming"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "reply",
@@ -7343,7 +7442,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.followUp.phone.reply"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "confirmed",
@@ -7383,7 +7483,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "jobs.followUp.phone.confirmed"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -7503,7 +7604,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "platform.eyebrow.tone"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "icon",
@@ -7634,7 +7736,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "platform.eyebrow.label"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -7743,7 +7846,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "platform.description"
-              }
+              },
+              "required": true
             },
             {
               "name": "cards",
@@ -7793,7 +7897,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.records.record"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "doctor",
@@ -7837,7 +7942,8 @@
                           "origin": {
                             "file": "src/config/pages/home.ts",
                             "path": "platform.cards.records.doctor.avatar"
-                          }
+                          },
+                          "required": true
                         },
                         {
                           "name": "name",
@@ -7877,7 +7983,8 @@
                           "origin": {
                             "file": "src/config/pages/home.ts",
                             "path": "platform.cards.records.doctor.name"
-                          }
+                          },
+                          "required": true
                         },
                         {
                           "name": "time",
@@ -7917,7 +8024,8 @@
                           "origin": {
                             "file": "src/config/pages/home.ts",
                             "path": "platform.cards.records.doctor.time"
-                          }
+                          },
+                          "required": true
                         }
                       ],
                       "decision": {
@@ -7969,7 +8077,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.records.notes"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "title",
@@ -8009,7 +8118,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.records.title"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "description",
@@ -8046,7 +8156,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.records.description"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -8103,7 +8214,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.language.code"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "quote",
@@ -8143,7 +8255,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.language.quote"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "meta",
@@ -8183,7 +8296,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.language.meta"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "title",
@@ -8223,7 +8337,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.language.title"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "description",
@@ -8260,7 +8375,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.language.description"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -8321,7 +8437,8 @@
                           "origin": {
                             "file": "src/config/pages/home.ts",
                             "path": "platform.cards.handoff.person.avatar"
-                          }
+                          },
+                          "required": true
                         },
                         {
                           "name": "name",
@@ -8361,7 +8478,8 @@
                           "origin": {
                             "file": "src/config/pages/home.ts",
                             "path": "platform.cards.handoff.person.name"
-                          }
+                          },
+                          "required": true
                         },
                         {
                           "name": "topic",
@@ -8401,7 +8519,8 @@
                           "origin": {
                             "file": "src/config/pages/home.ts",
                             "path": "platform.cards.handoff.person.topic"
-                          }
+                          },
+                          "required": true
                         }
                       ],
                       "decision": {
@@ -8453,7 +8572,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.handoff.summary"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "status",
@@ -8493,7 +8613,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.handoff.status"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "title",
@@ -8533,7 +8654,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.handoff.title"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "description",
@@ -8570,7 +8692,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.handoff.description"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -8627,7 +8750,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.log.heading"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "calls",
@@ -8876,7 +9000,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.log.calls"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "title",
@@ -8916,7 +9041,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.log.title"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "description",
@@ -8953,7 +9079,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.log.description"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -9014,7 +9141,8 @@
                           "origin": {
                             "file": "src/config/pages/home.ts",
                             "path": "platform.cards.rules.doctor.avatar"
-                          }
+                          },
+                          "required": true
                         },
                         {
                           "name": "name",
@@ -9054,7 +9182,8 @@
                           "origin": {
                             "file": "src/config/pages/home.ts",
                             "path": "platform.cards.rules.doctor.name"
-                          }
+                          },
+                          "required": true
                         },
                         {
                           "name": "time",
@@ -9094,7 +9223,8 @@
                           "origin": {
                             "file": "src/config/pages/home.ts",
                             "path": "platform.cards.rules.doctor.time"
-                          }
+                          },
+                          "required": true
                         }
                       ],
                       "decision": {
@@ -9146,7 +9276,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.rules.filled"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "title",
@@ -9186,7 +9317,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.rules.title"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "description",
@@ -9224,7 +9356,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.rules.description"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -9281,7 +9414,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.safety.quote"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "line",
@@ -9326,7 +9460,8 @@
                           "origin": {
                             "file": "src/config/pages/home.ts",
                             "path": "platform.cards.safety.line.name"
-                          }
+                          },
+                          "required": true
                         },
                         {
                           "name": "status",
@@ -9366,7 +9501,8 @@
                           "origin": {
                             "file": "src/config/pages/home.ts",
                             "path": "platform.cards.safety.line.status"
-                          }
+                          },
+                          "required": true
                         }
                       ],
                       "decision": {
@@ -9418,7 +9554,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.safety.title"
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "description",
@@ -9456,7 +9593,8 @@
                       "origin": {
                         "file": "src/config/pages/home.ts",
                         "path": "platform.cards.safety.description"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -9576,7 +9714,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "security.eyebrow.tone"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "icon",
@@ -9707,7 +9846,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "security.eyebrow.label"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -9819,7 +9959,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "security.titleAccent"
-              }
+              },
+              "required": true
             },
             {
               "name": "steps",
@@ -10288,7 +10429,8 @@
                 "file": "src/config/pages/home.ts",
                 "path": "security.steps"
               },
-              "min": 1
+              "min": 1,
+              "required": true
             },
             {
               "name": "tabsLabel",
@@ -10328,7 +10470,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "security.tabsLabel"
-              }
+              },
+              "required": true
             },
             {
               "name": "cta",
@@ -10407,7 +10550,8 @@
                         "member": "variant"
                       }
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "label",
@@ -10492,7 +10636,8 @@
                   "origin": {
                     "file": "src/config/pages/home.ts",
                     "path": "security.cta.href"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -10542,7 +10687,8 @@
               "origin": {
                 "file": "src/config/pages/home.ts",
                 "path": "security.statsLabel"
-              }
+              },
+              "required": true
             },
             {
               "name": "stats",
@@ -10709,7 +10855,8 @@
                 "file": "src/config/pages/home.ts",
                 "path": "security.stats"
               },
-              "min": 1
+              "min": 1,
+              "required": true
             }
           ],
           "decision": {
@@ -10806,7 +10953,8 @@
                           "violet",
                           "white"
                         ]
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "icon",
@@ -10929,7 +11077,8 @@
                           ]
                         },
                         "usedBy": 4
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -11034,7 +11183,8 @@
                       ]
                     },
                     "usedBy": 4
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "description",
@@ -11068,7 +11218,8 @@
                       "markup": false
                     },
                     "usedBy": 4
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -11207,7 +11358,8 @@
                 },
                 "usedBy": 4
               },
-              "min": 1
+              "min": 1,
+              "required": true
             }
           ],
           "decision": {
@@ -11380,7 +11532,8 @@
               "origin": {
                 "file": "src/config/pages/shared.ts",
                 "path": "ctaBand.image"
-              }
+              },
+              "required": true
             },
             {
               "name": "eyebrow",
@@ -11444,7 +11597,8 @@
                   "origin": {
                     "file": "src/config/pages/shared.ts",
                     "path": "ctaBand.eyebrow.tone"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "icon",
@@ -11575,7 +11729,8 @@
                   "origin": {
                     "file": "src/config/pages/shared.ts",
                     "path": "ctaBand.eyebrow.label"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -11684,7 +11839,8 @@
               "origin": {
                 "file": "src/config/pages/shared.ts",
                 "path": "ctaBand.description"
-              }
+              },
+              "required": true
             },
             {
               "name": "primary",
@@ -11760,7 +11916,8 @@
                         "member": "variant"
                       }
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "label",
@@ -11845,7 +12002,8 @@
                   "origin": {
                     "file": "src/config/pages/shared.ts",
                     "path": "ctaBand.primary.href"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -11937,7 +12095,8 @@
                         "member": "variant"
                       }
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "label",
@@ -12022,7 +12181,8 @@
                   "origin": {
                     "file": "src/config/pages/shared.ts",
                     "path": "ctaBand.secondary.href"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -14257,7 +14417,8 @@
               ]
             },
             "usedBy": 2
-          }
+          },
+          "required": true
         },
         {
           "name": "title",
@@ -14294,7 +14455,8 @@
               ]
             },
             "usedBy": 2
-          }
+          },
+          "required": true
         },
         {
           "name": "description",
@@ -14328,7 +14490,8 @@
               "several": true
             },
             "usedBy": 2
-          }
+          },
+          "required": true
         },
         {
           "name": "cta",
@@ -14500,7 +14663,8 @@
                   ]
                 },
                 "usedBy": 2
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -14614,7 +14778,8 @@
                   "origin": {
                     "file": "src/config/pages/security.ts",
                     "path": "standards.eyebrow.tone"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "icon",
@@ -14745,7 +14910,8 @@
                   "origin": {
                     "file": "src/config/pages/security.ts",
                     "path": "standards.eyebrow.label"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -14821,7 +14987,8 @@
               "origin": {
                 "file": "src/config/pages/security.ts",
                 "path": "standards.title"
-              }
+              },
+              "required": true
             },
             {
               "name": "titleMuted",
@@ -14862,7 +15029,8 @@
               "origin": {
                 "file": "src/config/pages/security.ts",
                 "path": "standards.titleMuted"
-              }
+              },
+              "required": true
             },
             {
               "name": "items",
@@ -14994,7 +15162,8 @@
                 "file": "src/config/pages/security.ts",
                 "path": "standards.items"
               },
-              "min": 1
+              "min": 1,
+              "required": true
             }
           ],
           "decision": {
@@ -15090,7 +15259,8 @@
                   "origin": {
                     "file": "src/config/pages/security.ts",
                     "path": "privacy.eyebrow.tone"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "icon",
@@ -15221,7 +15391,8 @@
                   "origin": {
                     "file": "src/config/pages/security.ts",
                     "path": "privacy.eyebrow.label"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -15297,7 +15468,8 @@
               "origin": {
                 "file": "src/config/pages/security.ts",
                 "path": "privacy.title"
-              }
+              },
+              "required": true
             },
             {
               "name": "titleAccent",
@@ -15338,7 +15510,8 @@
               "origin": {
                 "file": "src/config/pages/security.ts",
                 "path": "privacy.titleAccent"
-              }
+              },
+              "required": true
             },
             {
               "name": "steps",
@@ -15823,7 +15996,8 @@
                 "file": "src/config/pages/security.ts",
                 "path": "privacy.steps"
               },
-              "min": 1
+              "min": 1,
+              "required": true
             },
             {
               "name": "tabsLabel",
@@ -15863,7 +16037,8 @@
               "origin": {
                 "file": "src/config/pages/security.ts",
                 "path": "privacy.tabsLabel"
-              }
+              },
+              "required": true
             },
             {
               "name": "cta",
@@ -15942,7 +16117,8 @@
                         "member": "variant"
                       }
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "label",
@@ -16026,7 +16202,8 @@
                   "origin": {
                     "file": "src/config/pages/security.ts",
                     "path": "privacy.cta.href"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -16076,7 +16253,8 @@
               "origin": {
                 "file": "src/config/pages/security.ts",
                 "path": "privacy.note"
-              }
+              },
+              "required": true
             },
             {
               "name": "stats",
@@ -16205,7 +16383,8 @@
                 "file": "src/config/pages/security.ts",
                 "path": "privacy.stats"
               },
-              "min": 1
+              "min": 1,
+              "required": true
             }
           ],
           "decision": {
@@ -16301,7 +16480,8 @@
                   "origin": {
                     "file": "src/config/pages/security.ts",
                     "path": "compliance.eyebrow.tone"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "icon",
@@ -16432,7 +16612,8 @@
                   "origin": {
                     "file": "src/config/pages/security.ts",
                     "path": "compliance.eyebrow.label"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -16508,7 +16689,8 @@
               "origin": {
                 "file": "src/config/pages/security.ts",
                 "path": "compliance.title"
-              }
+              },
+              "required": true
             },
             {
               "name": "titleMuted",
@@ -16549,7 +16731,8 @@
               "origin": {
                 "file": "src/config/pages/security.ts",
                 "path": "compliance.titleMuted"
-              }
+              },
+              "required": true
             },
             {
               "name": "description",
@@ -16587,7 +16770,8 @@
               "origin": {
                 "file": "src/config/pages/security.ts",
                 "path": "compliance.description"
-              }
+              },
+              "required": true
             },
             {
               "name": "items",
@@ -16714,7 +16898,8 @@
                 "file": "src/config/pages/security.ts",
                 "path": "compliance.items"
               },
-              "min": 1
+              "min": 1,
+              "required": true
             }
           ],
           "decision": {
@@ -16753,7 +16938,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "title",
@@ -16764,7 +16950,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "description",
@@ -16775,7 +16962,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "primary",
@@ -16791,7 +16979,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -16815,7 +17004,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -16852,7 +17042,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -16871,7 +17062,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "description",
@@ -16882,7 +17074,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "labels",
@@ -16898,7 +17091,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "prev",
@@ -16909,7 +17103,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "next",
@@ -16920,7 +17115,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -16963,7 +17159,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -16992,7 +17189,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17011,7 +17209,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "viewAll",
@@ -17027,7 +17226,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17051,7 +17251,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17088,7 +17289,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17107,7 +17309,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "highlight",
@@ -17118,7 +17321,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "photos",
@@ -17142,7 +17346,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -17171,7 +17376,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17203,7 +17409,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -17232,7 +17439,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17251,7 +17459,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "titleMuted",
@@ -17262,7 +17471,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "items",
@@ -17297,7 +17507,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -17321,7 +17532,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "share",
@@ -17345,7 +17557,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "copyLink",
@@ -17361,7 +17574,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17380,7 +17594,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "related",
@@ -17401,7 +17616,8 @@
                         "rule": "bind",
                         "fingerprint": "",
                         "titleBy": "measured"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -17420,7 +17636,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "viewAll",
@@ -17436,7 +17653,8 @@
                         "rule": "bind",
                         "fingerprint": "",
                         "titleBy": "measured"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -17455,7 +17673,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17492,7 +17711,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "description",
@@ -17503,7 +17723,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17522,7 +17743,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "latestTitle",
@@ -17533,7 +17755,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "loadMore",
@@ -17544,7 +17767,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "empty",
@@ -17555,7 +17779,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "newsletter",
@@ -17571,7 +17796,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "description",
@@ -17582,7 +17808,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "label",
@@ -17593,7 +17820,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "success",
@@ -17604,7 +17832,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "error",
@@ -17615,7 +17844,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17647,7 +17877,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -17671,7 +17902,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "intro",
@@ -17687,7 +17919,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17743,7 +17976,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "labels",
@@ -17759,7 +17993,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -17815,7 +18050,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -17839,7 +18075,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "description",
@@ -17850,7 +18087,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "items",
@@ -17885,7 +18123,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -17909,7 +18148,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "titleMuted",
@@ -17920,7 +18160,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "description",
@@ -17931,7 +18172,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             },
             {
               "name": "items",
@@ -18012,7 +18254,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -18031,7 +18274,8 @@
             "rule": "bind",
             "fingerprint": "",
             "titleBy": "measured"
-          }
+          },
+          "required": true
         },
         {
           "name": "pricing",
@@ -18058,7 +18302,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "description",
@@ -18069,7 +18314,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "cta",
@@ -18085,7 +18331,8 @@
                         "rule": "bind",
                         "fingerprint": "",
                         "titleBy": "measured"
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -18124,7 +18371,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "description",
@@ -18135,7 +18383,8 @@
                     "rule": "bind",
                     "fingerprint": "",
                     "titleBy": "measured"
-                  }
+                  },
+                  "required": true
                 }
               ],
               "decision": {
@@ -18178,7 +18427,8 @@
                 "rule": "bind",
                 "fingerprint": "",
                 "titleBy": "measured"
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
