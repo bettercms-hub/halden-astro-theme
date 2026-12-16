@@ -968,7 +968,8 @@
                 "rule": "bind",
                 "titleBy": "measured",
                 "fingerprint": ""
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -992,7 +993,8 @@
                 "rule": "bind",
                 "titleBy": "measured",
                 "fingerprint": ""
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -1011,7 +1013,8 @@
             "rule": "bind",
             "titleBy": "measured",
             "fingerprint": ""
-          }
+          },
+          "required": true
         }
       ],
       "layouts": [
@@ -1281,7 +1284,8 @@
                     "declared": {
                       "kind": "unknown"
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "credit",
@@ -11191,7 +11195,8 @@
                             "white"
                           ]
                         }
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "icon",
@@ -11314,7 +11319,8 @@
                           "kind": "string"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "decision": {
@@ -11381,7 +11387,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 16,
@@ -11418,7 +11425,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 120,
@@ -11452,7 +11460,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 }
               ],
               "decision": {
@@ -11589,7 +11598,8 @@
                     "answer"
                   ]
                 }
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -11762,7 +11772,8 @@
                 "declared": {
                   "kind": "unknown"
                 }
-              }
+              },
+              "required": true
             },
             {
               "name": "eyebrow",
@@ -11826,7 +11837,8 @@
                         "white"
                       ]
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "icon",
@@ -11957,7 +11969,8 @@
                       "kind": "string"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 }
               ],
               "origin": {
@@ -12028,7 +12041,8 @@
                   "kind": "unknown"
                 }
               },
-              "maxLevel": "warning"
+              "maxLevel": "warning",
+              "required": true
             },
             {
               "max": 150,
@@ -12065,7 +12079,8 @@
                   "kind": "unknown"
                 }
               },
-              "maxLevel": "warning"
+              "maxLevel": "warning",
+              "required": true
             },
             {
               "name": "primary",
@@ -12141,7 +12156,8 @@
                       ]
                     }
                   },
-                  "labelField": "label"
+                  "labelField": "label",
+                  "required": true
                 },
                 {
                   "max": 20,
@@ -12185,7 +12201,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "name": "href",
@@ -12225,7 +12242,8 @@
                     "declared": {
                       "kind": "string"
                     }
-                  }
+                  },
+                  "required": true
                 }
               ],
               "origin": {
@@ -12317,7 +12335,8 @@
                       ]
                     }
                   },
-                  "labelField": "label"
+                  "labelField": "label",
+                  "required": true
                 },
                 {
                   "max": 16,
@@ -12361,7 +12380,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "name": "href",
@@ -12401,7 +12421,8 @@
                     "declared": {
                       "kind": "string"
                     }
-                  }
+                  },
+                  "required": true
                 }
               ],
               "origin": {
@@ -14825,7 +14846,8 @@
                   "kind": "string"
                 }
               },
-              "maxLevel": "warning"
+              "maxLevel": "warning",
+              "required": true
             },
             {
               "name": "href",
@@ -14860,7 +14882,8 @@
                 "declared": {
                   "kind": "string"
                 }
-              }
+              },
+              "required": true
             }
           ],
           "decision": {
@@ -19190,7 +19213,8 @@
                   "kind": "unknown"
                 }
               },
-              "maxLevel": "warning"
+              "maxLevel": "warning",
+              "required": true
             },
             {
               "max": 220,
@@ -19227,7 +19251,8 @@
                   "kind": "unknown"
                 }
               },
-              "maxLevel": "warning"
+              "maxLevel": "warning",
+              "required": true
             },
             {
               "name": "cta",
@@ -19303,7 +19328,8 @@
                       ]
                     }
                   },
-                  "labelField": "label"
+                  "labelField": "label",
+                  "required": true
                 },
                 {
                   "max": 20,
@@ -19347,7 +19373,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "name": "href",
@@ -19387,7 +19414,8 @@
                     "declared": {
                       "kind": "string"
                     }
-                  }
+                  },
+                  "required": true
                 }
               ],
               "origin": {
@@ -19500,7 +19528,8 @@
                             "white"
                           ]
                         }
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "icon",
@@ -19631,7 +19660,8 @@
                           "kind": "string"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -19703,7 +19733,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 50,
@@ -19744,7 +19775,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 240,
@@ -19783,7 +19815,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 }
               ],
               "origin": {
@@ -19981,7 +20014,8 @@
                 "declared": {
                   "kind": "unknown"
                 }
-              }
+              },
+              "required": true
             },
             {
               "max": 20,
@@ -20021,7 +20055,8 @@
                   "kind": "unknown"
                 }
               },
-              "maxLevel": "warning"
+              "maxLevel": "warning",
+              "required": true
             },
             {
               "max": 16,
@@ -20061,7 +20096,8 @@
                   "kind": "unknown"
                 }
               },
-              "maxLevel": "warning"
+              "maxLevel": "warning",
+              "required": true
             },
             {
               "name": "answer",
@@ -20152,7 +20188,8 @@
                     "declared": {
                       "kind": "unknown"
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "max": 12,
@@ -20192,7 +20229,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 40,
@@ -20232,7 +20270,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 32,
@@ -20272,7 +20311,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "name": "conversations",
@@ -20473,7 +20513,8 @@
                     "declared": {
                       "kind": "unknown"
                     }
-                  }
+                  },
+                  "required": true
                 }
               ],
               "origin": {
@@ -20563,7 +20604,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 16,
@@ -20603,7 +20645,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "name": "days",
@@ -20693,7 +20736,8 @@
                     "declared": {
                       "kind": "unknown"
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "times",
@@ -20784,7 +20828,8 @@
                     "declared": {
                       "kind": "unknown"
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "quoteAvatar",
@@ -20857,7 +20902,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "name": "booking",
@@ -20935,7 +20981,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "max": 60,
@@ -20975,7 +21022,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "max": 12,
@@ -21015,7 +21063,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -21067,7 +21116,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 }
               ],
               "origin": {
@@ -21157,7 +21207,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 50,
@@ -21197,7 +21248,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 16,
@@ -21237,7 +21289,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "name": "rows",
@@ -21367,7 +21420,8 @@
                     "declared": {
                       "kind": "unknown"
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "max": 32,
@@ -21407,7 +21461,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "name": "api",
@@ -21452,7 +21507,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "max": 12,
@@ -21492,7 +21548,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -21544,7 +21601,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 }
               ],
               "origin": {
@@ -21863,7 +21921,8 @@
                     "declared": {
                       "kind": "unknown"
                     }
-                  }
+                  },
+                  "required": true
                 },
                 {
                   "name": "phone",
@@ -21908,7 +21967,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "max": 70,
@@ -21946,7 +22006,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "max": 12,
@@ -21986,7 +22047,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "max": 32,
@@ -22026,7 +22088,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -22151,7 +22214,8 @@
                             "white"
                           ]
                         }
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "icon",
@@ -22282,7 +22346,8 @@
                           "kind": "string"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -22354,7 +22419,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 160,
@@ -22392,7 +22458,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 }
               ],
               "origin": {
@@ -22656,7 +22723,8 @@
                 "declared": {
                   "kind": "unknown"
                 }
-              }
+              },
+              "required": true
             },
             {
               "name": "art",
@@ -22706,7 +22774,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "name": "person",
@@ -22784,7 +22853,8 @@
                               "kind": "unknown"
                             }
                           },
-                          "maxLevel": "warning"
+                          "maxLevel": "warning",
+                          "required": true
                         },
                         {
                           "max": 20,
@@ -22824,7 +22894,8 @@
                               "kind": "unknown"
                             }
                           },
-                          "maxLevel": "warning"
+                          "maxLevel": "warning",
+                          "required": true
                         }
                       ],
                       "origin": {
@@ -22876,7 +22947,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -22933,7 +23005,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "max": 60,
@@ -22973,7 +23046,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "max": 60,
@@ -23013,7 +23087,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -23108,7 +23183,8 @@
                               "kind": "unknown"
                             }
                           },
-                          "maxLevel": "warning"
+                          "maxLevel": "warning",
+                          "required": true
                         },
                         {
                           "max": 28,
@@ -23148,7 +23224,8 @@
                               "kind": "unknown"
                             }
                           },
-                          "maxLevel": "warning"
+                          "maxLevel": "warning",
+                          "required": true
                         }
                       ],
                       "origin": {
@@ -23200,7 +23277,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "max": 12,
@@ -23240,7 +23318,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -23297,7 +23376,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "name": "rows",
@@ -23505,7 +23585,8 @@
                         "declared": {
                           "kind": "unknown"
                         }
-                      }
+                      },
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -23616,7 +23697,8 @@
                         "declared": {
                           "kind": "unknown"
                         }
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "max": 12,
@@ -23656,7 +23738,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "name": "person",
@@ -23734,7 +23817,8 @@
                               "kind": "unknown"
                             }
                           },
-                          "maxLevel": "warning"
+                          "maxLevel": "warning",
+                          "required": true
                         },
                         {
                           "max": 20,
@@ -23774,7 +23858,8 @@
                               "kind": "unknown"
                             }
                           },
-                          "maxLevel": "warning"
+                          "maxLevel": "warning",
+                          "required": true
                         }
                       ],
                       "origin": {
@@ -23826,7 +23911,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -23883,7 +23969,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "max": 16,
@@ -23923,7 +24010,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     },
                     {
                       "max": 24,
@@ -23963,7 +24051,8 @@
                           "kind": "unknown"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -24088,7 +24177,8 @@
                             "white"
                           ]
                         }
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "icon",
@@ -24219,7 +24309,8 @@
                           "kind": "string"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -24291,7 +24382,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 24,
@@ -24332,7 +24424,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 180,
@@ -24370,7 +24463,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 }
               ],
               "origin": {
@@ -24645,7 +24739,8 @@
                   "kind": "unknown"
                 }
               },
-              "maxLevel": "warning"
+              "maxLevel": "warning",
+              "required": true
             }
           ],
           "origin": {
@@ -24746,7 +24841,8 @@
                             "white"
                           ]
                         }
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "icon",
@@ -24877,7 +24973,8 @@
                           "kind": "string"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -24949,7 +25046,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 16,
@@ -24990,7 +25088,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 }
               ],
               "origin": {
@@ -25186,7 +25285,8 @@
                 "declared": {
                   "kind": "unknown"
                 }
-              }
+              },
+              "required": true
             }
           ],
           "origin": {
@@ -25287,7 +25387,8 @@
                             "white"
                           ]
                         }
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "icon",
@@ -25418,7 +25519,8 @@
                           "kind": "string"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -25490,7 +25592,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 24,
@@ -25531,7 +25634,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 },
                 {
                   "max": 180,
@@ -25570,7 +25674,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 }
               ],
               "origin": {
@@ -25855,7 +25960,8 @@
                 "declared": {
                   "kind": "unknown"
                 }
-              }
+              },
+              "required": true
             }
           ],
           "origin": {
@@ -25956,7 +26062,8 @@
                             "white"
                           ]
                         }
-                      }
+                      },
+                      "required": true
                     },
                     {
                       "name": "icon",
@@ -26087,7 +26194,8 @@
                           "kind": "string"
                         }
                       },
-                      "maxLevel": "warning"
+                      "maxLevel": "warning",
+                      "required": true
                     }
                   ],
                   "origin": {
@@ -26159,7 +26267,8 @@
                       "kind": "unknown"
                     }
                   },
-                  "maxLevel": "warning"
+                  "maxLevel": "warning",
+                  "required": true
                 }
               ],
               "origin": {
@@ -26387,7 +26496,8 @@
                 "declared": {
                   "kind": "unknown"
                 }
-              }
+              },
+              "required": true
             }
           ],
           "origin": {
