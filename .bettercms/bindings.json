@@ -472,69 +472,6 @@
       }
     },
     {
-      "id": "585ebe1829580674333dadd1dc8886d1086afcff",
-      "block": "script-text",
-      "file": "src/components/layout/MobileMenu.astro",
-      "line": 104,
-      "start": 5476,
-      "end": 5531,
-      "section": "header",
-      "path": "content.scriptText",
-      "by": "script",
-      "fingerprint": "fdcc0ef0ef1ce9a3911d5554aafd038b973b1199",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.774Z",
-      "added": "content.scriptText",
-      "rung": 1,
-      "undo": {
-        "sha": "d8409237b6a7c7523bf65ee68ad3402ef3d74c60",
-        "edits": [
-          {
-            "at": 5252,
-            "now": "bcmsInline(\"header\", \"content.scriptText\", \"Open menu\")",
-            "was": "\"Open menu\""
-          },
-          {
-            "at": 4019,
-            "now": "\nimport { bcmsInline } from \"@bettercms-ai/astro/inline\";",
-            "was": "\nimport { bcmsInline } from \"@bettercms-ai/astro/inline\";"
-          }
-        ]
-      }
-    },
-    {
-      "id": "05c2afe81363cd84b8b57036b433044485f01704",
-      "block": "script-text",
-      "file": "src/components/layout/MobileMenu.astro",
-      "line": 104,
-      "start": 5351,
-      "end": 5418,
-      "section": "header",
-      "path": "content.mobileMenu.scriptText",
-      "by": "script",
-      "fingerprint": "fdcc0ef0ef1ce9a3911d5554aafd038b973b1199",
-      "proof": {
-        "coverage": "pass",
-        "render": "skipped"
-      },
-      "at": "2026-12-16T18:55:37.775Z",
-      "added": "content.mobileMenu",
-      "rung": 1,
-      "undo": {
-        "sha": "d8409237b6a7c7523bf65ee68ad3402ef3d74c60",
-        "edits": [
-          {
-            "at": 5182,
-            "now": "bcmsInline(\"header\", \"content.mobileMenu.scriptText\", \"Close menu\")",
-            "was": "\"Close menu\""
-          }
-        ]
-      }
-    },
-    {
       "id": "f6363ba3850edbc47ab9e2334fb6d99f05bcdeaa",
       "block": "text",
       "file": "src/components/layout/MobileMenu.astro",
@@ -553,7 +490,7 @@
       "added": "content.mobileMenu.label",
       "rung": 1,
       "undo": {
-        "sha": "d8409237b6a7c7523bf65ee68ad3402ef3d74c60",
+        "sha": "8356b26509f789b1ad51f6718e704865d961e7a2",
         "edits": [
           {
             "at": 2908,
@@ -587,7 +524,7 @@
       "added": "content.mobileMenu.label2",
       "rung": 1,
       "undo": {
-        "sha": "d8409237b6a7c7523bf65ee68ad3402ef3d74c60",
+        "sha": "8356b26509f789b1ad51f6718e704865d961e7a2",
         "edits": [
           {
             "at": 2342,

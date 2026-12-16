@@ -705,17 +705,6 @@
           }
         },
         {
-          "name": "scriptText",
-          "title": "Script text",
-          "type": "text",
-          "decision": {
-            "by": "agent",
-            "rule": "bind",
-            "fingerprint": "",
-            "titleBy": "measured"
-          }
-        },
-        {
           "name": "mobileMenu",
           "title": "Mobile menu",
           "type": "group",
@@ -726,17 +715,6 @@
             "titleBy": "measured"
           },
           "fields": [
-            {
-              "name": "scriptText",
-              "title": "Script text",
-              "type": "text",
-              "decision": {
-                "by": "agent",
-                "rule": "bind",
-                "fingerprint": "",
-                "titleBy": "measured"
-              }
-            },
             {
               "name": "label",
               "title": "Label",
