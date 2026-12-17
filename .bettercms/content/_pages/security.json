@@ -1,0 +1,31 @@
+{
+  "id": "816c346c-759f-4c28-9cf0-d91a822e814e",
+  "slug": "security",
+  "title": "Security",
+  "blocks": [
+    {
+      "id": "pageHero",
+      "type": "section"
+    },
+    {
+      "id": "standards",
+      "type": "section"
+    },
+    {
+      "id": "privacy",
+      "type": "section"
+    },
+    {
+      "id": "compliance",
+      "type": "section"
+    },
+    {
+      "id": "faq",
+      "type": "section"
+    },
+    {
+      "id": "ctaBand",
+      "type": "section"
+    }
+  ]
+}

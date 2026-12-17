@@ -1,0 +1,11 @@
+{
+  "id": "ade3ff77-693c-4420-bd53-91538e91d8a5",
+  "slug": "privacy-policy",
+  "title": "Privacy Policy",
+  "blocks": [
+    {
+      "id": "legalPage",
+      "type": "section"
+    }
+  ]
+}

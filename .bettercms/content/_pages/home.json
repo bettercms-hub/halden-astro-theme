@@ -1,0 +1,39 @@
+{
+  "id": "9d39f243-f483-40f6-a35f-d530ecd79a40",
+  "slug": "home",
+  "title": "Home",
+  "blocks": [
+    {
+      "id": "hero",
+      "type": "section"
+    },
+    {
+      "id": "resolved",
+      "type": "section"
+    },
+    {
+      "id": "results",
+      "type": "section"
+    },
+    {
+      "id": "howItWorks",
+      "type": "section"
+    },
+    {
+      "id": "platform",
+      "type": "section"
+    },
+    {
+      "id": "security",
+      "type": "section"
+    },
+    {
+      "id": "faq",
+      "type": "section"
+    },
+    {
+      "id": "ctaBand",
+      "type": "section"
+    }
+  ]
+}

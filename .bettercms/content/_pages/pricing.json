@@ -1,0 +1,31 @@
+{
+  "id": "756576df-d46b-46e3-9f7d-7303ab1b05c3",
+  "slug": "pricing",
+  "title": "Pricing",
+  "blocks": [
+    {
+      "id": "pageHero",
+      "type": "section"
+    },
+    {
+      "id": "plans",
+      "type": "section"
+    },
+    {
+      "id": "compare",
+      "type": "section"
+    },
+    {
+      "id": "included",
+      "type": "section"
+    },
+    {
+      "id": "faq",
+      "type": "section"
+    },
+    {
+      "id": "ctaBand",
+      "type": "section"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "439be427-3892-4591-a101-f02cdaf7a531",
+  "slug": "blog",
+  "title": "Blog",
+  "blocks": [
+    {
+      "id": "blogHero",
+      "type": "section"
+    },
+    {
+      "id": "blogPosts",
+      "type": "section"
+    },
+    {
+      "id": "ctaBand",
+      "type": "section"
+    }
+  ]
+}

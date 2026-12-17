@@ -1,0 +1,11 @@
+{
+  "id": "257320fb-08a5-452b-b444-806db0b4e6ec",
+  "slug": "terms-of-service",
+  "title": "Terms Of Service",
+  "blocks": [
+    {
+      "id": "legalPage",
+      "type": "section"
+    }
+  ]
+}

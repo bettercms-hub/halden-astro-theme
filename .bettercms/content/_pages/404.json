@@ -1,0 +1,11 @@
+{
+  "id": "1b3a6ac6-f829-48f3-97cb-4ce72532babd",
+  "slug": "404",
+  "title": "404",
+  "blocks": [
+    {
+      "id": "page404",
+      "type": "section"
+    }
+  ]
+}

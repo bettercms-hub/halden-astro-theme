@@ -1,0 +1,35 @@
+{
+  "id": "9ea8f8da-d4cd-4226-a98a-c07b94df9a4b",
+  "slug": "about",
+  "title": "About",
+  "blocks": [
+    {
+      "id": "aboutHero",
+      "type": "section"
+    },
+    {
+      "id": "story",
+      "type": "section"
+    },
+    {
+      "id": "values",
+      "type": "section"
+    },
+    {
+      "id": "history",
+      "type": "section"
+    },
+    {
+      "id": "trustedBy",
+      "type": "section"
+    },
+    {
+      "id": "press",
+      "type": "section"
+    },
+    {
+      "id": "ctaBand",
+      "type": "section"
+    }
+  ]
+}

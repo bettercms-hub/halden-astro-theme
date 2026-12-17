@@ -1,0 +1,191 @@
+{
+  "id": "1-RseABUnc_LAssKv8Iqr",
+  "model": "blog",
+  "slug": "referral-faxes-read-and-booked",
+  "locale": null,
+  "data": {
+    "content": {
+      "body": [
+        {
+          "_key": "b1",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "s0",
+              "text": "Referrals still arrive by fax at most specialist clinics. Someone has to read each one, type it in and call the patient – and while the stack waits, patients book somewhere else.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "b3",
+          "_type": "block",
+          "style": "h2",
+          "anchor": {
+            "id": "whats-new"
+          },
+          "children": [
+            {
+              "_key": "s2",
+              "text": "What’s new",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "b5",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "s4",
+              "text": "Halden now connects to your eFax inbox. When a referral arrives, it reads the form, pulls out the details and gets the patient booked.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "b7",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "s6",
+              "text": "Reads patient details, reason for referral and the referring provider",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "b9",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "s8",
+              "text": "Matches the referral to the right provider and visit type",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "bb",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "sa",
+              "text": "Calls or texts the patient to book the first visit",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "bd",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "sc",
+              "text": "You stay in control",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "bf",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "se",
+              "text": "Anything unclear – a missing date of birth, a handwritten note it can’t read, an urgent flag – goes to your team with the fax attached. Nothing is booked without the rules you approved.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "embed0",
+          "_type": "component",
+          "values": {
+            "cite": "Referral coordinator, cardiology practice",
+            "children": "“The fax pile used to take a full morning. Now I only see the ones that need me.”"
+          },
+          "component": "Quote"
+        },
+        {
+          "_key": "m1-b1",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "s0",
+              "text": "Getting started",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "m1-b3",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "s2",
+              "text": "Referral reading is available on the Growth and Enterprise plans. Connect your eFax account in Settings, under Integrations, and choose which visit types can be booked automatically.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        }
+      ],
+      "date": "2026-09-30",
+      "tags": [
+        "Product",
+        "Referrals",
+        "Integrations"
+      ],
+      "image": {
+        "alt": "",
+        "src": "https://cdn.bettercms.ai/media/15e9eb04-0682-4986-9b09-cf5fc89e1d0c/referral-faxes-read-and-booked.png?v=1",
+        "fileName": "referral-faxes-read-and-booked.png"
+      },
+      "title": "Referral faxes, read and booked",
+      "author": {
+        "bio": "Jonah builds Halden’s EHR and fax integrations and has read more referral forms than he’d like.",
+        "name": "Jonah Lee",
+        "role": "Product Engineer"
+      },
+      "excerpt": "Halden now reads incoming eFax referrals and books the first visit.",
+      "category": "Product",
+      "subtitle": "Halden now reads incoming eFax referrals, matches them to the right provider and calls the patient to book the first visit.",
+      "readingTime": "3 min read"
+    }
+  }
+}

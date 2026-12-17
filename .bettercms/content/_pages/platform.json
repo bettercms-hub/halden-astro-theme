@@ -1,0 +1,43 @@
+{
+  "id": "b1955a1c-15b8-4e76-b05a-f54081c32766",
+  "slug": "platform",
+  "title": "Platform",
+  "blocks": [
+    {
+      "id": "platformHero",
+      "type": "section"
+    },
+    {
+      "id": "platformHowItWorks",
+      "type": "section"
+    },
+    {
+      "id": "features",
+      "type": "section"
+    },
+    {
+      "id": "integrations",
+      "type": "section"
+    },
+    {
+      "id": "setup",
+      "type": "section"
+    },
+    {
+      "id": "channels",
+      "type": "section"
+    },
+    {
+      "id": "testimonials",
+      "type": "section"
+    },
+    {
+      "id": "faq",
+      "type": "section"
+    },
+    {
+      "id": "ctaBand",
+      "type": "section"
+    }
+  ]
+}

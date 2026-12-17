@@ -1,0 +1,223 @@
+{
+  "id": "Cib2j7DIfwRMG5eDvQDuW",
+  "model": "blog",
+  "slug": "fill-same-day-cancellations-before-lunch",
+  "locale": null,
+  "data": {
+    "content": {
+      "body": [
+        {
+          "_key": "b1",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "s0",
+              "text": "A cancellation at 9 a.m. is an empty chair at 11 unless someone moves fast. Most front desks don’t have time to work through a waitlist by phone while the lobby fills up.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "b3",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "s2",
+              "text": "Keep a waitlist that is actually used",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "b5",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "s4",
+              "text": "Halden asks every caller who can’t get the slot they want whether they’d like an earlier one. Those patients go onto a waitlist with their preferred provider, times and visit type.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "b7",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "s6",
+              "text": "Ask on every booking call, not only when the schedule is full",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "b9",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "s8",
+              "text": "Store the provider, visit type and times that work",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "bb",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "sa",
+              "text": "Remove patients automatically once they are booked",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "bd",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "sc",
+              "text": "Text the right patients first",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "bf",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "se",
+              "text": "When a slot opens, Halden texts the best matches first – same provider, same visit type, nearest in time – and books the first patient who replies. Everyone else gets a short “this one’s gone” message.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "embed0",
+          "_type": "component",
+          "values": {
+            "cite": "Office manager, physical therapy clinic",
+            "children": "“Most of our gaps are filled before anyone at the desk even notices the cancellation.”"
+          },
+          "component": "Quote"
+        },
+        {
+          "_key": "m1-b1",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "s0",
+              "text": "The numbers after a month",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "embed1",
+          "_type": "component",
+          "values": {
+            "items": [
+              {
+                "label": "of same-day gaps refilled",
+                "value": "71%"
+              },
+              {
+                "label": "average time to refill",
+                "value": "14 min"
+              },
+              {
+                "label": "extra calls for the front desk",
+                "value": "0"
+              }
+            ]
+          },
+          "component": "Stats"
+        },
+        {
+          "_key": "m2-b1",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "s0",
+              "text": "What to copy",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "m2-b3",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "s2",
+              "text": "Set a cut-off – we suggest two hours before the visit – so patients have time to get there. And keep the text short: the time, the provider and a one-word reply to confirm.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        }
+      ],
+      "date": "2026-10-14",
+      "tags": [
+        "Playbook",
+        "Waitlist",
+        "Scheduling"
+      ],
+      "image": {
+        "alt": "",
+        "src": "https://cdn.bettercms.ai/media/163d3c6b-e733-4214-8737-022b88269487/fill-same-day-cancellations-before-lunch.png?v=1",
+        "fileName": "fill-same-day-cancellations-before-lunch.png"
+      },
+      "title": "Fill same-day cancellations before lunch",
+      "author": {
+        "bio": "Sam helps clinics get the most out of Halden after go-live, from waitlists to reporting.",
+        "name": "Sam Okafor",
+        "role": "Customer Success Lead"
+      },
+      "excerpt": "Turn cancelled slots into booked visits with an automatic waitlist.",
+      "category": "Playbooks",
+      "subtitle": "Turn cancelled slots into booked visits with an automatic waitlist that texts the right patients first.",
+      "readingTime": "5 min read"
+    }
+  }
+}
