@@ -1,0 +1,217 @@
+{
+  "id": "bq6AJxtk9eVV8PKwO7b7G",
+  "model": "blog",
+  "slug": "halden-now-speaks-30-languages",
+  "locale": null,
+  "data": {
+    "body": {
+      "html": "<p>One in five patients in the US speaks a language other than English at home. For many of them, calling the clinic means waiting for an interpreter line or giving up. Starting today, Halden answers them in their own language.</p><h2 id=\"how-it-works\">How it works</h2><p>The agent listens to the first few seconds of the call and picks up the caller’s language on its own. There is no “press 2 for Spanish” menu and no transfer.</p><ul><li>More than 30 languages, including Spanish, Mandarin, Arabic and Vietnamese</li><li>Switches mid-call if the caller changes language</li><li>Confirmation texts are sent in the caller’s language</li></ul><h2 id=\"what-stays-the-same\">What stays the same</h2><p>Your scripts, hand-off rules and booking logic don’t change. You write them once in English and Halden follows them in every language, so there is nothing new for your team to maintain.</p><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"summaries-your-team-can-read\">Summaries your team can read</h2><p>Every call summary and transcript is shown to your staff in English, with the original transcript one click away. When a call is handed to a person, the summary notes the caller’s language so the right staff member can pick it up.</p><h2 id=\"turning-it-on\">Turning it on</h2><p>Multi-language answering is on for every plan. You can limit it to the languages your clinic supports in Settings, under Languages.</p>",
+      "value": [
+        {
+          "_key": "XUBvsaSDiE7M",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "E8WivFdKx0VL",
+              "text": "One in five patients in the US speaks a language other than English at home. For many of them, calling the clinic means waiting for an interpreter line or giving up. Starting today, Halden answers them in their own language.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "spIiGSnIzylR",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "9R1yMIPph6nH",
+              "text": "How it works",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "uMmxD1VFslfy",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "fWa5i0gydK3C",
+              "text": "The agent listens to the first few seconds of the call and picks up the caller’s language on its own. There is no “press 2 for Spanish” menu and no transfer.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "XLEQYZjgTipj",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "jKirMTFUOCXm",
+              "text": "More than 30 languages, including Spanish, Mandarin, Arabic and Vietnamese",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "o7MpvifsdMFA",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "1v90HBXnS0fq",
+              "text": "Switches mid-call if the caller changes language",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "iIojciXK7XOc",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "tVXnSSCyCwm3",
+              "text": "Confirmation texts are sent in the caller’s language",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "j4O2xTUqfO3h",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "kL0Xz46MvkCW",
+              "text": "What stays the same",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "ZUta6GQy5t78",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "f7tkE3PAx10u",
+              "text": "Your scripts, hand-off rules and booking logic don’t change. You write them once in English and Halden follows them in every language, so there is nothing new for your team to maintain.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "wqRSLX9EA40M",
+          "_type": "bcmsBlock",
+          "fields": {
+            "source": "<Quote cite=\"Front-desk lead, community health centre\">“Half our callers prefer Spanish. Now they get booked on the first call instead of waiting for a call-back.”</Quote>"
+          },
+          "schemaKey": "builtin:site",
+          "schemaLabel": "Quote"
+        },
+        {
+          "_key": "gsj7szOjXbpy",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "7ID62DihRYj8",
+              "text": "Summaries your team can read",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "z59NcxRK82ms",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "DgwvJnQgtRtz",
+              "text": "Every call summary and transcript is shown to your staff in English, with the original transcript one click away. When a call is handed to a person, the summary notes the caller’s language so the right staff member can pick it up.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "X6V0Q9QMvWD7",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "Q6i3PVUN8fPL",
+              "text": "Turning it on",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "8k13Bw3qI7Cr",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "ZjlzTPnrWQ2A",
+              "text": "Multi-language answering is on for every plan. You can limit it to the languages your clinic supports in Settings, under Languages.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        }
+      ],
+      "format": "portable-text-1"
+    },
+    "date": "2026-10-28",
+    "tags": [
+      "Product",
+      "Languages",
+      "Access"
+    ],
+    "image": "../../assets/images/blog/halden-now-speaks-30-languages.png",
+    "title": "Halden now speaks 30+ languages",
+    "author": {
+      "nonRepeatable": {
+        "bio": "Theo leads the voice team at Halden and spends most Fridays listening to real patient calls.",
+        "name": "Theo Martin",
+        "role": "Product Manager"
+      }
+    },
+    "excerpt": "The agent detects a caller’s language and switches without a transfer.",
+    "category": "Product",
+    "imageAlt": "An older woman smiling on the phone at home",
+    "subtitle": "The agent now detects a caller’s language in the first few seconds and carries on in it – no menu, no transfer, no interpreter line.",
+    "readingTime": "4 min read"
+  }
+}
