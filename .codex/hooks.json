@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.bettercms/agent-check.mjs\"",
+            "commandWindows": "node .bettercms/agent-check.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
