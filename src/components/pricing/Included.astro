@@ -8,7 +8,7 @@ const s = included;
 const tiles = { sky: "bg-[#c8defb]", violet: "bg-violet-tint", mint: "bg-mint-tint", lime: "bg-lime-tint" } as const;
 ---
 
-<section class="bg-sky-tint py-20 lg:py-[120px]" aria-labelledby="included-title">
+<section data-bcms-block="included" class="bg-sky-tint py-20 lg:py-[120px]" aria-labelledby="included-title">
   <Container>
     <SectionIntro id="included-title" eyebrow={s.eyebrow} title={s.title} description={s.description} />
     <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">

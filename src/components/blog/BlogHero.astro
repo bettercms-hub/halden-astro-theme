@@ -12,7 +12,7 @@ const { posts } = Astro.props;
 const { hero } = blogPage;
 ---
 
-<section class="bg-surface pt-10 pb-14 lg:pt-20 lg:pb-[74px]">
+<section data-bcms-block="blog-hero" class="bg-surface pt-10 pb-14 lg:pt-20 lg:pb-[74px]">
   <Container size="wide" class="flex flex-col gap-10 xl:flex-row xl:items-start xl:justify-between">
     <div class="flex max-w-[368px] flex-col gap-5">
       <h1 class="text-display leading-[1.04] font-medium tracking-[-0.035em] whitespace-pre-line text-ink-2" data-split="chars">{hero.title}</h1>
