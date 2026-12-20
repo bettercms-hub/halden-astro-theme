@@ -37,7 +37,7 @@ const faqLd = {
 };
 ---
 
-<section id={id} class={cn(!className?.includes("bg-") && "bg-canvas-2", "py-20 lg:py-[120px]", className)}>
+<section data-bcms-block="faq" id={id} class={cn(!className?.includes("bg-") && "bg-canvas-2", "py-20 lg:py-[120px]", className)}>
   {schema && <JsonLd data={faqLd} />}
   <Container class="grid gap-10 lg:grid-cols-[minmax(0,474fr)_minmax(0,710fr)] lg:gap-16">
     <div data-reveal><SectionHeading {...content.heading} descriptionClass="max-w-[429px]" /></div>

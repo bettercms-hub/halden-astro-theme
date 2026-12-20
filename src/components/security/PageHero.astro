@@ -21,7 +21,7 @@ const { title, description, cta, image, descriptionClass } = Astro.props;
 const lines = title.split("\n");
 ---
 
-<section class="pb-6 lg:pb-8" aria-labelledby="page-hero-title">
+<section data-bcms-block="page-hero" class="pb-6 lg:pb-8" aria-labelledby="page-hero-title">
   <Container size="wide" class="px-4 sm:px-6">
     <div
       class="relative isolate flex min-h-[360px] items-center justify-center overflow-hidden rounded-card px-5 py-12 sm:min-h-[460px] sm:px-10 lg:h-[600px] lg:py-0"
