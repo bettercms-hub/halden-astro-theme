@@ -10,7 +10,7 @@ const tiles = { sky: "bg-[#c8defb]", violet: "bg-violet-tint", mint: "bg-mint-ti
 
 <section data-bcms-block="included" class="bg-sky-tint py-20 lg:py-[120px]" aria-labelledby="included-title">
   <Container>
-    <SectionIntro id="included-title" eyebrow={s.eyebrow} title={s.title} description={s.description} />
+    <SectionIntro id="included-title" eyebrow={s.eyebrow} title={s.title} description={s.description} data-bcms-prose="fields" />
     <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
       {
         s.items.map((item) => (

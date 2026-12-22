@@ -21,16 +21,18 @@ interface Props {
   id?: string;
   class?: string;
   descriptionClass?: string;
+  /** BetterCMS: "fields" = the editor shows this text as separate fields, not one body. */
+  "data-bcms-prose"?: "fields";
 }
 
-const { eyebrow, title, titleMuted, titleAccent, description, theme = "dark", gap = "md", id, class: className, descriptionClass } =
+const { eyebrow, title, titleMuted, titleAccent, description, theme = "dark", gap = "md", id, class: className, descriptionClass, "data-bcms-prose": prose } =
   Astro.props;
 const light = theme === "light";
 /** "\n" in the config = line break (kept as <br> so the letter animation can split the text). */
 const lines = (text: string) => text.split("\n");
 ---
 
-<div class={cn("flex flex-col items-center text-center", className)}>
+<div data-bcms-prose={prose} class={cn("flex flex-col items-center text-center", className)}>
   <Eyebrow {...eyebrow} theme={theme} class={gap === "sm" ? "mb-3" : "mb-4"} />
   <h2 id={id} class={cn("text-h1 font-medium text-balance", light ? "text-white" : "text-ink")} data-split="chars">
     {lines(title).map((line, i) => (i ? [" ", <br />, line] : line))}

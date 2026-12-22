@@ -18,6 +18,8 @@ interface Props {
   id?: string;
   /** Extra classes for the section, e.g. "bg-canvas" to change the background. */
   class?: string;
+  /** BetterCMS: "fields" = the editor shows this text as separate fields, not one body. */
+  "data-bcms-prose"?: "fields";
 }
 
 /**
@@ -25,7 +27,7 @@ interface Props {
  * Uses <details>/<summary>, so it works without JavaScript. A small script
  * animates the height and keeps one item open at a time.
  */
-const { content, openFirst = true, schema = true, id = "faq", class: className } = Astro.props;
+const { content, openFirst = true, schema = true, id = "faq", class: className, "data-bcms-prose": prose } = Astro.props;
 const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -40,7 +42,7 @@ const faqLd = {
 <section data-bcms-block="faq" id={id} class={cn(!className?.includes("bg-") && "bg-canvas-2", "py-20 lg:py-[120px]", className)}>
   {schema && <JsonLd data={faqLd} />}
   <Container class="grid gap-10 lg:grid-cols-[minmax(0,474fr)_minmax(0,710fr)] lg:gap-16">
-    <div data-reveal><SectionHeading {...content.heading} descriptionClass="max-w-[429px]" /></div>
+    <div data-reveal><SectionHeading {...content.heading} descriptionClass="max-w-[429px]" data-bcms-prose={prose} /></div>
     <div class="flex flex-col gap-3" data-faq data-stagger>
       {
         content.items.map((item, i) => (
