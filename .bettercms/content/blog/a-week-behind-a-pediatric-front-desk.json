@@ -1,5 +1,5 @@
 {
-  "id": "XHkfDr92Mr7JdH1HZOYE0",
+  "id": "nTxcdoeJOk0QIo-RC4Ufn",
   "model": "blog",
   "slug": "a-week-behind-a-pediatric-front-desk",
   "locale": null,
@@ -8,12 +8,12 @@
       "html": "<p>Sunrise Pediatrics has two people at the front desk and about 1,200 calls in a normal week. We spent five days next to them to see which calls Halden should take and which it should never touch.</p><h2 id=\"monday-the-sick-visit-rush\">Monday: the sick-visit rush</h2><p>By 8:15 the line was full of parents asking for same-day sick visits. Most calls followed the same pattern, which made them a good fit for the agent – with one firm rule.</p><ul><li>Book routine sick visits into the reserved same-day slots</li><li>Send any call about breathing, fever in a newborn or injury straight to a nurse</li><li>Never give medical advice, even when a parent asks for it</li></ul><h2 id=\"midweek-forms-shots-and-school-notes\">Midweek: forms, shots and school notes</h2><p>Tuesday to Thursday were quieter but full of small requests: vaccine records, sports physicals and school notes. Halden answered the routine questions and sent the paperwork requests to a shared inbox with a summary.</p><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"what-the-week-looked-like\">What the week looked like</h2><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"what-we-changed-after\">What we changed after</h2><p>Parents often called for two or three children at once, so we added sibling booking to the script. And we moved the nurse hand-off earlier in the call – if a parent sounded worried, a person took over.</p>",
       "value": [
         {
-          "_key": "dv9DcADDZ7vW",
+          "_key": "qZ7GUh73UsOh",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "6iAHgfvck3sY",
+              "_key": "Gfzo2YvjNEIq",
               "text": "Sunrise Pediatrics has two people at the front desk and about 1,200 calls in a normal week. We spent five days next to them to see which calls Halden should take and which it should never touch.",
               "_type": "span",
               "marks": []
@@ -22,12 +22,12 @@
           "markDefs": []
         },
         {
-          "_key": "XRvz2dtVJII2",
+          "_key": "DdAtW587zJxZ",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "dECA70UHHbbQ",
+              "_key": "mCbb2U0ebRrL",
               "text": "Monday: the sick-visit rush",
               "_type": "span",
               "marks": []
@@ -36,12 +36,12 @@
           "markDefs": []
         },
         {
-          "_key": "OxmvXhi7whbS",
+          "_key": "8ctZXTRGQUAb",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "sYydBFrQWVRC",
+              "_key": "fao3eFfZgXVI",
               "text": "By 8:15 the line was full of parents asking for same-day sick visits. Most calls followed the same pattern, which made them a good fit for the agent – with one firm rule.",
               "_type": "span",
               "marks": []
@@ -50,13 +50,13 @@
           "markDefs": []
         },
         {
-          "_key": "0aQNOlT4D9fe",
+          "_key": "LZJxVZ0TcUrW",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "SAP2uHnwdm1z",
+              "_key": "1oGnHWR4Ksom",
               "text": "Book routine sick visits into the reserved same-day slots",
               "_type": "span",
               "marks": []
@@ -66,13 +66,13 @@
           "markDefs": []
         },
         {
-          "_key": "eQyP8jTW1DRP",
+          "_key": "DXrbkP5hO5Qs",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "ohsVHQIMwL6Y",
+              "_key": "ZCC58Y8FW8Dd",
               "text": "Send any call about breathing, fever in a newborn or injury straight to a nurse",
               "_type": "span",
               "marks": []
@@ -82,13 +82,13 @@
           "markDefs": []
         },
         {
-          "_key": "0ZQt1sB4j5vw",
+          "_key": "nEbNBnFRF37L",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "8XTLQITRMrU1",
+              "_key": "nwOXGUkRSlhP",
               "text": "Never give medical advice, even when a parent asks for it",
               "_type": "span",
               "marks": []
@@ -98,12 +98,12 @@
           "markDefs": []
         },
         {
-          "_key": "mq8KEqibjcSc",
+          "_key": "3H44w9AwJEPW",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "DfXdDGguUdC3",
+              "_key": "jOeH34jif0eg",
               "text": "Midweek: forms, shots and school notes",
               "_type": "span",
               "marks": []
@@ -112,12 +112,12 @@
           "markDefs": []
         },
         {
-          "_key": "4eecPWkqudPh",
+          "_key": "342s5YcMHC4u",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "xfPUsI9d49m4",
+              "_key": "3Z9MbAfxETMb",
               "text": "Tuesday to Thursday were quieter but full of small requests: vaccine records, sports physicals and school notes. Halden answered the routine questions and sent the paperwork requests to a shared inbox with a summary.",
               "_type": "span",
               "marks": []
@@ -126,7 +126,7 @@
           "markDefs": []
         },
         {
-          "_key": "gK59IFAh3108",
+          "_key": "yrWDKenHSmZz",
           "_type": "bcmsBlock",
           "fields": {
             "source": "<Quote cite=\"Front-desk coordinator, Sunrise Pediatrics\">“I finally had time to help the families standing in front of me.”</Quote>"
@@ -135,12 +135,12 @@
           "schemaLabel": "Quote"
         },
         {
-          "_key": "z0Ypj6LMJcZm",
+          "_key": "ZhdK3ySfy7Te",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "wIeRwmBb5WjM",
+              "_key": "jHJCKFPgMoNV",
               "text": "What the week looked like",
               "_type": "span",
               "marks": []
@@ -149,7 +149,7 @@
           "markDefs": []
         },
         {
-          "_key": "HB0UHjyU2xS4",
+          "_key": "C55VtM1Olqy2",
           "_type": "bcmsBlock",
           "fields": {
             "source": "<Stats\n  items={[\n    { value: \"1,214\", label: \"calls answered\" },\n    { value: \"68%\", label: \"handled without staff\" },\n    { value: \"212\", label: \"calls sent to a nurse\" },\n  ]}\n/>"
@@ -158,12 +158,12 @@
           "schemaLabel": "Stats"
         },
         {
-          "_key": "QN7Jd56k6Cqe",
+          "_key": "oe347hTkmmRY",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "h7V6raxioO2R",
+              "_key": "LM7nGqxQOoxf",
               "text": "What we changed after",
               "_type": "span",
               "marks": []
@@ -172,12 +172,12 @@
           "markDefs": []
         },
         {
-          "_key": "O2jSdeRtevEn",
+          "_key": "LM0lKwWUcNIG",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "uSpaE87uFskd",
+              "_key": "hn4muy0w7q7I",
               "text": "Parents often called for two or three children at once, so we added sibling booking to the script. And we moved the nurse hand-off earlier in the call – if a parent sounded worried, a person took over.",
               "_type": "span",
               "marks": []

@@ -1,5 +1,5 @@
 {
-  "id": "tqBS4A4xws0vZwn9LYtNb",
+  "id": "v_uduv5A8ezzr9x31IIOH",
   "model": "blog",
   "slug": "referral-faxes-read-and-booked",
   "locale": null,
@@ -8,12 +8,12 @@
       "html": "<p>Referrals still arrive by fax at most specialist clinics. Someone has to read each one, type it in and call the patient – and while the stack waits, patients book somewhere else.</p><h2 id=\"what-s-new\">What’s new</h2><p>Halden now connects to your eFax inbox. When a referral arrives, it reads the form, pulls out the details and gets the patient booked.</p><ul><li>Reads patient details, reason for referral and the referring provider</li><li>Matches the referral to the right provider and visit type</li><li>Calls or texts the patient to book the first visit</li></ul><h2 id=\"you-stay-in-control\">You stay in control</h2><p>Anything unclear – a missing date of birth, a handwritten note it can’t read, an urgent flag – goes to your team with the fax attached. Nothing is booked without the rules you approved.</p><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"getting-started\">Getting started</h2><p>Referral reading is available on the Growth and Enterprise plans. Connect your eFax account in Settings, under Integrations, and choose which visit types can be booked automatically.</p>",
       "value": [
         {
-          "_key": "STAzKGGQDkoM",
+          "_key": "ephYsVQvb7LH",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "lDOPlI9ZllIG",
+              "_key": "AWojKt2upfQf",
               "text": "Referrals still arrive by fax at most specialist clinics. Someone has to read each one, type it in and call the patient – and while the stack waits, patients book somewhere else.",
               "_type": "span",
               "marks": []
@@ -22,12 +22,12 @@
           "markDefs": []
         },
         {
-          "_key": "EeedW6nPaW2S",
+          "_key": "TkKUW4b50wUG",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "S8NwQUwuAEl1",
+              "_key": "eiA4agB6FYE0",
               "text": "What’s new",
               "_type": "span",
               "marks": []
@@ -36,12 +36,12 @@
           "markDefs": []
         },
         {
-          "_key": "LBsHUWebgwLX",
+          "_key": "o9P4qOwwwIv2",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "eH34zeQ0iBdF",
+              "_key": "6mdO3IRlYXsw",
               "text": "Halden now connects to your eFax inbox. When a referral arrives, it reads the form, pulls out the details and gets the patient booked.",
               "_type": "span",
               "marks": []
@@ -50,13 +50,13 @@
           "markDefs": []
         },
         {
-          "_key": "aIlkjZln0H5i",
+          "_key": "WucW5HmIWjFN",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "hCjafMsR0gRC",
+              "_key": "GJrIfcjZcp5w",
               "text": "Reads patient details, reason for referral and the referring provider",
               "_type": "span",
               "marks": []
@@ -66,13 +66,13 @@
           "markDefs": []
         },
         {
-          "_key": "QMVF0mO7PYkA",
+          "_key": "u5APuHIBQ3iX",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "45PX84RA9Z3x",
+              "_key": "UsMcFKaCc2vV",
               "text": "Matches the referral to the right provider and visit type",
               "_type": "span",
               "marks": []
@@ -82,13 +82,13 @@
           "markDefs": []
         },
         {
-          "_key": "17vAtfB5Kyrm",
+          "_key": "ax803TdzGRbb",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "ktqbBGV4FkPj",
+              "_key": "G7OIPxEvFmcc",
               "text": "Calls or texts the patient to book the first visit",
               "_type": "span",
               "marks": []
@@ -98,12 +98,12 @@
           "markDefs": []
         },
         {
-          "_key": "JuRiOKwiEqx7",
+          "_key": "msqu2nbuIhsj",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "GLFpGeaxos2f",
+              "_key": "mNckoXsko55G",
               "text": "You stay in control",
               "_type": "span",
               "marks": []
@@ -112,12 +112,12 @@
           "markDefs": []
         },
         {
-          "_key": "CTT2hg4XEJ4x",
+          "_key": "5RUuvigiJQQZ",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "dKSPyEJKZUjX",
+              "_key": "XfCUbOHnD6yg",
               "text": "Anything unclear – a missing date of birth, a handwritten note it can’t read, an urgent flag – goes to your team with the fax attached. Nothing is booked without the rules you approved.",
               "_type": "span",
               "marks": []
@@ -126,7 +126,7 @@
           "markDefs": []
         },
         {
-          "_key": "y1spdjf6eGhB",
+          "_key": "H75MLInYPPAL",
           "_type": "bcmsBlock",
           "fields": {
             "source": "<Quote cite=\"Referral coordinator, cardiology practice\">“The fax pile used to take a full morning. Now I only see the ones that need me.”</Quote>"
@@ -135,12 +135,12 @@
           "schemaLabel": "Quote"
         },
         {
-          "_key": "kZ0U7CeCyiyI",
+          "_key": "PMJF8PPlpwoX",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "4mGslIMXIWuz",
+              "_key": "rY0MmwJnwsjb",
               "text": "Getting started",
               "_type": "span",
               "marks": []
@@ -149,12 +149,12 @@
           "markDefs": []
         },
         {
-          "_key": "6pvtWl14GKBM",
+          "_key": "RunNe5ZA0ea0",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "FNQes1jCahm5",
+              "_key": "ZzNOOf2Y1X53",
               "text": "Referral reading is available on the Growth and Enterprise plans. Connect your eFax account in Settings, under Integrations, and choose which visit types can be booked automatically.",
               "_type": "span",
               "marks": []

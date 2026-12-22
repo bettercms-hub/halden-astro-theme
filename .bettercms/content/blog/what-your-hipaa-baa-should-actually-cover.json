@@ -1,5 +1,5 @@
 {
-  "id": "nJ70fJDRpW3Pa81Amyy_i",
+  "id": "d0hZ2i8Ud0Ye0Y8wZrwKt",
   "model": "blog",
   "slug": "what-your-hipaa-baa-should-actually-cover",
   "locale": null,
@@ -8,12 +8,12 @@
       "html": "<p>A Business Associate Agreement is the contract that makes a vendor responsible for protecting your patients’ health information. Most BAAs are copied from a template, and most of them say very little about how an AI vendor actually handles data.</p><h2 id=\"start-with-what-is-in-scope\">Start with what is in scope</h2><p>The BAA should name every kind of PHI the vendor touches. For a phone agent, that is more than you might think.</p><ul><li>Call audio, recordings and transcripts</li><li>Booking details written into your EHR</li><li>Text messages and web chats with patients</li><li>Summaries and notes created for your staff</li></ul><h2 id=\"ask-how-models-use-your-data\">Ask how models use your data</h2><p>This is the question most templates skip. Get it in writing that your data is not used to train models for other customers, and find out whether any outside AI provider sees it.</p><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"sub-processors-and-where-data-lives\">Sub-processors and where data lives</h2><p>Every company that handles your data on the vendor’s behalf must be bound by the same terms. Ask for the list, and ask to be told before it changes.</p><ul><li>A current list of sub-processors with what each one does</li><li>Notice before a new sub-processor is added</li><li>Data stored in the US, encrypted in transit and at rest</li></ul><h2 id=\"breaches-and-the-end-of-the-contract\">Breaches and the end of the contract</h2><p>Check how fast the vendor must tell you about a breach – shorter than the legal maximum is better – and what happens to your data when you leave. You should be able to export it, and get written confirmation once it is deleted.</p><h2 id=\"a-short-checklist\">A short checklist</h2><p>Before you sign, make sure you can answer yes to each of these: PHI types are listed, training use is ruled out, sub-processors are named, breach notice is in days not weeks, and deletion is confirmed in writing.</p>",
       "value": [
         {
-          "_key": "bwuTunOgFq8Z",
+          "_key": "I91LOrK8ixan",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "1vLCWPEHrzgT",
+              "_key": "5u2HH078ZXXO",
               "text": "A Business Associate Agreement is the contract that makes a vendor responsible for protecting your patients’ health information. Most BAAs are copied from a template, and most of them say very little about how an AI vendor actually handles data.",
               "_type": "span",
               "marks": []
@@ -22,12 +22,12 @@
           "markDefs": []
         },
         {
-          "_key": "6TtRAY5DWcdw",
+          "_key": "MbYVs93py4TW",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "gsCmoLIxiYRL",
+              "_key": "nUQRUbfHWivk",
               "text": "Start with what is in scope",
               "_type": "span",
               "marks": []
@@ -36,12 +36,12 @@
           "markDefs": []
         },
         {
-          "_key": "BwdoJT0GUE3x",
+          "_key": "NNba2qODkPNS",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "1ubVB1qNuLLq",
+              "_key": "aE0Ib8WMEvCY",
               "text": "The BAA should name every kind of PHI the vendor touches. For a phone agent, that is more than you might think.",
               "_type": "span",
               "marks": []
@@ -50,13 +50,13 @@
           "markDefs": []
         },
         {
-          "_key": "G3lewsVzswUu",
+          "_key": "fLadJaPlNQYx",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "ARpyuNKpbBQ1",
+              "_key": "WO7GTMbb2cql",
               "text": "Call audio, recordings and transcripts",
               "_type": "span",
               "marks": []
@@ -66,13 +66,13 @@
           "markDefs": []
         },
         {
-          "_key": "3nyRJ91wWZvC",
+          "_key": "caxutC2Wbuia",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "XB2QPjCjV3mw",
+              "_key": "VI4kAphpCBOC",
               "text": "Booking details written into your EHR",
               "_type": "span",
               "marks": []
@@ -82,13 +82,13 @@
           "markDefs": []
         },
         {
-          "_key": "SF5mQcaAhPq7",
+          "_key": "uUocqbxGPTtf",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "0kJQveo6WhFb",
+              "_key": "jDjaUxepY3Bi",
               "text": "Text messages and web chats with patients",
               "_type": "span",
               "marks": []
@@ -98,13 +98,13 @@
           "markDefs": []
         },
         {
-          "_key": "baLVpflJ27J3",
+          "_key": "RLAYumslbOh7",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "9wwwq9NbLui2",
+              "_key": "ugU51XkaBSpQ",
               "text": "Summaries and notes created for your staff",
               "_type": "span",
               "marks": []
@@ -114,12 +114,12 @@
           "markDefs": []
         },
         {
-          "_key": "MPQsKVZuNwFb",
+          "_key": "OLFJByNW0Pfb",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "aXzCWLmK1hRd",
+              "_key": "7QAxJ7YqN0fx",
               "text": "Ask how models use your data",
               "_type": "span",
               "marks": []
@@ -128,12 +128,12 @@
           "markDefs": []
         },
         {
-          "_key": "PFXH6ShBmTqN",
+          "_key": "fCinYYhgNCCt",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "OWtA9gGJdG9K",
+              "_key": "deSwkems4O35",
               "text": "This is the question most templates skip. Get it in writing that your data is not used to train models for other customers, and find out whether any outside AI provider sees it.",
               "_type": "span",
               "marks": []
@@ -142,7 +142,7 @@
           "markDefs": []
         },
         {
-          "_key": "m8QLvpXYYL8c",
+          "_key": "lsvTwtiFgjUI",
           "_type": "bcmsBlock",
           "fields": {
             "source": "<Quote cite=\"Privacy officer, multi-site orthopaedic group\">“The training clause was the first thing we checked. If a vendor can’t answer it clearly, we stop there.”</Quote>"
@@ -151,12 +151,12 @@
           "schemaLabel": "Quote"
         },
         {
-          "_key": "lJLIuS0V7eVt",
+          "_key": "TKyFiH5SK6ru",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "bnkZoEn51hPX",
+              "_key": "g427eGJsPOik",
               "text": "Sub-processors and where data lives",
               "_type": "span",
               "marks": []
@@ -165,12 +165,12 @@
           "markDefs": []
         },
         {
-          "_key": "uv28wqjH5a3q",
+          "_key": "P68uYChRFLgS",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "v6fLEPqmi9wR",
+              "_key": "jkbzOKEKsOQN",
               "text": "Every company that handles your data on the vendor’s behalf must be bound by the same terms. Ask for the list, and ask to be told before it changes.",
               "_type": "span",
               "marks": []
@@ -179,13 +179,13 @@
           "markDefs": []
         },
         {
-          "_key": "5N05PVhg3QhO",
+          "_key": "hSQPwfUC2eQK",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "Uee5dmN1GJ5u",
+              "_key": "tNi3mAmDEjyQ",
               "text": "A current list of sub-processors with what each one does",
               "_type": "span",
               "marks": []
@@ -195,13 +195,13 @@
           "markDefs": []
         },
         {
-          "_key": "LmNSsj2mkFhf",
+          "_key": "1n7tkAoFpYuO",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "OfTpXgDpeIyM",
+              "_key": "rF4ZmCT4d2YO",
               "text": "Notice before a new sub-processor is added",
               "_type": "span",
               "marks": []
@@ -211,13 +211,13 @@
           "markDefs": []
         },
         {
-          "_key": "xJ40irJuONRw",
+          "_key": "wjRufEynPDKj",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "mFMGFOU5fmqV",
+              "_key": "fMG9dwXw7mwR",
               "text": "Data stored in the US, encrypted in transit and at rest",
               "_type": "span",
               "marks": []
@@ -227,12 +227,12 @@
           "markDefs": []
         },
         {
-          "_key": "ZQCIJkjQ6Yug",
+          "_key": "arJa1BVTfas1",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "ibF8MFF8uvJx",
+              "_key": "2GiHfwPaGr1v",
               "text": "Breaches and the end of the contract",
               "_type": "span",
               "marks": []
@@ -241,12 +241,12 @@
           "markDefs": []
         },
         {
-          "_key": "HmG27afTwQln",
+          "_key": "dijeghW6HP6J",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "PisIisU53lvG",
+              "_key": "0B1nSkBVKRW5",
               "text": "Check how fast the vendor must tell you about a breach – shorter than the legal maximum is better – and what happens to your data when you leave. You should be able to export it, and get written confirmation once it is deleted.",
               "_type": "span",
               "marks": []
@@ -255,12 +255,12 @@
           "markDefs": []
         },
         {
-          "_key": "SsxGgZ2EsO9t",
+          "_key": "w4xonTsO1FOq",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "yPD3cpUnT9pV",
+              "_key": "2226NdaGg1Nl",
               "text": "A short checklist",
               "_type": "span",
               "marks": []
@@ -269,12 +269,12 @@
           "markDefs": []
         },
         {
-          "_key": "Sdwcko5pnmoy",
+          "_key": "TxA2ugrnwGdm",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "03yqLTL6AurK",
+              "_key": "FCA9FQKi80Ws",
               "text": "Before you sign, make sure you can answer yes to each of these: PHI types are listed, training use is ruled out, sub-processors are named, breach notice is in days not weeks, and deletion is confirmed in writing.",
               "_type": "span",
               "marks": []

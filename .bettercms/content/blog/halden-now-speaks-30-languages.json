@@ -1,5 +1,5 @@
 {
-  "id": "sDBmyuSQISyEBG3GMMPNN",
+  "id": "kSN0GnEtfZk1pCgtzl3Fx",
   "model": "blog",
   "slug": "halden-now-speaks-30-languages",
   "locale": null,
@@ -8,12 +8,12 @@
       "html": "<p>One in five patients in the US speaks a language other than English at home. For many of them, calling the clinic means waiting for an interpreter line or giving up. Starting today, Halden answers them in their own language.</p><h2 id=\"how-it-works\">How it works</h2><p>The agent listens to the first few seconds of the call and picks up the caller’s language on its own. There is no “press 2 for Spanish” menu and no transfer.</p><ul><li>More than 30 languages, including Spanish, Mandarin, Arabic and Vietnamese</li><li>Switches mid-call if the caller changes language</li><li>Confirmation texts are sent in the caller’s language</li></ul><h2 id=\"what-stays-the-same\">What stays the same</h2><p>Your scripts, hand-off rules and booking logic don’t change. You write them once in English and Halden follows them in every language, so there is nothing new for your team to maintain.</p><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"summaries-your-team-can-read\">Summaries your team can read</h2><p>Every call summary and transcript is shown to your staff in English, with the original transcript one click away. When a call is handed to a person, the summary notes the caller’s language so the right staff member can pick it up.</p><h2 id=\"turning-it-on\">Turning it on</h2><p>Multi-language answering is on for every plan. You can limit it to the languages your clinic supports in Settings, under Languages.</p>",
       "value": [
         {
-          "_key": "iHJE8HXqkzVa",
+          "_key": "WuEuiFf6uawT",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "YyGuTxQ1CC9U",
+              "_key": "lyUlKxJjXX4X",
               "text": "One in five patients in the US speaks a language other than English at home. For many of them, calling the clinic means waiting for an interpreter line or giving up. Starting today, Halden answers them in their own language.",
               "_type": "span",
               "marks": []
@@ -22,12 +22,12 @@
           "markDefs": []
         },
         {
-          "_key": "LbCrjuUL8hwm",
+          "_key": "O60fGqw8mPNZ",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "5YLccRXNCFIQ",
+              "_key": "1QZcUc4yCh5j",
               "text": "How it works",
               "_type": "span",
               "marks": []
@@ -36,12 +36,12 @@
           "markDefs": []
         },
         {
-          "_key": "0VGUEV0aq6SR",
+          "_key": "YPtRaLpht9Mn",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "4NHcqYVhfrk6",
+              "_key": "suAlvQL2YVMr",
               "text": "The agent listens to the first few seconds of the call and picks up the caller’s language on its own. There is no “press 2 for Spanish” menu and no transfer.",
               "_type": "span",
               "marks": []
@@ -50,13 +50,13 @@
           "markDefs": []
         },
         {
-          "_key": "gnt3cdVQaTdE",
+          "_key": "VYVQkvtIa7zc",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "rLy9j3qfK9F2",
+              "_key": "uzmbu8ILizsT",
               "text": "More than 30 languages, including Spanish, Mandarin, Arabic and Vietnamese",
               "_type": "span",
               "marks": []
@@ -66,13 +66,13 @@
           "markDefs": []
         },
         {
-          "_key": "w9EZBMLUjtqR",
+          "_key": "X12yo3cfW2G7",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "dVNiEW3gGxFJ",
+              "_key": "TZoGDBg6pw7U",
               "text": "Switches mid-call if the caller changes language",
               "_type": "span",
               "marks": []
@@ -82,13 +82,13 @@
           "markDefs": []
         },
         {
-          "_key": "uic6mE9jjnsA",
+          "_key": "ICAM5cHfjvfS",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "yiu09OQoask2",
+              "_key": "EI7n6SoA69JO",
               "text": "Confirmation texts are sent in the caller’s language",
               "_type": "span",
               "marks": []
@@ -98,12 +98,12 @@
           "markDefs": []
         },
         {
-          "_key": "UY88OyTWcIxs",
+          "_key": "RPceDRDkS2P5",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "q2ymJx66bLrd",
+              "_key": "J9BlUmnZv4jK",
               "text": "What stays the same",
               "_type": "span",
               "marks": []
@@ -112,12 +112,12 @@
           "markDefs": []
         },
         {
-          "_key": "Pd4gZnmOBzd0",
+          "_key": "pDGwHcUGLaGb",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "2eK8cIjpawX3",
+              "_key": "XhAywEaxuo4R",
               "text": "Your scripts, hand-off rules and booking logic don’t change. You write them once in English and Halden follows them in every language, so there is nothing new for your team to maintain.",
               "_type": "span",
               "marks": []
@@ -126,7 +126,7 @@
           "markDefs": []
         },
         {
-          "_key": "NOKoYoz2qPeD",
+          "_key": "WxiSTe9jdTLV",
           "_type": "bcmsBlock",
           "fields": {
             "source": "<Quote cite=\"Front-desk lead, community health centre\">“Half our callers prefer Spanish. Now they get booked on the first call instead of waiting for a call-back.”</Quote>"
@@ -135,12 +135,12 @@
           "schemaLabel": "Quote"
         },
         {
-          "_key": "dYEu1PtJTFO3",
+          "_key": "wJKppiPq3k6u",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "g2zEAccQLAZ4",
+              "_key": "VRvaPWtZ97eG",
               "text": "Summaries your team can read",
               "_type": "span",
               "marks": []
@@ -149,12 +149,12 @@
           "markDefs": []
         },
         {
-          "_key": "0rJxDd9SZr4W",
+          "_key": "i0GkTTQakPcB",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "yzQ5rHwBcqnR",
+              "_key": "1J29S4Kt4LN6",
               "text": "Every call summary and transcript is shown to your staff in English, with the original transcript one click away. When a call is handed to a person, the summary notes the caller’s language so the right staff member can pick it up.",
               "_type": "span",
               "marks": []
@@ -163,12 +163,12 @@
           "markDefs": []
         },
         {
-          "_key": "Qx7y6CstJogK",
+          "_key": "c4NPr4Lbz7kK",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "1StW86OdxJdN",
+              "_key": "e8tzJi3lxop1",
               "text": "Turning it on",
               "_type": "span",
               "marks": []
@@ -177,12 +177,12 @@
           "markDefs": []
         },
         {
-          "_key": "fYdyaVi7GUFj",
+          "_key": "IwqQyQ2v8s1L",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "Eii6sAJ5a1oF",
+              "_key": "1tNlx9Kqs61q",
               "text": "Multi-language answering is on for every plan. You can limit it to the languages your clinic supports in Settings, under Languages.",
               "_type": "span",
               "marks": []

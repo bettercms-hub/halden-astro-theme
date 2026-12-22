@@ -1,5 +1,5 @@
 {
-  "id": "40CDpz_uP9FUNcBeT2Tu5",
+  "id": "_qNE-ks6-hznyjFmwoL6s",
   "model": "blog",
   "slug": "fill-same-day-cancellations-before-lunch",
   "locale": null,
@@ -8,12 +8,12 @@
       "html": "<p>A cancellation at 9 a.m. is an empty chair at 11 unless someone moves fast. Most front desks don’t have time to work through a waitlist by phone while the lobby fills up.</p><h2 id=\"keep-a-waitlist-that-is-actually-used\">Keep a waitlist that is actually used</h2><p>Halden asks every caller who can’t get the slot they want whether they’d like an earlier one. Those patients go onto a waitlist with their preferred provider, times and visit type.</p><ul><li>Ask on every booking call, not only when the schedule is full</li><li>Store the provider, visit type and times that work</li><li>Remove patients automatically once they are booked</li></ul><h2 id=\"text-the-right-patients-first\">Text the right patients first</h2><p>When a slot opens, Halden texts the best matches first – same provider, same visit type, nearest in time – and books the first patient who replies. Everyone else gets a short “this one’s gone” message.</p><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"the-numbers-after-a-month\">The numbers after a month</h2><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"what-to-copy\">What to copy</h2><p>Set a cut-off – we suggest two hours before the visit – so patients have time to get there. And keep the text short: the time, the provider and a one-word reply to confirm.</p>",
       "value": [
         {
-          "_key": "d78qxQG4Bm1B",
+          "_key": "e86O6woyZzYY",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "q5Q7YIDLlesP",
+              "_key": "DTDTK3z9eswb",
               "text": "A cancellation at 9 a.m. is an empty chair at 11 unless someone moves fast. Most front desks don’t have time to work through a waitlist by phone while the lobby fills up.",
               "_type": "span",
               "marks": []
@@ -22,12 +22,12 @@
           "markDefs": []
         },
         {
-          "_key": "JZLU8C62oSrL",
+          "_key": "mI9OdcqoHQzP",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "xCo4QKzHys6J",
+              "_key": "abclSqWdy7nO",
               "text": "Keep a waitlist that is actually used",
               "_type": "span",
               "marks": []
@@ -36,12 +36,12 @@
           "markDefs": []
         },
         {
-          "_key": "YGXivMK1GYO4",
+          "_key": "kNAcLAqZirPu",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "EN9jvBSf5OiJ",
+              "_key": "OKOSilZzGaiX",
               "text": "Halden asks every caller who can’t get the slot they want whether they’d like an earlier one. Those patients go onto a waitlist with their preferred provider, times and visit type.",
               "_type": "span",
               "marks": []
@@ -50,13 +50,13 @@
           "markDefs": []
         },
         {
-          "_key": "vCAdBGbxVY22",
+          "_key": "ZzU9iaZami3s",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "zsu62pPTBDs0",
+              "_key": "rNwgIAwzkebu",
               "text": "Ask on every booking call, not only when the schedule is full",
               "_type": "span",
               "marks": []
@@ -66,13 +66,13 @@
           "markDefs": []
         },
         {
-          "_key": "rKCoPRYf19tp",
+          "_key": "su3vYoLUkaqM",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "6RhPRBYjy0rQ",
+              "_key": "d9kBhMebKUfh",
               "text": "Store the provider, visit type and times that work",
               "_type": "span",
               "marks": []
@@ -82,13 +82,13 @@
           "markDefs": []
         },
         {
-          "_key": "vjh8z4Koa1uB",
+          "_key": "CfTaZs3E2IQ7",
           "_type": "block",
           "level": 1,
           "style": "normal",
           "children": [
             {
-              "_key": "eQPJOEltqxuC",
+              "_key": "g4kF78fDAURP",
               "text": "Remove patients automatically once they are booked",
               "_type": "span",
               "marks": []
@@ -98,12 +98,12 @@
           "markDefs": []
         },
         {
-          "_key": "5IkpcPG57qbN",
+          "_key": "FUJTt3A9XjKv",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "V38n92q3zw9M",
+              "_key": "hpjeTmBSGfkk",
               "text": "Text the right patients first",
               "_type": "span",
               "marks": []
@@ -112,12 +112,12 @@
           "markDefs": []
         },
         {
-          "_key": "4cP2n6WcrASd",
+          "_key": "McAbc0rl4fzt",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "P7tDFqPyqyrV",
+              "_key": "W99JHFwH62uI",
               "text": "When a slot opens, Halden texts the best matches first – same provider, same visit type, nearest in time – and books the first patient who replies. Everyone else gets a short “this one’s gone” message.",
               "_type": "span",
               "marks": []
@@ -126,7 +126,7 @@
           "markDefs": []
         },
         {
-          "_key": "8sF0kNLm9CpD",
+          "_key": "M0jPb47lIOxd",
           "_type": "bcmsBlock",
           "fields": {
             "source": "<Quote cite=\"Office manager, physical therapy clinic\">“Most of our gaps are filled before anyone at the desk even notices the cancellation.”</Quote>"
@@ -135,12 +135,12 @@
           "schemaLabel": "Quote"
         },
         {
-          "_key": "vPetHASH2Ql2",
+          "_key": "OsuvEmauQ3Pe",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "K1hoL0RAQ6ig",
+              "_key": "Pp9VicBO6YRV",
               "text": "The numbers after a month",
               "_type": "span",
               "marks": []
@@ -149,7 +149,7 @@
           "markDefs": []
         },
         {
-          "_key": "BfdGHsSD6wxb",
+          "_key": "RYP1lCsZlGop",
           "_type": "bcmsBlock",
           "fields": {
             "source": "<Stats\n  items={[\n    { value: \"71%\", label: \"of same-day gaps refilled\" },\n    { value: \"14 min\", label: \"average time to refill\" },\n    { value: \"0\", label: \"extra calls for the front desk\" },\n  ]}\n/>"
@@ -158,12 +158,12 @@
           "schemaLabel": "Stats"
         },
         {
-          "_key": "pGxaiAUv9Zsn",
+          "_key": "dGmyLfuoOkEW",
           "_type": "block",
           "style": "h2",
           "children": [
             {
-              "_key": "cU9imeZZioaQ",
+              "_key": "Tbt5hfulwDUU",
               "text": "What to copy",
               "_type": "span",
               "marks": []
@@ -172,12 +172,12 @@
           "markDefs": []
         },
         {
-          "_key": "Q9lK289eUdOe",
+          "_key": "NynamoPdRH6H",
           "_type": "block",
           "style": "normal",
           "children": [
             {
-              "_key": "O0mdCVBVQGEm",
+              "_key": "zKllkbNp4E2V",
               "text": "Set a cut-off – we suggest two hours before the visit – so patients have time to get there. And keep the text short: the time, the provider and a one-word reply to confirm.",
               "_type": "span",
               "marks": []
