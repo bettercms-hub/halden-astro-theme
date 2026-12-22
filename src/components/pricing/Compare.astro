@@ -13,7 +13,7 @@ const featured = c.plans.map((plan) => Boolean(plan.featured));
 const col = (i: number) => (featured[i] ? "bg-[rgb(200_222_251/0.28)]" : "");
 ---
 
-<section class="bg-canvas-2 py-20 lg:py-[120px]" aria-labelledby="compare-title">
+<section data-bcms-block="compare" class="bg-canvas-2 py-20 lg:py-[120px]" aria-labelledby="compare-title">
   <Container>
     <SectionIntro id="compare-title" eyebrow={c.eyebrow} title={c.title} />
 

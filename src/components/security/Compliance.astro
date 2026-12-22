@@ -7,7 +7,7 @@ import SectionIntro from "./SectionIntro.astro";
 const c = compliance;
 ---
 
-<section id={c.id} class="py-20 lg:py-[120px]" aria-labelledby="compliance-title">
+<section data-bcms-block="compliance" id={c.id} class="py-20 lg:py-[120px]" aria-labelledby="compliance-title">
   <Container>
     <SectionIntro id="compliance-title" eyebrow={c.eyebrow} title={c.title} titleMuted={c.titleMuted} description={c.description} />
     <ol class="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-3">

@@ -17,7 +17,7 @@ const pages = Math.min(r.maxPages, Math.ceil(posts.length / r.count));
 const shown = posts.slice(0, pages * r.count);
 ---
 
-<section class="bg-canvas-2 py-20 lg:pt-[120px] lg:pb-[140px]">
+<section data-bcms-block="related-posts" class="bg-canvas-2 py-20 lg:pt-[120px] lg:pb-[140px]">
   <Container class="flex flex-col gap-12">
     <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
       <div class="flex flex-col gap-4">

@@ -13,7 +13,7 @@ import JobVisual from "./JobVisual.astro";
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 ---
 
-<section class="bg-canvas py-20 lg:py-32" aria-labelledby="jobs-title" data-jobs>
+<section data-bcms-block="jobs" class="bg-canvas py-20 lg:py-32" aria-labelledby="jobs-title" data-jobs>
   <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
     <div class="flex flex-col items-center text-center">
       <Eyebrow {...j.eyebrow} />
