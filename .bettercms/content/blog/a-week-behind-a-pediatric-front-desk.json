@@ -1,0 +1,212 @@
+{
+  "id": "ZYSjhz0-BZm_XagT_LSL-",
+  "model": "blog",
+  "slug": "a-week-behind-a-pediatric-front-desk",
+  "locale": null,
+  "data": {
+    "body": {
+      "html": "<p>Sunrise Pediatrics has two people at the front desk and about 1,200 calls in a normal week. We spent five days next to them to see which calls Halden should take and which it should never touch.</p><h2 id=\"monday-the-sick-visit-rush\">Monday: the sick-visit rush</h2><p>By 8:15 the line was full of parents asking for same-day sick visits. Most calls followed the same pattern, which made them a good fit for the agent – with one firm rule.</p><ul><li>Book routine sick visits into the reserved same-day slots</li><li>Send any call about breathing, fever in a newborn or injury straight to a nurse</li><li>Never give medical advice, even when a parent asks for it</li></ul><h2 id=\"midweek-forms-shots-and-school-notes\">Midweek: forms, shots and school notes</h2><p>Tuesday to Thursday were quieter but full of small requests: vaccine records, sports physicals and school notes. Halden answered the routine questions and sent the paperwork requests to a shared inbox with a summary.</p><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"what-the-week-looked-like\">What the week looked like</h2><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"what-we-changed-after\">What we changed after</h2><p>Parents often called for two or three children at once, so we added sibling booking to the script. And we moved the nurse hand-off earlier in the call – if a parent sounded worried, a person took over.</p>",
+      "value": [
+        {
+          "_key": "Y5tUXkLfQ1Nb",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "svbGqlwjWUs9",
+              "text": "Sunrise Pediatrics has two people at the front desk and about 1,200 calls in a normal week. We spent five days next to them to see which calls Halden should take and which it should never touch.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "fI4BlG5xFQV0",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "gjs1dtyD4gdM",
+              "text": "Monday: the sick-visit rush",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "JWKPBZ05ePQY",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "kjve2uEgkVQO",
+              "text": "By 8:15 the line was full of parents asking for same-day sick visits. Most calls followed the same pattern, which made them a good fit for the agent – with one firm rule.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "LFqrqNqegYRX",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "HsSmJP2ZewnV",
+              "text": "Book routine sick visits into the reserved same-day slots",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "pEjfmF5Np1Kd",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "vhjCgYWhpMvd",
+              "text": "Send any call about breathing, fever in a newborn or injury straight to a nurse",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "DXyuBOaeYPp9",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "4ToIRSQOU1JR",
+              "text": "Never give medical advice, even when a parent asks for it",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "AppuzDjpOteg",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "d8knDJ34HXt3",
+              "text": "Midweek: forms, shots and school notes",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "SN2CteP5awBR",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "hGHHaQ3dveH6",
+              "text": "Tuesday to Thursday were quieter but full of small requests: vaccine records, sports physicals and school notes. Halden answered the routine questions and sent the paperwork requests to a shared inbox with a summary.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "MgI7R11YP86q",
+          "_type": "bcmsBlock",
+          "fields": {
+            "source": "<Quote cite=\"Front-desk coordinator, Sunrise Pediatrics\">“I finally had time to help the families standing in front of me.”</Quote>"
+          },
+          "schemaKey": "builtin:site",
+          "schemaLabel": "Quote"
+        },
+        {
+          "_key": "pLJwUvMhdg6T",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "LJtFMfSUsTXY",
+              "text": "What the week looked like",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "lQbAEVUc6IBv",
+          "_type": "bcmsBlock",
+          "fields": {
+            "source": "<Stats\n  items={[\n    { value: \"1,214\", label: \"calls answered\" },\n    { value: \"68%\", label: \"handled without staff\" },\n    { value: \"212\", label: \"calls sent to a nurse\" },\n  ]}\n/>"
+          },
+          "schemaKey": "builtin:site",
+          "schemaLabel": "Stats"
+        },
+        {
+          "_key": "JvScfBsWALQQ",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "18rk0OoMxOHm",
+              "text": "What we changed after",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "pnig9M7fuuC1",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "Rs8IU3A8bmab",
+              "text": "Parents often called for two or three children at once, so we added sibling booking to the script. And we moved the nurse hand-off earlier in the call – if a parent sounded worried, a person took over.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        }
+      ],
+      "format": "portable-text-1"
+    },
+    "date": "2026-10-07",
+    "tags": [
+      "Story",
+      "Pediatrics",
+      "Front desk"
+    ],
+    "image": "../../assets/images/blog/a-week-behind-a-pediatric-front-desk.png",
+    "title": "A week behind a pediatric front desk",
+    "author": {
+      "nonRepeatable": {
+        "bio": "Maya sets up Halden at new clinics and spends her first week with every team on site.",
+        "name": "Maya Chen",
+        "role": "Implementation Specialist"
+      }
+    },
+    "excerpt": "What we learned answering 1,200 parent calls with a two-person team.",
+    "category": "Stories",
+    "imageAlt": "A parent holding a toddler at a pediatric clinic reception desk",
+    "subtitle": "What we learned answering 1,200 parent calls in one week alongside a two-person front desk.",
+    "readingTime": "6 min read"
+  }
+}

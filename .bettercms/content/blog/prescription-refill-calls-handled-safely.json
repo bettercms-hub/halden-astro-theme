@@ -1,0 +1,217 @@
+{
+  "id": "77SPoYEM3gjPjs3GFv2_t",
+  "model": "blog",
+  "slug": "prescription-refill-calls-handled-safely",
+  "locale": null,
+  "data": {
+    "body": {
+      "html": "<p>Refill requests are some of the most common calls a clinic gets, and some of the most frustrating. The patient leaves a message, a nurse calls back, nobody answers, and the cycle starts again.</p><h2 id=\"collect-everything-on-the-first-call\">Collect everything on the first call</h2><p>Halden never approves or changes a prescription. Its job is to make sure the nurse has everything needed to act without calling the patient back.</p><ul><li>Patient name, date of birth and callback number</li><li>Medication name, dose and the pharmacy to send it to</li><li>When the patient last took it and how many doses are left</li></ul><h2 id=\"know-when-to-stop\">Know when to stop</h2><p>Some refill calls aren’t really refill calls. If a patient mentions new symptoms, side effects or a controlled medication, Halden hands the call to a person straight away.</p><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"close-the-loop-with-the-patient\">Close the loop with the patient</h2><p>Once the nurse acts, Halden texts the patient that the refill was sent – or asks them to book a visit if the doctor needs to see them first.</p><h2 id=\"what-to-copy\">What to copy</h2><p>Agree with your clinicians which medications can never go through the refill flow, and write that list before you go live. Review it every quarter.</p>",
+      "value": [
+        {
+          "_key": "pKwLUiVzposa",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "QVLkMBFZ8LFY",
+              "text": "Refill requests are some of the most common calls a clinic gets, and some of the most frustrating. The patient leaves a message, a nurse calls back, nobody answers, and the cycle starts again.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "K9WXdmkd0o4F",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "0ZWLaeB49QCB",
+              "text": "Collect everything on the first call",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "9yENXQ31PA12",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "2gbkB9rmzj4U",
+              "text": "Halden never approves or changes a prescription. Its job is to make sure the nurse has everything needed to act without calling the patient back.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "ag6YoauchBQn",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "HN5RtvXJLZrW",
+              "text": "Patient name, date of birth and callback number",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "LxMLTDSvSOCa",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "v74kM4bpBwyI",
+              "text": "Medication name, dose and the pharmacy to send it to",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "b9qArJu1mmjX",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "Fy6PBZa5pHxj",
+              "text": "When the patient last took it and how many doses are left",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "8j8CSCkw2Q95",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "gCsiYZwLgIGG",
+              "text": "Know when to stop",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "5QWdvAurMxq6",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "Dljql2hkpcYF",
+              "text": "Some refill calls aren’t really refill calls. If a patient mentions new symptoms, side effects or a controlled medication, Halden hands the call to a person straight away.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "E0LgFzrwDvVq",
+          "_type": "bcmsBlock",
+          "fields": {
+            "source": "<Quote cite=\"Nurse manager, internal medicine clinic\">“The request lands in our queue with everything filled in. We approve it and move on.”</Quote>"
+          },
+          "schemaKey": "builtin:site",
+          "schemaLabel": "Quote"
+        },
+        {
+          "_key": "cTZDVOqUg7BX",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "tziyXVzkcw1r",
+              "text": "Close the loop with the patient",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "gHTrTwEDXyth",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "adWzQFAuUVP9",
+              "text": "Once the nurse acts, Halden texts the patient that the refill was sent – or asks them to book a visit if the doctor needs to see them first.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "QeGZqj9tbzq3",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "U2LC0QGB4arl",
+              "text": "What to copy",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "TdLxsuEOc0I1",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "rtrYls6gZrFK",
+              "text": "Agree with your clinicians which medications can never go through the refill flow, and write that list before you go live. Review it every quarter.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        }
+      ],
+      "format": "portable-text-1"
+    },
+    "date": "2026-09-23",
+    "tags": [
+      "Playbook",
+      "Refills",
+      "Safety"
+    ],
+    "image": "../../assets/images/blog/prescription-refill-calls-handled-safely.png",
+    "title": "Prescription refill calls, handled safely",
+    "author": {
+      "nonRepeatable": {
+        "bio": "Mark is a family physician and leads clinical safety reviews for every Halden workflow.",
+        "name": "Dr. Mark Ellison",
+        "role": "Clinical Safety Lead"
+      }
+    },
+    "excerpt": "How to route refill requests to your nurses without phone tag.",
+    "category": "Playbooks",
+    "imageAlt": "A nurse checking a tablet in a clinic medication room",
+    "subtitle": "How to route refill requests to your nurses with everything they need – and without a single round of phone tag.",
+    "readingTime": "5 min read"
+  }
+}

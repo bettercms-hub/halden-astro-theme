@@ -1,0 +1,317 @@
+{
+  "id": "zTXPMCaGQ8GRM_cVLqtl1",
+  "model": "blog",
+  "slug": "the-real-cost-of-a-missed-patient-call",
+  "locale": null,
+  "data": {
+    "body": {
+      "html": "<p>Most clinics know they miss calls. Very few know how many, or what those calls are worth. Without a number, the phone problem always loses to the next urgent thing on the list.</p><h2 id=\"count-the-calls-you-never-see\">Count the calls you never see</h2><p>Start with your phone system’s call log, not your gut. Pull four normal weeks and count three things: calls that rang out, calls that went to voicemail, and callers who hung up while on hold.</p><ul><li>Rang out or abandoned in the queue</li><li>Went to voicemail and never got a call back the same day</li><li>Called twice or more within an hour about the same thing</li></ul><p>In most practices we work with, 20–30% of inbound calls fall into one of these buckets. Mondays and lunch hours are always the worst.</p><h2 id=\"put-a-price-on-one-call\">Put a price on one call</h2><p>Not every missed call is a lost visit. Some callers try again; some only wanted directions. A fair rule of thumb is that one in three missed calls from a new patient is a booking that goes to another clinic.</p><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><p>Multiply that by the value of a first visit and the follow-ups it usually leads to. For a specialist clinic, a single lost new patient is often worth more than a month of the software that would have answered the call.</p><h2 id=\"where-the-money-goes\">Where the money goes</h2><div class=\"bcms-block\" data-bcms-schema-key=\"builtin:site\"></div><h2 id=\"three-fixes-that-move-the-number\">Three fixes that move the number</h2><p>You don’t need to fix everything at once. These three changes recover most of the lost calls in the first month.</p><ul><li>Answer every call in one ring, including lunch and after hours</li><li>Book routine visits on the first call instead of taking a message</li><li>Send a text with a booking link when a caller hangs up</li></ul><h2 id=\"measure-it-again-in-30-days\">Measure it again in 30 days</h2><p>Run the same count on the next four weeks. Share it with the whole team, not only the managers – the front desk usually has the best ideas for what to fix next.</p>",
+      "value": [
+        {
+          "_key": "6LQbtUzImT2E",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "kuK594U3Kmmu",
+              "text": "Most clinics know they miss calls. Very few know how many, or what those calls are worth. Without a number, the phone problem always loses to the next urgent thing on the list.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "yUhKsqAqJcNZ",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "YGVYLApswQ26",
+              "text": "Count the calls you never see",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "TpYeprx049Za",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "zxUHS2gyxG4F",
+              "text": "Start with your phone system’s call log, not your gut. Pull four normal weeks and count three things: calls that rang out, calls that went to voicemail, and callers who hung up while on hold.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "82otQ22zPSZH",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "arqQIkN0eomB",
+              "text": "Rang out or abandoned in the queue",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "ioytmDHc2A0I",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "gY3RZM0COjoz",
+              "text": "Went to voicemail and never got a call back the same day",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "Ou1nG6s37DAW",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "mO5I4ETObbx4",
+              "text": "Called twice or more within an hour about the same thing",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "jIzohculxiRf",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "FDzT2N9Tv7pq",
+              "text": "In most practices we work with, 20–30% of inbound calls fall into one of these buckets. Mondays and lunch hours are always the worst.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "mUyBVdjXBaAg",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "DuGI9ajZPiAa",
+              "text": "Put a price on one call",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "YaGc84QHZNHv",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "CMcNvrVBoCNk",
+              "text": "Not every missed call is a lost visit. Some callers try again; some only wanted directions. A fair rule of thumb is that one in three missed calls from a new patient is a booking that goes to another clinic.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "W6VCi25h9XFL",
+          "_type": "bcmsBlock",
+          "fields": {
+            "source": "<Quote cite=\"Practice manager, family medicine group\">“Once we multiplied it out, the phones were our biggest leak – bigger than no-shows.”</Quote>"
+          },
+          "schemaKey": "builtin:site",
+          "schemaLabel": "Quote"
+        },
+        {
+          "_key": "JSknuEFQ3b5l",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "mBVnhvfdvFGT",
+              "text": "Multiply that by the value of a first visit and the follow-ups it usually leads to. For a specialist clinic, a single lost new patient is often worth more than a month of the software that would have answered the call.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "CMy5YEFyd9ne",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "PsdxydqqDdbX",
+              "text": "Where the money goes",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "fIk2zxgaihSR",
+          "_type": "bcmsBlock",
+          "fields": {
+            "source": "<Stats\n  items={[\n    { value: \"27%\", label: \"of calls missed on Mondays\" },\n    { value: \"1 in 3\", label: \"missed new-patient calls lost\" },\n    { value: \"$410\", label: \"average first-visit value\" },\n  ]}\n/>"
+          },
+          "schemaKey": "builtin:site",
+          "schemaLabel": "Stats"
+        },
+        {
+          "_key": "tf0mUJ1apwRE",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "srQnVItYHr8P",
+              "text": "Three fixes that move the number",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "37LFpZnPtoSv",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "WnZFQtNVB5vB",
+              "text": "You don’t need to fix everything at once. These three changes recover most of the lost calls in the first month.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "Uh93LlwJ1vs5",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "vXXLVYlgRVAp",
+              "text": "Answer every call in one ring, including lunch and after hours",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "kupFQAXUtwNh",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "bjSvVpPC2L0v",
+              "text": "Book routine visits on the first call instead of taking a message",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "zGhjWGySwznL",
+          "_type": "block",
+          "level": 1,
+          "style": "normal",
+          "children": [
+            {
+              "_key": "uLRp7KGcimg4",
+              "text": "Send a text with a booking link when a caller hangs up",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "markDefs": []
+        },
+        {
+          "_key": "dLh0bqWxiUXz",
+          "_type": "block",
+          "style": "h2",
+          "children": [
+            {
+              "_key": "vihuc2yedie7",
+              "text": "Measure it again in 30 days",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_key": "k6fqxRTaaGDS",
+          "_type": "block",
+          "style": "normal",
+          "children": [
+            {
+              "_key": "bE8UadhY8lAD",
+              "text": "Run the same count on the next four weeks. Share it with the whole team, not only the managers – the front desk usually has the best ideas for what to fix next.",
+              "_type": "span",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        }
+      ],
+      "format": "portable-text-1"
+    },
+    "date": "2026-10-30",
+    "tags": [
+      "Playbook",
+      "Operations",
+      "Revenue"
+    ],
+    "image": "../../assets/images/blog/the-real-cost-of-a-missed-patient-call.png",
+    "title": "The real cost of a missed patient call",
+    "author": {
+      "nonRepeatable": {
+        "bio": "Lena is a dermatologist and Halden’s clinical advisor. She has run the front desk of three multi-site practices.",
+        "name": "Dr. Lena Ortiz",
+        "role": "Clinical Advisor"
+      }
+    },
+    "excerpt": "Every unanswered call is a lost booking. Here’s how clinics measure it.",
+    "category": "Playbooks",
+    "featured": true,
+    "imageAlt": "A smartphone showing a missed call next to a stethoscope and a notebook",
+    "subtitle": "Every unanswered call is a lost booking. Here’s a simple way to put a number on it – and the three fixes that move it most.",
+    "readingTime": "8 min read"
+  }
+}
